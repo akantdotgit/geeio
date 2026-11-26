@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import qrCodeScanSvg from '../../assets/icons/6a64d9bf017eec0969201883_QR Code Scan.svg';
 import {
   FOOTER_SECTIONS,
@@ -18,7 +18,11 @@ import {
  *   - Staggered fade reveal animation on the main panel div
  *   - Full keyboard accessibility and focus rings (#3B79C3)
  */
-export default function Footer({ className = '' }) {
+export default function Footer({ className = '', bg }) {
+  const location = useLocation();
+  const isFeaturesPage = bg === 'surface' || location.pathname === '/features';
+  const bgClass = isFeaturesPage ? 'bg-surface' : 'bg-canvas';
+
   const [isVisible, setIsVisible] = useState(
     () => typeof IntersectionObserver === 'undefined'
   );
@@ -56,7 +60,7 @@ export default function Footer({ className = '' }) {
   return (
     <footer
       ref={containerRef}
-      className={`w-full bg-canvas px-3 pb-3 ${className}`}
+      className={`w-full ${bgClass} px-3 pb-3 ${className}`}
     >
       {/* The div next to the footer element — Staggered fade reveal */}
       <div
