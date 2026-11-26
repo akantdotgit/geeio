@@ -67,7 +67,7 @@ export default function Input({
       {label && (
         <label
           htmlFor={id}
-          className="font-ui text-sm font-medium text-ink leading-tight select-none cursor-pointer"
+          className="font-ui text-sm font-medium text-primary leading-tight select-none cursor-pointer"
         >
           {label}
         </label>
@@ -85,7 +85,7 @@ export default function Input({
           'w-full bg-canvas text-ink',
           'font-ui text-sm font-normal leading-normal',
           /* Padding & corner rounding (8px) */
-          'px-4 py-3 rounded-lg',
+          'px-4 py-3 lg:p-4 rounded-lg',
           /* Border & Shadow: completely borderless and flat in normal state */
           'border-0 shadow-none outline-none',
           /* Error or Keyboard focus states */

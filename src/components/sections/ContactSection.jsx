@@ -1,18 +1,32 @@
 import { useState } from 'react';
 import brandIconSvg from '../../assets/icons/6a64d9bf2d2279d5e3a43461_Icon.svg';
+import emailIconSvg from '../../assets/icons/6a68c71154feca8b3ac8e091_icon-28.svg';
+import chatIconSvg from '../../assets/icons/6a68c711a0215cf8485c3f57_icon-29.svg';
+import clockIconSvg from '../../assets/icons/6a68c71154feca8b3ac8e097_icon-30.svg';
+import checkIconSvg from '../../assets/icons/6a653860558f120d4039f6e8_check.svg';
 import { Button, Input } from '../ui';
 import { CONTACT_METHODS, CONTACT_PAGE_DATA } from '../../data/contactData';
 
+const CONTACT_ICONS = {
+  email: emailIconSvg,
+  chat: chatIconSvg,
+  clock: clockIconSvg,
+  'response-time': clockIconSvg,
+};
+
 /**
- * ContactSection — Main Section of the Contact Page
+ * ContactSection — Main Content Area of the Contact Page
  *
- * Implements:
- *   - Botanical brand icon accent from assets folder
- *   - Negative-tracked editorial display heading per AGENTS.md
- *   - Data-driven contact methods list (Email, Live Chat, Response Time) mapped from src/data/contactData.js
- *   - Flat color-blocking architecture with all borders and shadows completely removed
- *   - Contact form utilizing reusable Input and Button UI primitives
- *   - Accessible interactive states with focus-visible rings
+ * Matches the Geeio screenshot and export/contact.html specifications:
+ *   - Botanical brand icon accent using 6a64d9bf2d2279d5e3a43461_Icon.svg
+ *   - Contact method SVG icons:
+ *       • Email: 6a68c71154feca8b3ac8e091_icon-28.svg
+ *       • Live chat: 6a68c711a0215cf8485c3f57_icon-29.svg
+ *       • Response time: 6a68c71154feca8b3ac8e097_icon-30.svg
+ *   - Editorial display heading with negative tracking
+ *   - Contact methods list aligned at bottom with semibold labels, brand SVG icons, and exact dividers
+ *   - Flat, borderless, and shadowless form panel (bg-surface, rounded-2xl)
+ *   - Reusable Input primitives with rounded-lg fields and pill primary Button
  */
 export default function ContactSection({ className = '' }) {
   const [formData, setFormData] = useState({
@@ -43,115 +57,61 @@ export default function ContactSection({ className = '' }) {
     setIsSubmitted(false);
   };
 
-  const renderIcon = (icon) => {
-    switch (icon) {
-      case 'email':
-        return (
-          <svg
-            aria-hidden="true"
-            className="w-4 h-4 text-body shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        );
-      case 'chat':
-        return (
-          <svg
-            aria-hidden="true"
-            className="w-4 h-4 text-body shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        );
-      case 'clock':
-      default:
-        return (
-          <svg
-            aria-hidden="true"
-            className="w-4 h-4 text-body shrink-0"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        );
-    }
-  };
-
   return (
     <div
-      className={`w-full max-w-[1140px] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start ${className}`.trim()}
+      className={`w-full max-w-[1200px] flex flex-col md:flex-row justify-between gap-8 lg:gap-16 ${className}`.trim()}
     >
       {/* ── BEGIN: LeftInfoColumn ──────────────────────────────────── */}
       <section
         aria-labelledby="contact-heading"
-        className="w-full flex flex-col justify-start pt-2 lg:pt-6"
+        className="w-full max-w-[558px] flex flex-col justify-between self-stretch"
       >
-        {/* Botanical brand icon accent from assets */}
-        <div aria-hidden="true" className="mb-8 select-none">
-          <img
-            src={brandIconSvg}
-            alt=""
-            className="w-8 h-8 object-contain"
-          />
+        <div>
+          {/* Botanical brand icon accent */}
+          <div aria-hidden="true" className="mb-6 sm:mb-8 select-none">
+            <img
+              src={brandIconSvg}
+              alt=""
+              className="w-8 h-8 object-contain"
+            />
+          </div>
+
+          {/* Main Display Heading with negative tracking */}
+          <h1
+            id="contact-heading"
+            className="font-heading text-4xl lg:text-[63px] font-medium tracking-[-1.5px] sm:tracking-[-2px] lg:tracking-[-2.5px] text-[#111712] leading-[1.15] mb-8 sm:mb-12"
+          >
+            Need help?
+            <br />
+            Get human support
+          </h1>
         </div>
 
-        {/* Main Display Heading with negative tracking per AGENTS.md */}
-        <h1
-          id="contact-heading"
-          className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[-1.5px] sm:tracking-[-2px] lg:tracking-[-2.5px] text-primary leading-[1.08] mb-8 sm:mb-12 lg:mb-16 whitespace-pre-line"
-        >
-          {CONTACT_PAGE_DATA.heading}
-        </h1>
-
-        {/* Contact Methods List — Data-driven */}
-        <div className="space-y-0 max-w-[480px]">
+        {/* Contact Methods List */}
+        <div className="space-y-0 max-w-[480px] mt-8 lg:mt-auto">
           {CONTACT_METHODS.map((item) => (
-            <div key={item.id}>
-              <div className="py-4 flex items-center gap-3.5 font-heading text-[14.5px] text-primary">
-                {renderIcon(item.icon)}
+            <div key={item.id} className='border-b border-b-neutral-2'>
+              <div className="py-3.5 sm:py-4 flex items-center gap-3.5 text-[14.5px]">
+                <img
+                  src={CONTACT_ICONS[item.icon] || CONTACT_ICONS[item.id]}
+                  alt=""
+                  className="w-4 h-4 shrink-0 object-contain"
+                  aria-hidden="true"
+                />
                 <div>
-                  <span className="font-normal text-body">{item.label}</span>
+                  <span className="font-semibold text-primary">{item.label}</span>
                   {item.href ? (
                     <a
                       href={item.href}
-                      className="hover:underline font-normal text-primary focus-ring rounded transition-colors ml-0.5"
+                      className="font-normal text-body hover:underline transition-colors focus-ring rounded"
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <span className="text-body font-normal ml-0.5">
-                      {item.value}
-                    </span>
+                    <span className="font-normal text-body">{item.value}</span>
                   )}
                 </div>
               </div>
-              <div
-                aria-hidden="true"
-                className="h-px w-full bg-neutral-2/30"
-              />
             </div>
           ))}
         </div>
@@ -161,27 +121,19 @@ export default function ContactSection({ className = '' }) {
       {/* ── BEGIN: RightFormColumn ─────────────────────────────────── */}
       <section
         aria-label="Contact submission form container"
-        className="w-full flex justify-center lg:justify-end"
+        className="w-full max-w-[486px] flex justify-center lg:justify-end"
       >
-        {/* Form panel: Flat surface background, borderless and shadowless */}
-        <div className="w-full max-w-[500px] bg-surface rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 border-0 shadow-none">
+        {/* Form panel: Flat surface background, rounded-2xl, borderless and shadowless */}
+        <div className="w-full bg-surface rounded-2xl p-5 md:p-6">
           {isSubmitted ? (
-            <div className="py-10 flex flex-col items-center text-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-accent-1 text-accent flex items-center justify-center mb-1">
-                <svg
-                  className="w-6 h-6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  viewBox="0 0 24 24"
+            <div className="py-12 flex flex-col items-center text-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-surface-alt text-accent flex items-center justify-center mb-1">
+                <img
+                  src={checkIconSvg}
+                  alt=""
+                  className="w-6 h-6 object-cover"
                   aria-hidden="true"
-                >
-                  <path
-                    d="M5 13l4 4L19 7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                />
               </div>
               <h2 className="font-heading text-2xl font-bold tracking-tight text-primary">
                 Message sent!
@@ -208,6 +160,7 @@ export default function ContactSection({ className = '' }) {
                 type="text"
                 placeholder="Enter your full name"
                 required
+                className="rounded-lg placeholder:text-neutral-1/50"
                 value={formData.name}
                 onChange={handleChange}
               />
@@ -220,6 +173,7 @@ export default function ContactSection({ className = '' }) {
                 type="email"
                 placeholder="you@example.com"
                 required
+                className="rounded-lg placeholder:text-neutral-1/50"
                 value={formData.email}
                 onChange={handleChange}
               />
@@ -232,6 +186,7 @@ export default function ContactSection({ className = '' }) {
                 type="text"
                 placeholder="Write a subject line"
                 required
+                className="rounded-lg placeholder:text-neutral-1/50"
                 value={formData.subject}
                 onChange={handleChange}
               />
@@ -245,6 +200,7 @@ export default function ContactSection({ className = '' }) {
                 name="message"
                 placeholder="Tell us how we can help"
                 required
+                className="rounded-lg placeholder:text-neutral-1/50 resize-y"
                 value={formData.message}
                 onChange={handleChange}
               />
@@ -262,7 +218,7 @@ export default function ContactSection({ className = '' }) {
 
               {/* Form Footer Note */}
               <p className="text-center font-ui text-xs sm:text-sm text-body pt-1">
-                <span className="font-medium text-primary">Note:</span>{' '}
+                <span className="font-semibold text-primary">Note:</span>{' '}
                 {CONTACT_PAGE_DATA.note}
               </p>
             </form>

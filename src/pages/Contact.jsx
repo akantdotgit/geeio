@@ -18,7 +18,7 @@ export default function Contact() {
       <Navbar activePage="Contact" />
 
       {/* Main Content Area */}
-      <main className="flex-grow flex items-center justify-center px-4 sm:px-6 md:px-8 lg:px-12 py-10 sm:py-14 md:py-20">
+      <main className="grow flex items-center justify-center pt-15 pb-10 px-5 md:px-7.5 md:py-20 lg:pt-25 lg:pb-35">
         <ContactSection />
       </main>
 
