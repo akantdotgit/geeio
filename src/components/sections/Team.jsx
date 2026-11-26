@@ -67,7 +67,7 @@ export default function Team({
 }) {
   return (
     <section
-      className={`w-full flex flex-col gap-10 sm:gap-13 py-12 sm:py-16 md:py-24 overflow-hidden bg-canvas ${className}`.trim()}
+      className={`w-full flex flex-col gap-10 sm:gap-13 py-15 md:py-20 lg:py-30 overflow-hidden bg-canvas ${className}`.trim()}
     >
       <div className="text-center mx-auto px-7.5 max-w-[450px]">
         <h2 className="text-[2rem] sm:text-4xl md:text-[38px] lg:text-5xl font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-9.5 lg:leading-13.5 font-heading">

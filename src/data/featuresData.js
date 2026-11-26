@@ -1,10 +1,9 @@
 import phoneScannerImg from '../assets/images/6a64f2062b5d37745f8122d5_phone-2.webp';
-import phoneHeroImg from '../assets/images/6a64f206429bff76b574a103_phone-1-p-800.webp';
-import phone5Img from '../assets/images/6a68d04197b3a915c804b42e_phone-5.webp';
+import phone4Img from '../assets/images/6a66ec7ec8c0b694ee5f52b3_phone-4.webp';
 import snakePlantImg from '../assets/images/6a64f2066a966372f1d2d10b_plant-4.webp';
 import peaceLilyImg from '../assets/images/6a64f2053c08fde8e74b7975_plant-3.webp';
-import plantStatusPreview from '../assets/images/6a64f20687226e2462646e68_img-1.webp';
-import growthProgressPreview from '../assets/images/6a64f205e5b1ef263c3a2205_img-2.webp';
+import plantStatusPreview from '../assets/images/6a6823bf75b10031e70d40d6_img-5.webp';
+import growthProgressPreview from '../assets/images/6a6823bf75b10031e70d40ce_img-6.webp';
 
 // Reviewer avatars
 import avatar1 from '../assets/images/6a66ec7d6dd9550f1f8923e4_avatar-1.webp';
@@ -267,7 +266,7 @@ export const FEATURES_HERO_DATA = {
   },
   mockup: {
     alt: 'Geeio Mobile App Interface Mockup',
-    phoneImg: phone5Img,
+    phoneImg: phone4Img,
     diagnosisCard: {
       plantName: 'Snake plant',
       description:

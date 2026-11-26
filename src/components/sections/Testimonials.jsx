@@ -239,7 +239,7 @@ export default function Testimonials({
                   {review1.quote}
                 </p>
               </div>
-              <div className="">
+              <div>
                 <p className="font-heading font-medium text-primary text-[15px] sm:text-[16px] leading-tight">
                   {review1.author}
                 </p>
@@ -264,7 +264,7 @@ export default function Testimonials({
                   {review2.quote}
                 </p>
               </div>
-              <div className="">
+              <div>
                 <p className="font-heading font-medium text-primary text-[15px] sm:text-[16px] leading-tight">
                   {review2.author}
                 </p>

@@ -40,3 +40,10 @@ export { FOOTER_SECTIONS, BOTTOM_LINKS, FOOTER_COPYRIGHT } from './footerData';
 export { ARTICLES, articlesData, default as articlesDataDefault } from './articlesData';
 export { ARTICLE_FAQS, articleFaq, default as articleFaqDefault } from './articleFaq';
 export { CONTACT_PAGE_DATA, CONTACT_METHODS, default as contactData } from './contactData';
+export {
+  DOWNLOADS_HERO_DATA,
+  DOWNLOADS_STEPS_TITLE,
+  DOWNLOADS_STEPS,
+  default as downloadsData,
+} from './downloadsData';
+

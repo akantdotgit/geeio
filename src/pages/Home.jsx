@@ -44,7 +44,7 @@ export default function Home() {
           </div>
 
           {/* Display Heading with Negative Tracking */}
-          <h1 className="font-heading text-[40px] md:text-[56px] lg:text-[64px] font-medium tracking-[-2px] lg:tracking-[-2.5px] text-primary text-center leading-[1.12] max-w-4xl mx-auto mb-6 px-4">
+          <h1 className="font-heading text-[40px] md:text-[56px] lg:text-[64px] font-medium tracking-[-2px] lg:tracking-[-2.5px] text-primary text-center leading-[1.12] max-w-4xl mx-auto mb-4.5 md:mb-6 px-4">
             AI that helps<br />your plants thrive
           </h1>
 

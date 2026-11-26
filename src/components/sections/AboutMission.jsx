@@ -16,56 +16,60 @@ export default function AboutMission({
   const { tag, headline, narrative, editorialImages } = missionData;
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 md:py-20">
+    <section className="w-full mx-auto py-15 px-5 md:py-20 md:px-7.5 lg:py-30">
       {/* Split Header: Tag vs Narrative */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 md:gap-8 lg:gap-12 items-start pb-8 sm:pb-12 md:pb-16 pt-2">
-        <div className="md:col-span-4 lg:col-span-3 pt-1">
-          <span className="font-ui text-sm sm:text-base font-semibold text-accent uppercase tracking-wider md:normal-case md:text-primary md:font-normal block">
-            {tag}
-          </span>
-        </div>
-        <div className="md:col-span-8 lg:col-span-9 flex flex-col">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-tight font-heading">
-            {headline}
-          </h2>
-          <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-body max-w-2xl leading-relaxed font-heading">
-            {narrative}
-          </p>
-        </div>
-      </div>
-
-      {/* Editorial Images Dual Grid (Borderless, Shadowless, No Hover Scale) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 my-4 sm:my-8">
-        {editorialImages.map((img) => (
-          <div
-            key={img.id}
-            className="relative h-64 sm:h-80 md:h-96 rounded-2xl sm:rounded-3xl overflow-hidden bg-surface"
-          >
-            <img
-              alt={img.alt}
-              className="w-full h-full object-cover object-center"
-              src={img.src}
-              loading="lazy"
-            />
+      <div className='w-full max-w-[1200px] flex flex-col gap-4 mx-auto'>
+        <div className='flex flex-col gap-10 md:gap-15'>
+          <div className="flex flex-col items-start gap-6 md:gap-10 md:flex-row lg:justify-between">
+            <div className='w-[60%]'>
+              <span className="font-heading text-sm text-primary uppercase tracking-wider md:normal-case">
+                {tag}
+              </span>
+            </div>
+            <div className="w-full max-w-none md:max-w-[588px] flex flex-col gap-3.5 md:gap-7">
+              <h2 className="text-[32px] md:text-[38px] lg:text-[48px] font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-tight font-heading">
+                {headline}
+              </h2>
+              <p className="text-[15px] sm:text-base text-body font-ui">
+                {narrative}
+              </p>
+            </div>
           </div>
-        ))}
-      </div>
 
-      {/* Quantitative Metrics Bento (Flat Color-Blocked, Borderless & Shadowless) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mt-4 sm:mt-8">
-        {metricsData.map((metric) => (
-          <div
-            key={metric.id}
-            className="bg-surface rounded-2xl md:rounded-[24px] p-6 sm:p-8 md:p-10 flex flex-col justify-between min-h-[140px] sm:min-h-[160px] md:min-h-[180px]"
-          >
-            <span className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-1px] text-primary mb-8 sm:mb-12 md:mb-16 font-heading">
-              {metric.value}
-            </span>
-            <span className="text-xs sm:text-sm md:text-base text-body font-normal font-ui">
-              {metric.label}
-            </span>
+          {/* Editorial Images Dual Grid (Borderless, Shadowless, No Hover Scale) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {editorialImages.map((img) => (
+              <div
+                key={img.id}
+                className="relative rounded-2xl overflow-hidden bg-surface"
+              >
+                <img
+                  alt={img.alt}
+                  className="w-full h-full object-cover object-center"
+                  src={img.src}
+                  loading="lazy"
+                />
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
+
+        {/* Quantitative Metrics Bento (Flat Color-Blocked, Borderless & Shadowless) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {metricsData.map((metric) => (
+            <div
+              key={metric.id}
+              className="bg-surface rounded-2xl p-4 md:p-6 flex flex-col justify-between gap-12.5 md:gap-20 lg:gap-33"
+            >
+              <span className="text-2xl md:text-[28px] lg:text-[32px] font-medium tracking-[-1px] text-primary font-heading">
+                {metric.value}
+              </span>
+              <span className="text-base text-body font-normal font-ui">
+                {metric.label}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

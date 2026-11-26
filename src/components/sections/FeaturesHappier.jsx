@@ -6,9 +6,10 @@ import quoteIconSvg from '../../assets/icons/6a6732707fa09ead28b38ae8_quote-icon
  *
  * Implements:
  *   - Display LG negative-tracked heading
- *   - 2 wide top cards (Instant photo diagnosis, Advanced symptom analysis)
+ *   - Soft botanical sage background (#f1f8ee) per export/features.html
+ *   - 2 wide top cards (Instant photo diagnosis, Advanced symptom analysis) in bg-white
  *   - 3 bottom cards (Smart care scheduling, Live expert Q&A, and Dark highlight testimonial card)
- *   - Borderless, shadowless, flat surface color-blocked boxes
+ *   - Flat, borderless, shadowless cards per design guidelines & user screenshot
  *   - Official asset icons for cards and amber testimonial quote
  */
 export default function FeaturesHappier({ data = HAPPIER_FEATURES_DATA }) {
@@ -19,91 +20,92 @@ export default function FeaturesHappier({ data = HAPPIER_FEATURES_DATA }) {
 
   return (
     <section
-      className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 pb-16 sm:pb-24 md:pb-32"
+      className="bg-surface-alt py-15 px-5 md:py-20 md:px-7.5 lg:py-30 mx-3 overflow-hidden rounded-xl md:rounded-2xl lg:rounded-[20px]"
       data-purpose="happier-plant-life-features"
     >
-      <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 md:mb-16">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary tracking-[-1.5px] leading-tight font-heading">
-          {heading}
-        </h2>
-      </div>
-
-      <div className="flex flex-col gap-6">
-        {/* Top 2 wide feature cards — Flat, borderless, shadowless */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {topCards.map((card) => (
-            <div
-              key={card.id}
-              className="bg-surface rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col justify-between min-h-[260px] sm:min-h-[320px]"
-            >
-              <div>
-                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-primary tracking-tight font-heading">
-                  {card.title}
-                </h3>
-                <p className="text-body text-xs sm:text-sm md:text-base leading-relaxed mt-2.5 sm:mt-3 max-w-md font-heading">
-                  {card.description}
-                </p>
-              </div>
-              <div className="pt-6 sm:pt-8">
-                <img
-                  src={card.icon}
-                  alt={card.alt}
-                  className="w-7 sm:w-8 h-7 sm:h-8 object-contain"
-                />
-              </div>
-            </div>
-          ))}
+      <div className="w-full max-w-[1200px] flex flex-col mx-auto gap-10 md:gap-13">
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="font-heading text-[2rem] sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1.5px] lg:tracking-[-2px]">
+            {heading}
+          </h2>
         </div>
 
-        {/* Bottom 3 feature cards (including featured dark stat card) — Flat, borderless, shadowless */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {bottomCards.map((card) => (
-            <div
-              key={card.id}
-              className="bg-surface rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[250px] sm:min-h-[300px]"
-            >
-              <div>
-                <h3 className="text-lg sm:text-xl font-bold text-primary tracking-tight font-heading">
-                  {card.title}
-                </h3>
-                <p className="text-body text-xs sm:text-sm leading-relaxed mt-2.5 sm:mt-3 font-heading">
-                  {card.description}
-                </p>
-              </div>
-              <div className="pt-6 sm:pt-8">
-                <img
-                  src={card.icon}
-                  alt={card.alt}
-                  className="w-7 sm:w-8 h-7 sm:h-8 object-contain"
-                />
-              </div>
-            </div>
-          ))}
-
-          {/* Featured dark card — Flat, borderless, shadowless */}
-          <div className="bg-primary text-canvas rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[250px] sm:min-h-[300px] md:col-span-2 lg:col-span-1">
-            <div>
-              <div className="text-3xl sm:text-4xl font-bold text-canvas tracking-tight font-heading">
-                {testimonialCard.stat}
-              </div>
-              <div className="text-xs sm:text-sm text-neutral-2 mt-1 font-medium font-ui">
-                {testimonialCard.statLabel}
-              </div>
-            </div>
-            <div className="h-px bg-white/10 my-4" />
-            <div>
-              <div className="mb-2">
-                <img src={quoteIconSvg} alt="Quote" className="w-5 h-5 object-contain" />
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-2 leading-relaxed mt-1.5 font-heading">
-                {testimonialCard.quote}
-              </p>
-              <div className="mt-3.5">
-                <div className="text-xs font-semibold text-canvas font-heading">
-                  {testimonialCard.author}
+        <div className="flex flex-col gap-4">
+          {/* Top 2 wide feature cards — Flat, borderless, shadowless */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {topCards.map((card) => (
+              <div
+                key={card.id}
+                className="bg-white rounded-2xl lg:rounded-4xl p-4 md:p-8 flex flex-col justify-between gap-7 sm:gap-13 lg:gap-25"
+              >
+                <div className='flex flex-col gap-2 lg:gap-2.5'>
+                  <h3 className="font-heading text-lg md:text-[20px] text-primary font-medium tracking-tight">
+                    {card.title}
+                  </h3>
+                  <p className="font-ui text-[15px] md:text-base text-body leading-5.5 md:leading-relaxed font-normal">
+                    {card.description}
+                  </p>
                 </div>
-                <div className="text-[11px] text-muted mt-0.5 font-ui">
-                  {testimonialCard.source}
+                <div>
+                  <img
+                    src={card.icon}
+                    alt={card.alt}
+                    className="w-7 h-7 md:w-10 md:h-10 object-cover"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom 3 feature cards (including featured dark stat card) — Flat, borderless, shadowless */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {bottomCards.map((card) => (
+              <div
+                key={card.id}
+                className="bg-white rounded-2xl lg:rounded-4xl p-4 md:p-8 flex flex-col justify-between gap-7 sm:gap-13 lg:gap-25"
+              >
+                <div className='flex flex-col gap-2 lg:gap-2.5'>
+                  <h3 className="font-heading text-lg md:text-[20px] text-primary font-medium tracking-tight">
+                    {card.title}
+                  </h3>
+                  <p className="font-ui text-[15px] md:text-base text-body leading-5.5 md:leading-relaxed font-normal">
+                    {card.description}
+                  </p>
+                </div>
+                <div>
+                  <img
+                    src={card.icon}
+                    alt={card.alt}
+                    className="w-7 h-7 md:w-10 md:h-10 object-cover"
+                  />
+                </div>
+              </div>
+            ))}
+
+            {/* Featured dark card — Flat, borderless, shadowless */}
+            <div className="bg-primary text-canvas rounded-2xl lg:rounded-4xl p-5 md:p-8 flex flex-col justify-between gap-7 col-span-1 sm:col-span-2 lg:col-span-1">
+              <div className='flex flex-col gap-2 md:gap-2.5 border-b border-white/10 pb-7'>
+                <div className="text-3xl sm:text-4xl font-medium text-canvas tracking-tight font-heading">
+                  {testimonialCard.stat}
+                </div>
+                <div className="font-ui text-[15px] md:text-base text-neutral-2 leading-5.5 md:leading-relaxed font-normal">
+                  {testimonialCard.statLabel}
+                </div>
+              </div>
+              <div className='flex flex-col gap-4'>
+                <div>
+                  <img src={quoteIconSvg} alt="Quote" className="w-7 h-7 object-cover" />
+                  <p className="mt-2 font-ui text-[15px] md:text-base text-neutral-2 leading-5.5 md:leading-relaxed font-normal">
+                    {testimonialCard.quote}
+                  </p>
+                </div>
+                <div>
+                  <div className="font-heading font-medium text-canvas text-[15px] sm:text-[16px] leading-tight">
+                    {testimonialCard.author}
+                  </div>
+                  <div className="font-ui text-[13px] text-neutral-2 mt-1 leading-tight">
+                    {testimonialCard.source}
+                  </div>
                 </div>
               </div>
             </div>

@@ -21,7 +21,7 @@ import {
  */
 export default function Features() {
   return (
-    <div className="min-h-screen bg-canvas font-heading selection:bg-accent-1 selection:text-accent overflow-x-hidden">
+    <div className="min-h-screen bg-surface font-heading selection:bg-accent-1 selection:text-accent overflow-x-hidden">
       {/* ── Hero Container with Soft Sage Botanical Gradient ─────────── */}
       <div className="bg-linear-to-b from-[#f2f6ed] to-surface-alt mt-3 mx-3 rounded-xl md:rounded-2xl lg:rounded-[20px] overflow-hidden">
         {/* Navigation Header */}
@@ -32,7 +32,7 @@ export default function Features() {
       </div>
 
       {/* ── Main Content Container ───────────────────────────────────── */}
-      <main className="w-full items-center mx-auto bg-white overflow-x-hidden">
+      <main className="w-full items-center mx-auto bg-surface overflow-x-hidden">
         {/* Plant Thrive Section */}
         <FeaturesThrive />
 
@@ -44,10 +44,10 @@ export default function Features() {
       </main>
 
       {/* ── Dark CTA Banner ──────────────────────────────────────────── */}
-      <CtaBanner />
+      <CtaBanner bg="surface" />
 
       {/* ── Site Footer ──────────────────────────────────────────────── */}
-      <Footer />
+      <Footer bg="surface" />
     </div>
   );
 }

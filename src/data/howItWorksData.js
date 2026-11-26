@@ -45,4 +45,9 @@ export const HOW_IT_WORKS_DATA = {
 
 export const HOW_IT_WORKS_STEPS = HOW_IT_WORKS_DATA.steps;
 
+export const DOWNLOADS_HOW_IT_WORKS_DATA = {
+  title: 'Get started with easy\n3 steps',
+  steps: HOW_IT_WORKS_DATA.steps,
+};
+
 export default HOW_IT_WORKS_STEPS;

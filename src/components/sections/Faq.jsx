@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { FAQ_ITEMS } from '../../data/faq';
 
 /**
@@ -30,6 +31,7 @@ export default function Faq({
   className = '',
   defaultOpenId,
   allowMultiple = true,
+  bg,
 }) {
   const [openIds, setOpenIds] = useState(() => {
     const initial = new Set();
@@ -38,6 +40,10 @@ export default function Faq({
     }
     return initial;
   });
+
+  const location = useLocation();
+  const isFeaturesPage = bg === 'surface-alt' || location.pathname === '/pricing';
+  const bgClass = isFeaturesPage ? 'bg-surface-alt' : 'bg-surface';
 
   const [isVisible, setIsVisible] = useState(
     () => typeof IntersectionObserver === 'undefined'
@@ -86,7 +92,7 @@ export default function Faq({
   };
 
   return (
-    <section className={`bg-surface py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 rounded-t-xl md:rounded-t-2xl lg:rounded-t-[20px] ${className}`.trim()}>
+    <section className={`${bgClass} py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 rounded-t-xl md:rounded-t-2xl lg:rounded-t-[20px] ${className}`.trim()}>
       {/* The div just next to the section element tag */}
       <div
         ref={containerRef}
@@ -94,11 +100,10 @@ export default function Faq({
       >
         {/* Heading wrapper div — Fade reveal */}
         <div
-          className={`w-full lg:w-5/12 text-left transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isVisible
+          className={`w-full lg:w-5/12 text-left transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-8'
-          }`}
+            }`}
         >
           <h2 className="font-heading text-[32px] sm:text-[40px] lg:text-[48px] font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-[1.16]">
             {title || (
@@ -111,11 +116,10 @@ export default function Faq({
 
         {/* FAQ wrapper div — Staggered fade reveal */}
         <div
-          className={`w-full lg:w-7/12 flex flex-col gap-3 sm:gap-3.5 transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isVisible
+          className={`w-full lg:w-7/12 flex flex-col gap-3 sm:gap-3.5 transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-8'
-          }`}
+            }`}
         >
           {items.map((item, index) => {
             const itemId = item.id || `faq-${index}`;
@@ -184,9 +188,8 @@ export default function Faq({
                   role="region"
                   aria-labelledby={`faq-question-${itemId}`}
                   onClick={(e) => e.stopPropagation()}
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                    isOpen ? '[grid-template-rows:1fr] opacity-100' : '[grid-template-rows:0fr] opacity-0'
-                  }`}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? '[grid-template-rows:1fr] opacity-100' : '[grid-template-rows:0fr] opacity-0'
+                    }`}
                 >
                   <div className="overflow-hidden">
                     <p className="pt-3 sm:pt-4 font-heading text-xs sm:text-[14px] text-body leading-relaxed font-normal">

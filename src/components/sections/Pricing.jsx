@@ -29,7 +29,10 @@ import doubleLeafSvg from '../../assets/icons/6a6529946c56029a598d65ae_icon-13.s
 export default function Pricing({
   plans = PRICING_PLANS,
   benefits = PRICING_BENEFITS,
+  showBenefits = true,
   title,
+  as: Tag = 'h2',
+  centerHeading = false,
   billingCycle: controlledBillingCycle,
   onBillingCycleChange,
   className = '',
@@ -104,13 +107,21 @@ export default function Pricing({
         }`}
       >
         {/* Top Header Row: Heading & Toggle on left, Guarantees on right */}
-        <div className="mx-auto w-full max-w-[996px] flex flex-col md:flex-row justify-between gap-4 md:gap-0 text-left mb-10 sm:mb-13">
+        <div
+          className={`mx-auto w-full max-w-[996px] flex flex-col md:flex-row gap-4 md:gap-0 mb-10 sm:mb-13 ${
+            centerHeading
+              ? 'justify-center items-center text-center'
+              : 'justify-between text-left'
+          }`}
+        >
           {titleContent && (
-            <h2 className="font-heading text-[32px] sm:text-4xl md:text-[38px] lg:text-5xl font-medium tracking-[-1.5px] text-primary leading-[1.14]">
+            <Tag
+              className={`font-heading text-[32px] sm:text-4xl md:text-[38px] lg:text-5xl font-medium tracking-[-1.5px] text-primary leading-[1.14]`.trim()}
+            >
               {titleContent}
-            </h2>
+            </Tag>
           )}
-          {benefits && benefits.length > 0 && (
+          {showBenefits && benefits && benefits.length > 0 && (
             <div className="flex flex-col justify-end gap-3 text-left">
               {benefits.map((benefit, idx) => (
                 <div

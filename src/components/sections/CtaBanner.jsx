@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import brandIconSvg from '../../assets/icons/6a64d9bf2d2279d5e3a43461_Icon.svg';
 import { Button } from '../ui';
 
@@ -19,7 +20,12 @@ export default function CtaBanner({
   buttonText = 'Book Your Appointment',
   buttonHref = '#appointment',
   className = '',
+  bg,
 }) {
+  const location = useLocation();
+  const isFeaturesPage = bg === 'surface' || location.pathname === '/features';
+  const bgClass = isFeaturesPage ? 'bg-surface' : 'bg-canvas';
+
   const [isVisible, setIsVisible] = useState(
     () => typeof IntersectionObserver === 'undefined'
   );
@@ -55,7 +61,7 @@ export default function CtaBanner({
   }, []);
 
   return (
-    <section ref={containerRef} className={`w-full bg-canvas px-3 ${className}`}>
+    <section ref={containerRef} className={`w-full ${bgClass} px-3 ${className}`}>
       {/* The div next to the section element — Staggered fade reveal */}
       <div
         className="bg-primary px-5 py-15 sm:px-7.5 sm:py-20 lg:pt-36 lg:pb-40 text-canvas max-w-[1500px] mx-auto overflow-hidden relative"

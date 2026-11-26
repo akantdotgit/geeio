@@ -22,15 +22,16 @@ import {
  */
 export default function AboutUs() {
   return (
-    <div className="min-h-screen bg-canvas font-heading selection:bg-accent-1 selection:text-accent flex flex-col justify-between overflow-x-hidden">
-      {/* Navigation Header */}
-      <Navbar activePage="About Us" />
+    <div className="min-h-screen font-heading selection:bg-accent-1 selection:text-accent flex flex-col justify-between">
+      <div className="bg-linear-to-b from-[#f2f6ed] to-surface-alt mt-3 mx-3 rounded-xl md:rounded-2xl lg:rounded-[20px] overflow-hidden">
+        {/* Navigation Header */}
+        <Navbar activePage="About Us" />
 
-      {/* Main Content Area */}
-      <main className="w-full flex-grow flex flex-col items-center">
+        {/* Main Content Area */}
         {/* Section 1: Hero & Video Banner */}
         <AboutHero />
-
+      </div>
+      <main className="w-full flex-grow flex flex-col items-center">
         {/* Section 2: Mission & Metrics */}
         <AboutMission />
 
@@ -39,8 +40,8 @@ export default function AboutUs() {
 
         {/* Section 4: Leadership & Team Ticker */}
         <Team />
-      </main>
 
+      </main>
       {/* Dark CTA Banner */}
       <CtaBanner />
 

@@ -25,3 +25,6 @@ export { default as ContactSection } from './ContactSection';
 export { default as AboutHero } from './AboutHero';
 export { default as AboutMission } from './AboutMission';
 export { default as AboutPillars } from './AboutPillars';
+export { default as DownloadsHero } from './DownloadsHero';
+export { default as DownloadsSteps } from './DownloadsSteps';
+

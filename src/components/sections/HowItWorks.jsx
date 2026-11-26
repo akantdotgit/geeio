@@ -23,10 +23,12 @@ const DEFAULT_STEP_ICONS = {
  *
  * @param {Object} props
  * @param {Object} [props.data=HOW_IT_WORKS_DATA] - Steps and mockup data
+ * @param {'home'|'downloads'} [props.variant='home'] - Layout variant
  * @param {string} [props.className] - Optional section classes
  */
 export default function HowItWorks({
   data = HOW_IT_WORKS_DATA,
+  variant = 'home',
   className = '',
 }) {
   const { title, mockup, steps } = data;
@@ -126,6 +128,93 @@ export default function HowItWorks({
     0,
     Math.min(100, ((progress - 0.15) / 0.7) * 100)
   );
+
+  if (variant === 'downloads' || variant === '_2') {
+    const renderedTitle = title.includes('\n') ? (
+      <>
+        {title.split('\n')[0]}
+        <br />
+        {title.split('\n')[1]}
+      </>
+    ) : (
+      title
+    );
+
+    return (
+      <section
+        ref={sectionRef}
+        id="steps-section"
+        className={`w-full bg-canvas px-3 pb-3 relative z-10 ${className}`.trim()}
+      >
+        <div
+          ref={containerRef}
+          className={`w-full max-w-[1500px] mx-auto bg-surface-alt rounded-2xl md:rounded-3xl lg:rounded-[24px] pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20 lg:pb-24 px-4 sm:px-8 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          {/* Centered Headline */}
+          <div className="text-center max-w-lg mx-auto mb-8 sm:mb-12 px-4">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1px] sm:tracking-[-1.5px] lg:tracking-[-2px]">
+              {renderedTitle}
+            </h2>
+          </div>
+
+          {/* Centered White Card with Dynamic Scroll Timeline */}
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 max-w-[592px] w-full mx-auto shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-black/[0.04]">
+            <div className="relative">
+              {/* Background Track Line */}
+              <div
+                className="absolute left-[28px] sm:left-[32px] bottom-8 top-8 w-[3px] -translate-x-1/2 bg-neutral-200 rounded-full overflow-hidden pointer-events-none"
+                aria-hidden="true"
+              >
+                {/* Active Filled Progress Line */}
+                <div
+                  className="w-full bg-primary rounded-full transition-all duration-200 ease-out origin-top"
+                  style={{ height: `${lineProgressPercent}%` }}
+                />
+              </div>
+
+              {/* Steps Items */}
+              <div className="space-y-8 sm:space-y-10 relative z-10">
+                {steps.map((item) => (
+                  <div
+                    key={item.step || item.title}
+                    className="flex items-start gap-4 sm:gap-6"
+                  >
+                    {/* Circle Icon Container */}
+                    <div
+                      className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shrink-0 transition-all duration-500 ease-out shadow-xs border ${
+                        isStepActive(item.step)
+                          ? 'bg-[#f6f6f6] border-neutral-300'
+                          : 'bg-[#f6f6f6] border-neutral-200/60'
+                      }`}
+                    >
+                      <img
+                        src={resolveIconSrc(item)}
+                        alt={item.title || ''}
+                        className="w-6 h-6 sm:w-7 sm:h-7 object-contain"
+                      />
+                    </div>
+
+                    {/* Step Description */}
+                    <div className="pt-1 text-left flex-1">
+                      <h3 className="font-heading text-base sm:text-lg font-bold text-primary mb-1">
+                        {item.title}
+                      </h3>
+                      <p className="font-heading text-body text-xs sm:text-sm leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
 
   return (
     <section
