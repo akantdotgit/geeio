@@ -13,8 +13,8 @@ export default function BlogPage() {
       <Navbar activePage="Blog" />
       <main className="flex-1">
         <Blog />
-        <CtaBanner />
       </main>
+      <CtaBanner />
       <Footer />
     </div>
   );

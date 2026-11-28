@@ -3,6 +3,15 @@ import { Link } from 'react-router-dom';
 import { Button } from '../ui';
 import { COMPANION_ACCORDION_DATA } from '../../data/featuresData';
 import defaultCheckSvg from '../../assets/icons/6a653860558f120d4039f6e8_check.svg';
+import previewImg3 from '../../assets/images/6a653b2b558f120d403a4635_img-3.webp';
+import previewImg4 from '../../assets/images/6a653b2b4751a4538ba1fda6_img-4.webp';
+
+const ACCORDION_IMAGE_MAP = {
+  'weekly-reports': previewImg3,
+  'how-to-care': previewImg4,
+};
+
+const DEFAULT_PREVIEW_IMAGES = [previewImg3, previewImg4];
 
 /**
  * FeatureAccordion — Feature Section 3: Accordion Companion
@@ -26,6 +35,20 @@ export default function FeatureAccordion({
   className = '',
 }) {
   const { title, items = [], previews = [], ctaText, ctaHref, checkIcon } = data;
+
+  const displayPreviews =
+    previews.length > 0
+      ? previews.map((preview, index) => ({
+          ...preview,
+          src:
+            ACCORDION_IMAGE_MAP[preview.id] ||
+            DEFAULT_PREVIEW_IMAGES[index % DEFAULT_PREVIEW_IMAGES.length] ||
+            preview.src,
+        }))
+      : [
+          { id: 'weekly-reports', alt: 'Weekly plant care reports', src: previewImg3 },
+          { id: 'how-to-care', alt: 'How to care', src: previewImg4 },
+        ];
 
   const defaultOpenId =
     items.find((item) => item.defaultOpen)?.id || items[0]?.id || 'smart-id';
@@ -185,7 +208,7 @@ export default function FeatureAccordion({
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          {previews.map((preview) => (
+          {displayPreviews.map((preview) => (
             <div
               key={preview.id}
               className="w-full max-w-none md:max-w-[368px] mx-auto rounded-2xl overflow-hidden bg-canvas"

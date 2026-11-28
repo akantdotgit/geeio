@@ -103,9 +103,12 @@ export default function HowItWorks({
     return true;
   };
 
-  const getStepIconClasses = (stepNumber) => {
+  const getStepIconClasses = (
+    stepNumber,
+    size = 'w-15 h-15 md:w-18 lg:w-23 md:h-18 lg:h-23'
+  ) => {
     const base =
-      'w-15 h-15 md:w-18 lg:w-23 md:h-18 lg:h-23 rounded-full flex items-center justify-center shrink-0 transition-all duration-500 ease-out shadow-sm';
+      `${size} rounded-full flex items-center justify-center shrink-0 transition-all duration-500 ease-out shadow-sm`;
 
     return isStepActive(stepNumber)
       ? `${base} bg-primary text-white`
@@ -129,6 +132,16 @@ export default function HowItWorks({
     Math.min(100, ((progress - 0.15) / 0.7) * 100)
   );
 
+  const getSegmentFill = (index) => {
+    if (index === 0) {
+      return Math.min(100, Math.max(0, (lineProgressPercent / 50) * 100));
+    }
+    if (index === 1) {
+      return Math.min(100, Math.max(0, ((lineProgressPercent - 50) / 50) * 100));
+    }
+    return 0;
+  };
+
   if (variant === 'downloads' || variant === '_2') {
     const renderedTitle = title.includes('\n') ? (
       <>
@@ -144,55 +157,58 @@ export default function HowItWorks({
       <section
         ref={sectionRef}
         id="steps-section"
-        className={`w-full bg-canvas px-3 pb-3 relative z-10 ${className}`.trim()}
+        className={`w-full bg-canvas px-3 relative z-10 ${className}`.trim()}
       >
         <div
           ref={containerRef}
-          className={`w-full max-w-[1500px] mx-auto bg-surface-alt rounded-2xl md:rounded-3xl lg:rounded-[24px] pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20 lg:pb-24 px-4 sm:px-8 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
+          className={`w-full max-w-[1500px] bg-surface-alt rounded-t-2xl md:rounded-t-3xl lg:rounded-t-[24px] pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20 lg:pb-24 px-4 sm:px-8 overflow-hidden`}
         >
           {/* Centered Headline */}
-          <div className="text-center max-w-lg mx-auto mb-8 sm:mb-12 px-4">
+          <div className={`text-center max-w-lg mx-auto mb-8 sm:mb-12 px-4 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}>
             <h2 className="font-heading text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1px] sm:tracking-[-1.5px] lg:tracking-[-2px]">
               {renderedTitle}
             </h2>
           </div>
 
           {/* Centered White Card with Dynamic Scroll Timeline */}
-          <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 max-w-[592px] w-full mx-auto shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-black/[0.04]">
+          <div className={`bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 max-w-[592px] w-full mx-auto shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-black/[0.04] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}>
             <div className="relative">
-              {/* Background Track Line */}
-              <div
-                className="absolute left-[28px] sm:left-[32px] bottom-8 top-8 w-[3px] -translate-x-1/2 bg-neutral-200 rounded-full overflow-hidden pointer-events-none"
-                aria-hidden="true"
-              >
-                {/* Active Filled Progress Line */}
-                <div
-                  className="w-full bg-primary rounded-full transition-all duration-200 ease-out origin-top"
-                  style={{ height: `${lineProgressPercent}%` }}
-                />
-              </div>
-
               {/* Steps Items */}
               <div className="space-y-8 sm:space-y-10 relative z-10">
-                {steps.map((item) => (
+                {steps.map((item, index) => (
                   <div
                     key={item.step || item.title}
-                    className="flex items-start gap-4 sm:gap-6"
+                    className="relative flex items-start gap-4 sm:gap-6"
                   >
-                    {/* Circle Icon Container */}
+                    {/* Segment track line connecting to next step (never goes below the last circle) */}
+                    {index < steps.length - 1 && (
+                      <div
+                        className="absolute left-[28px] sm:left-[32px] top-7 sm:top-8 w-[3.5px] -translate-x-1/2 bg-neutral-2/50 pointer-events-none z-0 overflow-hidden rounded-full h-[calc(100%+2rem)] sm:h-[calc(100%+2.5rem)]"
+                        aria-hidden="true"
+                      >
+                        {/* Active Filled Progress Line */}
+                        <div
+                          className="w-full bg-primary rounded-full transition-all duration-200 ease-out origin-top"
+                          style={{ height: `${getSegmentFill(index)}%` }}
+                        />
+                      </div>
+                    )}
+
+                    {/* Circle Icon Container with scroll synchronized color transition */}
                     <div
-                      className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shrink-0 transition-all duration-500 ease-out shadow-xs border ${
-                        isStepActive(item.step)
-                          ? 'bg-[#f6f6f6] border-neutral-300'
-                          : 'bg-[#f6f6f6] border-neutral-200/60'
-                      }`}
+                      className={`relative z-10 ${getStepIconClasses(
+                        item.step,
+                        'w-14 h-14 sm:w-16 sm:h-16'
+                      )}`}
+                      id={`downloads-step-${item.step}-icon`}
                     >
                       <img
                         src={resolveIconSrc(item)}
                         alt={item.title || ''}
-                        className="w-6 h-6 sm:w-7 sm:h-7 object-contain"
+                        className="w-6 h-6 sm:w-7 sm:h-7 object-cover brightness-0 invert pointer-events-none select-none transition-transform duration-200"
+                        aria-hidden="true"
                       />
                     </div>
 
@@ -224,9 +240,8 @@ export default function HowItWorks({
     >
       <div
         ref={containerRef}
-        className={`w-full max-w-[1200px] mx-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}
+        className={`w-full max-w-[1200px] mx-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
       >
         {/* Centered Headline */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 md:mb-14 px-4">

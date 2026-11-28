@@ -1,6 +1,6 @@
 import phoneMockupImg from '../assets/images/6a68d04197b3a915c804b42e_phone-5.webp';
-import appStoreBadgeImg from '../assets/images/6a892604f669fd9b51854a89_app store.webp';
-import playStoreBadgeImg from '../assets/images/6a892603ecb36dc794d3e392_paly store.webp';
+import appStoreBadgeSvg from '../assets/icons/6a68d04ba22c118a34b3ec7f_app-store-button.svg';
+import playStoreBadgeSvg from '../assets/icons/6a68d04197b3a915c804b38e_google-play-button.svg';
 
 /**
  * Downloads Page Hero Data
@@ -10,8 +10,8 @@ export const DOWNLOADS_HERO_DATA = {
   subtitle: 'Pick up right where you left off whether you’re on your phone, tablet, or computer.',
   appStoreUrl: 'https://www.apple.com/app-store/',
   playStoreUrl: 'https://play.google.com/store/games?hl=en',
-  appStoreBadge: appStoreBadgeImg,
-  playStoreBadge: playStoreBadgeImg,
+  appStoreBadge: appStoreBadgeSvg,
+  playStoreBadge: playStoreBadgeSvg,
   mockupImage: phoneMockupImg,
   mockupAlt: 'Plantap App on Mobile',
 };

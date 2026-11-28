@@ -12,7 +12,7 @@ export const FOOTER_SECTIONS = [
     links: [
       { label: 'Features', to: '/features' },
       { label: 'Pricing', to: '/pricing' },
-      { label: 'Support', to: '/contact' },
+      { label: 'Download', to: '/download' },
     ],
   },
   {
@@ -28,8 +28,8 @@ export const FOOTER_SECTIONS = [
     id: 'resources',
     title: 'Resources',
     links: [
-      { label: 'Plant Care Guide', to: '/blog' },
       { label: 'Blog', to: '/blog' },
+      { label: 'Changelog', to: '/changelog' },
       { label: 'License', to: '/license' },
     ],
   },

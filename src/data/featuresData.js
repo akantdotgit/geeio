@@ -1,7 +1,7 @@
 import phoneScannerImg from '../assets/images/6a64f2062b5d37745f8122d5_phone-2.webp';
 import phone4Img from '../assets/images/6a66ec7ec8c0b694ee5f52b3_phone-4.webp';
 import snakePlantImg from '../assets/images/6a64f2066a966372f1d2d10b_plant-4.webp';
-import peaceLilyImg from '../assets/images/6a64f2053c08fde8e74b7975_plant-3.webp';
+import peaceLilyImg from '../assets/images/6a68296ae745e3630cc01858_plant-7.webp';
 import plantStatusPreview from '../assets/images/6a6823bf75b10031e70d40d6_img-5.webp';
 import growthProgressPreview from '../assets/images/6a6823bf75b10031e70d40ce_img-6.webp';
 

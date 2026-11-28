@@ -21,10 +21,10 @@ export default function NotFound() {
       <Navbar activePage="" />
 
       {/* ── 404 Hero Section ─────────────────────────────────────────── */}
-      <main className="w-full flex-1 flex flex-col items-center justify-center px-4 py-12 md:py-20 text-center">
+      <main className="w-full flex-1 flex flex-col items-center justify-center py-15 px-5 md:py-20 md:px-7.5 lg:py-30 text-center">
         <div className="w-full max-w-[1200px] mx-auto flex flex-col items-center justify-center">
           {/* 404 Cactus Illustration */}
-          <div className="w-full max-w-[500px] mx-auto flex items-center justify-center transition-transform duration-500 hover:scale-[1.02]">
+          <div className="w-full max-w-[500px] mx-auto flex items-center justify-center">
             <img
               src={cactusSvg}
               alt="404 Cactus Illustration"

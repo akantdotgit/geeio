@@ -4,7 +4,7 @@ import { Button } from '../ui';
 import { HEALTHY_CARE_DATA } from '../../data/featuresData';
 import checkIconSvg from '../../assets/icons/6a653860558f120d4039f6e8_check.svg';
 import defaultScannerImg from '../../assets/images/6a64f2062b5d37745f8122d5_phone-2.webp';
-import defaultPlantImg from '../../assets/images/6a64f2053c08fde8e74b7975_plant-3.webp';
+import badgePlantSvg from '../../assets/icons/6a653b2cdb0d110395d3779b_plant-6.svg';
 
 /**
  * FeatureHealthyCare — Feature Section 2: Healthy Care
@@ -28,7 +28,7 @@ export default function FeatureHealthyCare({
     data;
 
   const scannerImgSrc = scannerImg?.src || defaultScannerImg;
-  const plantImgSrc = badge?.plantImg?.src || defaultPlantImg;
+  const plantImgSrc = badgePlantSvg;
 
   const [isVisible, setIsVisible] = useState(
     () => typeof IntersectionObserver === 'undefined'

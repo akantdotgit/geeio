@@ -27,4 +27,7 @@ export { default as AboutMission } from './AboutMission';
 export { default as AboutPillars } from './AboutPillars';
 export { default as DownloadsHero } from './DownloadsHero';
 export { default as DownloadsSteps } from './DownloadsSteps';
-
+export { default as PrivacyContent } from './PrivacyContent';
+export { default as LicenseContent } from './LicenseContent';
+export { default as TermsContent } from './TermsContent';
+export { default as ChangelogContent } from './ChangelogContent';

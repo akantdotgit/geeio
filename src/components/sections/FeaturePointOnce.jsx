@@ -15,10 +15,12 @@ const ICON_FALLBACK_MAP = {
   'potted_plant': iconCarePlan,
 };
 
-const PREVIEW_FALLBACK_MAP = {
+const PREVIEW_IMAGE_MAP = {
   'plants-status': plantStatusPreview,
   'growth-progress': growthProgressPreview,
 };
+
+const DEFAULT_PREVIEW_IMAGES = [plantStatusPreview, growthProgressPreview];
 
 /**
  * FeaturePointOnce — Feature Section 1: Point Once
@@ -81,10 +83,11 @@ export default function FeaturePointOnce({
   };
 
   const resolvePreview = (preview, index) => {
-    if (preview.src && typeof preview.src === 'string' && !preview.src.includes('googleusercontent.com')) {
-      return preview.src;
-    }
-    return PREVIEW_FALLBACK_MAP[preview.id] || (index === 0 ? plantStatusPreview : growthProgressPreview) || preview.src;
+    return (
+      PREVIEW_IMAGE_MAP[preview.id] ||
+      DEFAULT_PREVIEW_IMAGES[index % DEFAULT_PREVIEW_IMAGES.length] ||
+      plantStatusPreview
+    );
   };
 
   return (

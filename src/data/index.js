@@ -46,4 +46,22 @@ export {
   DOWNLOADS_STEPS,
   default as downloadsData,
 } from './downloadsData';
-
+export {
+  PRIVACY_HEADER,
+  PRIVACY_SECTIONS,
+} from './privacyData';
+export {
+  LICENSE_HEADER,
+  LICENSE_CATEGORIES,
+  default as licenseData,
+} from './licenseData';
+export {
+  TERMS_HEADER,
+  TERMS_SECTIONS,
+  default as termsData,
+} from './termsData';
+export {
+  CHANGELOG_HEADER,
+  CHANGELOG_ENTRIES,
+  default as changelogData,
+} from './changelogData';
