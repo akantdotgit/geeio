@@ -33,7 +33,7 @@ const MOBILE_PAGES = [
   { label: 'Features', to: '/features' },
   { label: 'Blog', to: '/blog' },
   { label: 'Downloads', to: '/downloads' },
-  { label: 'Support', to: '/contact' },
+  { label: 'Contact', to: '/contact' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'Privacy Policy', to: '/privacy' },
   { label: 'Terms & Condition', to: '/terms' },

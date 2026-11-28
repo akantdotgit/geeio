@@ -56,8 +56,7 @@ export function MegaMenuPanel({
     { label: 'Features', to: '/features' },
     { label: 'Blog', to: '/blog' },
     { label: 'Downloads', to: '/downloads' },
-    { label: 'Support', to: '/contact' },
-    { label: 'Pricing', to: '/pricing' },
+    { label: 'Contact', to: '/contact' },
   ];
 
   const morePages = [

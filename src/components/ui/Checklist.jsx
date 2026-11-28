@@ -9,18 +9,19 @@ import checkSvg from '../../assets/icons/6a6522c65ea1b6c86733b689_b5fd4b4f310fa3
  * @param {Object} props
  * @param {string[]} props.items - Array of bullet item strings
  * @param {string} [props.className] - Additional classes for ul container
+ * @param {string} [props.itemClassName] - Additional classes for li items
  */
-export default function Checklist({ items = [], className = '' }) {
+export default function Checklist({ items = [], className = '', itemClassName = '' }) {
   if (!items || items.length === 0) return null;
 
   return (
     <ul
-      className={`space-y-2.5 font-heading text-sm text-body ${className}`.trim()}
+      className={`space-y-3 font-heading text-body ${className}`.trim()}
     >
       {items.map((item, index) => (
-        <li key={index} className="flex items-center gap-2.5">
+        <li key={index} className={`flex items-center gap-3 ${itemClassName}`.trim()}>
           <span
-            className="flex items-center justify-center shrink-0 w-4 h-4 sm:w-[18px] sm:h-[18px]"
+            className="flex items-center justify-center shrink-0 w-5 h-5 mt-0.5"
             aria-hidden="true"
           >
             <img
@@ -30,7 +31,7 @@ export default function Checklist({ items = [], className = '' }) {
               aria-hidden="true"
             />
           </span>
-          <span className="leading-snug">{item}</span>
+          <span className="leading-relaxed">{item}</span>
         </li>
       ))}
     </ul>
