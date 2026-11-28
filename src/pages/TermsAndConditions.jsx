@@ -1,27 +1,33 @@
-import { Link } from 'react-router-dom';
 import { Navbar, Footer } from '../components/layout';
-import { Button } from '../components/ui';
+import { TermsContent, CtaBanner } from '../components/sections';
+import { TERMS_HEADER, TERMS_SECTIONS } from '../data/termsData';
 
+/**
+ * TermsAndConditions — Geeio Terms & Conditions Page
+ *
+ * Implements:
+ *   - Non-floating Geeio brand Navbar with active state on "Terms & Condition"
+ *   - TermsContent section (strictly borderless and shadowless per specification)
+ *   - Geeio Design System tokens (Plus Jakarta Sans editorial, Inter UI, brand colors)
+ *   - Dark CTA banner ("Start taking care of your plant")
+ *   - Geeio Footer with QR code download directory and legal links
+ *   - Fully responsive across mobile, tablet, and desktop breakpoints
+ */
 export default function TermsAndConditions() {
   return (
-    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between">
+    <div className="min-h-screen bg-canvas font-heading selection:bg-accent-1 selection:text-accent overflow-x-hidden flex flex-col justify-between">
+      {/* ── Navigation Header ─────────────────────────────────────────── */}
       <Navbar activePage="Terms & Condition" />
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-20 text-center">
-        <div className="max-w-xl mx-auto bg-surface rounded-3xl p-10 sm:p-14 border border-neutral-2/40">
-          <span className="font-ui text-xs font-semibold text-accent uppercase tracking-widest mb-3 block">
-            Geeio Legal
-          </span>
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-1.5px] text-primary mb-4">
-            Terms & Conditions
-          </h1>
-          <p className="font-heading text-body text-base sm:text-lg mb-8 leading-relaxed">
-            Coming soon. Review terms of service, acceptable use policies, and subscription details.
-          </p>
-          <Button as={Link} to="/" variant="primary">
-            Back to Home
-          </Button>
-        </div>
+
+      {/* ── Main Content Container ───────────────────────────────────── */}
+      <main>
+        <TermsContent header={TERMS_HEADER} sections={TERMS_SECTIONS} />
       </main>
+
+      {/* ── Dark CTA Banner ──────────────────────────────────────────── */}
+      <CtaBanner />
+
+      {/* ── Site Footer ──────────────────────────────────────────────── */}
       <Footer />
     </div>
   );
