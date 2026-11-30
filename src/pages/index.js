@@ -3,7 +3,7 @@ export { default as Features } from './Features';
 export { default as Pricing } from './Pricing';
 export { default as Contact } from './Contact';
 export { default as AboutUs } from './AboutUs';
-export { default as BlogPage } from './BlogPage';
+export { default as Blog, default as BlogPage } from './Blog';
 export { default as Article } from './Article';
 export { default as Downloads } from './Downloads';
 export { default as PrivacyPolicy } from './PrivacyPolicy';
