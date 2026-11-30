@@ -213,37 +213,6 @@ export const COMPANION_ACCORDION_DATA = {
   ctaHref: '/downloads',
 };
 
-export const EXTENDED_FEATURES = [
-  {
-    id: 'photo-diagnosis',
-    title: 'Instant photo diagnosis',
-    description:
-      'Snap a picture of any leaf spot, wilting stem, or unusual growth. Our AI identifies the issue in seconds and gives you a clear action plan to nurse your plant back to health.',
-    icon: iconCamera,
-  },
-  {
-    id: 'symptom-analysis',
-    title: 'Advanced symptom analysis',
-    description:
-      "Describe what you're seeing and let AI cross-reference thousands of plant conditions. Get a detailed breakdown of possible causes, severity levels, and step-by-step treatment options.",
-    icon: iconSearchAnalytics,
-  },
-  {
-    id: 'smart-scheduling',
-    title: 'Smart care scheduling',
-    description:
-      "Receive timely reminders for watering, feeding, pruning, and repotting based on each plant's species, age, and environment for plant.",
-    icon: iconClock,
-  },
-  {
-    id: 'expert-qa',
-    title: 'Live expert Q&A',
-    description:
-      'Have a question that needs a deeper answer? Chat with our AI plant specialist anytime to troubleshoot pests, soil issues, lighting needs.',
-    icon: iconChat,
-  },
-];
-
 export const FEATURES_HERO_DATA = {
   title: 'Smarter care\n for every plant',
   description:
@@ -387,7 +356,6 @@ export default {
   POINT_ONCE_DATA,
   HEALTHY_CARE_DATA,
   COMPANION_ACCORDION_DATA,
-  EXTENDED_FEATURES,
   FEATURES_HERO_DATA,
   THRIVE_FEATURES_DATA,
   HAPPIER_FEATURES_DATA,

@@ -23,8 +23,8 @@ export const BENTO_STATS = [
     id: 'plants-identified',
     stat: '2M+',
     label: 'Plants identified & diagnosed',
-    theme: 'surface-alt', // #E4EFD3
-    bgClass: 'bg-[#e2edd3]',
+    theme: 'surface-alt',
+    bgClass: 'bg-surface-alt',
     textColor: 'text-primary',
     labelColor: 'text-body',
   },
@@ -32,8 +32,8 @@ export const BENTO_STATS = [
     id: 'active-growers',
     stat: '98%',
     label: 'Active plants growers',
-    theme: 'primary', // #0E160F / #111A14
-    bgClass: 'bg-[#0E160F] text-white',
+    theme: 'primary',
+    bgClass: 'bg-primary text-white',
     textColor: 'text-white',
     labelColor: 'text-white',
   },

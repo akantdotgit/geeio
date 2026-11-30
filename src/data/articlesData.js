@@ -14,7 +14,7 @@ import avatar3Img from '../assets/images/6a68b17a4bff69e59b690248_avatar-3.webp'
  *
  * Source: export/blog.html and export/article.html
  */
-export const ARTICLES = [
+const ARTICLES = [
   {
     slug: 'the-right-watering-schedule-for-every-plant',
     readTime: '6 min read',
@@ -53,5 +53,4 @@ export const ARTICLES = [
   },
 ];
 
-export const articlesData = ARTICLES;
 export default ARTICLES;

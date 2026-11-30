@@ -19,7 +19,6 @@ export const DOWNLOADS_HERO_DATA = {
 /**
  * Downloads Page 3-Steps Section Data
  */
-export const DOWNLOADS_STEPS_TITLE = 'Get started with easy\n3 steps';
 
 export const DOWNLOADS_STEPS = [
   {
@@ -41,9 +40,3 @@ export const DOWNLOADS_STEPS = [
     icon: 'plant',
   },
 ];
-
-export default {
-  hero: DOWNLOADS_HERO_DATA,
-  stepsTitle: DOWNLOADS_STEPS_TITLE,
-  steps: DOWNLOADS_STEPS,
-};

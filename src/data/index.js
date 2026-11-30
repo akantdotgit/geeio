@@ -3,16 +3,15 @@
  * Barrel export for all Geeio mock and structured data arrays
  */
 
-export { FAQ_ITEMS, default as faqData } from './faq';
+export { FAQ_ITEMS, default as faqData } from './faqData';
 export { PRICING_PLANS, PRICING_BENEFITS, PRICING_FAQS, default as pricingData } from './pricingData';
 export {
-  TESTIMONIALS,
-  BENTO_STATS,
   HERO_SOCIAL_PROOF,
+  TESTIMONIALS,
   HOME_TESTIMONIALS_DATA,
   default as testimonialsData,
 } from './testimonialsData';
-export { TEAM_MEMBERS, ABOUT_METRICS, default as teamData } from './teamData';
+export { TEAM_MEMBERS, default as teamData } from './teamData';
 export {
   ABOUT_HERO_DATA,
   ABOUT_MISSION_DATA,
@@ -22,7 +21,6 @@ export {
 } from './aboutData';
 export {
   CORE_CAPABILITIES,
-  EXTENDED_FEATURES,
   COMPLIANCE_BADGES,
   POINT_ONCE_DATA,
   HEALTHY_CARE_DATA,
@@ -32,18 +30,16 @@ export {
   HAPPIER_FEATURES_DATA,
   default as featuresData,
 } from './featuresData';
-export { HOW_IT_WORKS_STEPS, HOW_IT_WORKS_DATA, default as howItWorksData } from './howItWorksData';
+export { HOW_IT_WORKS_DATA, default as howItWorksData } from './howItWorksData';
 export { BLOG_POSTS, default as blogData } from './blogData';
 export { FEATURED_BRANDS } from './featuredData';
-export { HERO_TICKER_CARDS, HERO_PHONE_MOCKUP, default as heroTickerData } from './heroTicker';
+export { HERO_TICKER_CARDS, HERO_PHONE_MOCKUP, default as heroTickerData } from './heroTickerData';
 export { FOOTER_SECTIONS, BOTTOM_LINKS, FOOTER_COPYRIGHT } from './footerData';
-export { ARTICLES, articlesData, default as articlesDataDefault } from './articlesData';
-export { ARTICLE_FAQS, articleFaq, default as articleFaqDefault } from './articleFaq';
+export { ARTICLES, default as articlesDataDefault } from './articlesData';
+export { ARTICLE_FAQS, default as articleFaqDefault } from './articleFaqData';
 export { CONTACT_PAGE_DATA, CONTACT_METHODS, default as contactData } from './contactData';
 export {
   DOWNLOADS_HERO_DATA,
-  DOWNLOADS_STEPS_TITLE,
-  DOWNLOADS_STEPS,
   default as downloadsData,
 } from './downloadsData';
 export {

@@ -9,25 +9,6 @@ import member6Img from '../assets/images/6a619d997ef351a3e043bffa_Team Member 6.
  * src/data/teamData.js
  * Leadership, botanical experts, and company metrics for the About page
  */
-
-export const ABOUT_METRICS = [
-  {
-    id: 'species',
-    value: '15K+',
-    label: 'Plant species',
-  },
-  {
-    id: 'accuracy',
-    value: '98%',
-    label: 'AI detection accuracy',
-  },
-  {
-    id: 'identified',
-    value: '2M+',
-    label: 'Plants identified',
-  },
-];
-
 export const TEAM_MEMBERS = [
   {
     id: 'michael-carter',

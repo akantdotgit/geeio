@@ -87,10 +87,3 @@ export const ABOUT_PILLARS_DATA = {
     },
   ],
 };
-
-export default {
-  hero: ABOUT_HERO_DATA,
-  mission: ABOUT_MISSION_DATA,
-  metrics: ABOUT_METRICS_DATA,
-  pillars: ABOUT_PILLARS_DATA,
-};
