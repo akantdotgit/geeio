@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useId } from 'react';
 import { Link } from 'react-router-dom';
+import { DOWNLOADS_HERO_DATA } from '../../data/downloadsData';
 import phoneImage from '../../assets/images/mega-menu-phone.webp';
 import appStoreBadge from '../../assets/icons/6a68d04ba22c118a34b3ec7f_app-store-button.svg';
 import googlePlayBadge from '../../assets/icons/6a68d04197b3a915c804b38e_google-play-button.svg';
@@ -148,8 +149,10 @@ export function MegaMenuPanel({
 
         {/* App Store & Google Play Badges */}
         <div className="flex items-center gap-2.5 justify-center w-full">
-          <Link
-            to="/downloads"
+          <a
+            href={DOWNLOADS_HERO_DATA.appStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block transition-opacity duration-200 hover:opacity-85 focus-ring rounded-xl"
             aria-label="Download on the App Store"
           >
@@ -158,9 +161,11 @@ export function MegaMenuPanel({
               alt="Download on the App Store"
               className="h-[40px] w-auto"
             />
-          </Link>
-          <Link
-            to="/downloads"
+          </a>
+          <a
+            href={DOWNLOADS_HERO_DATA.playStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block transition-opacity duration-200 hover:opacity-85 focus-ring rounded-xl"
             aria-label="Get it on Google Play"
           >
@@ -169,7 +174,7 @@ export function MegaMenuPanel({
               alt="Get it on Google Play"
               className="h-[40px] w-auto"
             />
-          </Link>
+          </a>
         </div>
       </div>
     </div>
