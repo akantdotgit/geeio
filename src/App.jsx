@@ -6,7 +6,7 @@ import {
   Pricing,
   Contact,
   AboutUs,
-  BlogPage,
+  Blog,
   Article,
   Downloads,
   PrivacyPolicy,
@@ -39,7 +39,7 @@ export default function App() {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<AboutUs />} />
-        <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<Article />} />
         <Route path="/downloads" element={<Downloads />} />
         <Route path="/download" element={<Navigate to="/downloads" replace />} />

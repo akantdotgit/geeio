@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useScrollReveal } from '../../hooks';
 import qrCodeScanSvg from '../../assets/icons/6a64d9bf017eec0969201883_QR Code Scan.svg';
 import {
   FOOTER_SECTIONS,
@@ -23,39 +23,7 @@ export default function Footer({ className = '', bg }) {
   const isFeaturesPage = bg === 'surface' || location.pathname === '/features';
   const bgClass = isFeaturesPage ? 'bg-surface' : 'bg-canvas';
 
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
     <footer
@@ -89,7 +57,7 @@ export default function Footer({ className = '', bg }) {
 
           {/* Column 4: QR Code App Download */}
           <div className="flex flex-col items-center">
-            <div className="flex flex-col items-center gap-3">
+            <div className="flex flex-col items-center gap-3 focus-ring rounded-lg" aria-label="Download app">
               <div className="bg-canvas p-1.75 rounded-lg outline-1 outline-canvas/30 outline-offset-6 select-none">
                 <img
                   src={qrCodeScanSvg}
@@ -126,17 +94,19 @@ export default function Footer({ className = '', bg }) {
           ))}
 
           {/* Mobile QR Code App Download */}
-          <div className="pt-2 flex flex-col items-center gap-3">
-            <div className="bg-canvas p-1.75 rounded-lg outline-1 outline-canvas/30 outline-offset-6 select-none">
-              <img
-                src={qrCodeScanSvg}
-                alt="QR Code Scan to download Geeio app"
-                className="w-15 h-15 object-fill"
-              />
+          <div className="pt-2 flex flex-col items-center">
+            <div className="flex flex-col items-center gap-3 focus-ring rounded-lg" aria-label="Download app">
+              <div className="bg-canvas p-1.75 rounded-lg outline-1 outline-canvas/30 outline-offset-6 select-none">
+                <img
+                  src={qrCodeScanSvg}
+                  alt="QR Code Scan to download Geeio app"
+                  className="w-15 h-15 object-fill"
+                />
+              </div>
+              <span className="font-ui text-xs sm:text-sm text-surface font-medium text-center">
+                Download app
+              </span>
             </div>
-            <span className="font-ui text-xs sm:text-sm text-surface font-medium text-center">
-              Download app
-            </span>
           </div>
         </div>
 

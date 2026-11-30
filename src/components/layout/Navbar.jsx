@@ -185,7 +185,7 @@ export default function Navbar({
                 end={to === '/'}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) => [
-                  'font-ui font-medium text-sm px-3 transition-colors',
+                  'font-ui font-medium text-sm px-3 rounded-lg transition-colors focus-ring',
                   isActive
                     ? ' text-accent'
                     : 'text-neutral-1 hover:text-accent',
@@ -200,7 +200,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setMobilePagesOpen((prev) => !prev)}
-                className="flex items-center justify-between font-ui text-sm px-3 text-neutral-1 font-medium cursor-pointer text-left focus-ring active:text-accent transition-colors"
+                className="flex items-center justify-between font-ui text-sm px-3 text-neutral-1 font-medium cursor-pointer text-left active:text-accent rounded-lg transition-colors focus-ring"
               >
                 <span>Pages</span>
                 <svg
@@ -230,7 +230,7 @@ export default function Navbar({
                       key={page.to}
                       to={page.to}
                       onClick={() => setMobileOpen(false)}
-                      className="font-heading text-sm text-body hover:text-accent py-1 px-2 rounded-lg transition-colors"
+                      className="font-heading text-sm text-body hover:text-accent py-1 px-2 rounded-lg transition-colors focus-ring"
                     >
                       {page.label}
                     </Link>
