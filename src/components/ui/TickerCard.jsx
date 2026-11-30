@@ -1,7 +1,8 @@
-import { Button } from '../ui';
+import { Link } from 'react-router-dom';
+import Button from './Button';
 
 /**
- * Card — Geeio Hero Ticker Card component
+ * TickerCard — Geeio Hero Ticker Card component
  *
  * Renders individual cards used in the HeroCardTicker moving track:
  * 1. `badges` (e.g. Snake plant with botanical condition icons)
@@ -22,7 +23,7 @@ import { Button } from '../ui';
  * @param {string} [props.className] - Additional classes for card container
  * @param {React.ReactNode} [props.children] - Optional custom children
  */
-export default function Card({
+export default function TickerCard({
   card,
   type,
   title,
@@ -125,8 +126,8 @@ export default function Card({
         {/* 2. CTA Variant: Action button */}
         {cardType === 'cta' && cardData.cta && (
           <Button
-            as="a"
-            href={cardData.cta.href || '#'}
+            as={Link}
+            to={cardData.cta.href || '/downloads'}
             variant="primary-sm"
             className="!text-[11px] sm:!text-[12px] !font-semibold !px-4 sm:!px-5 !py-1.5 sm:!py-2 !rounded-full !w-fit !leading-tight !h-auto inline-flex"
           >

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useScrollReveal } from '../../hooks';
 import { BLOG_POSTS } from '../../data/blogData';
 import { Button } from '../ui';
 import dateIconSvg from '../../assets/icons/6a6837c16c2a7b435b638ec6_date.svg';
@@ -26,7 +27,7 @@ function BlogCard({ post }) {
       {/* Thumbnail Aspect Container */}
       <Link
         to={`/blog/${post.slug}`}
-        className="relative block w-full aspect-[16/10] rounded-xl overflow-hidden bg-surface-alt"
+        className="relative block w-full aspect-[16/10] rounded-xl overflow-hidden bg-surface-alt focus-ring"
       >
         <img
           alt={post.title}
@@ -55,7 +56,7 @@ function BlogCard({ post }) {
 
       {/* Card Content */}
       <div className="pt-4 md:pt-6 flex flex-col items-start flex-grow">
-        <Link to={`/blog/${post.slug}`}>
+        <Link to={`/blog/${post.slug}`} className='focus-ring'>
           <h3 className="font-heading text-2xl md:text-[28px] lg:text-[32px] text-primary tracking-[-0.5px] sm:tracking-[-1px] hover:text-accent transition-colors leading-snug cursor-pointer">
             {post.title}
           </h3>
@@ -81,7 +82,7 @@ function BlogCard({ post }) {
 }
 
 /**
- * Blog — Plant Care Tips & Expert Insights Section
+ * BlogSection — Plant Care Tips & Expert Insights Section
  *
  * Faithfully recreates the Blog section following AGENTS.md design tokens:
  * - Semantic `<section>` element on canvas background (`bg-canvas`)
@@ -96,12 +97,15 @@ function BlogCard({ post }) {
  * @param {string} [props.className=''] - Additional CSS classes
  * @param {string} [props.id='blog-section'] - DOM ID for section anchor
  */
-export default function Blog({
+export default function BlogSection({
   posts = BLOG_POSTS,
   title,
   className = '',
   id = 'blog-section',
 }) {
+  const [headerRef, isHeaderVisible] = useScrollReveal();
+  const [gridRef, isGridVisible] = useScrollReveal();
+
   return (
     <section
       id={id}
@@ -110,7 +114,10 @@ export default function Blog({
     >
       {/* Hero / Blog Header Section */}
       <div
-        className="max-w-4xl mx-auto px-4 pt-10 sm:pt-16 md:pt-20 pb-8 sm:pb-12 text-center"
+        ref={headerRef}
+        className={`max-w-4xl mx-auto px-4 pt-10 sm:pt-16 md:pt-20 pb-8 sm:pb-12 text-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isHeaderVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}
         data-purpose="hero-title"
       >
         <h2 className="font-heading text-[40px] sm:text-[45px] md:text-[56px] lg:text-[64px] font-medium tracking-[-2px] lg:tracking-[-2.5px] text-primary leading-[1.12] max-w-3xl mx-auto">
@@ -125,7 +132,10 @@ export default function Blog({
 
       {/* Blog Posts Grid Section */}
       <div
-        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24"
+        ref={gridRef}
+        className={`max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 transition-all duration-700 delay-100 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isGridVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}
         data-purpose="blog-grid-section"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
