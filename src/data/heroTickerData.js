@@ -1,5 +1,8 @@
 import heroPhoneMockupImg from '../assets/images/6a64f206429bff76b574a103_phone-1-p-800.webp';
 import plant1Img from '../assets/images/6a64f2068a837f18d051e77e_plant-1.webp';
+import plant2Img from '../assets/images/6a64f205dea7200f9c543f3e_plant-2.webp';
+import plant3Img from '../assets/images/6a64f2053c08fde8e74b7975_plant-3.webp';
+import plant4Img from '../assets/images/6a64f2066a966372f1d2d10b_plant-4.webp';
 
 /**
  * src/data/heroTicker.js
@@ -15,7 +18,7 @@ export const HERO_TICKER_CARDS = [
     title: 'Snake plant',
     description: "Diagnose your plant. The Geeio give your result what's your plant need to serve.",
     image: {
-      src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAW0uBuVAOB5ZvAnCI02FO-ped0TDawHSuecfg3SwmlAFpp6JaNtuCc4ruyjEGibn-N-74mFPGOWYGneszFxJNBAWXPl8FXVxaXmvgboFH4wcw4WGcQp_6XQBzEtRkl1d6fIxV47EHJwG6lJDqkUdzrBC3Vr477fVpj1TpWbQzbrkTh5Ah5HhmVVHM1I7u7zTn77PFbpppaNI1_U4TK2EIdw50EH9YgeI_4HtqpKEKX_eh1piWLEusXM6f5cD_nsvENE0U',
+      src: plant4Img,
       alt: 'Snake plant',
       fit: 'contain',
     },
@@ -33,7 +36,7 @@ export const HERO_TICKER_CARDS = [
     },
     cta: {
       label: 'Start now',
-      href: '#',
+      href: '/downloads',
     },
   },
   {
@@ -42,13 +45,13 @@ export const HERO_TICKER_CARDS = [
     title: 'Check your plant',
     description: 'Take photos, start diagnose diseases, & get plant care tips.',
     image: {
-      src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDthWeKw_G_Ji_08Gmxk46gHQAYrorPiN1unL4Erst1uvCk1uiusa2VumUwnCIiJ794Q6Yi5pgmv20a7mJ0rOQQz7LQJEHmmy13-N6350vW9LkP3tkl7iN-Upj5nbh144nNqcSkAID1yFJ3ClqXRkrj-ikTfcEyDqqgAfIFBPJ4YZbiCqDQrJ_sgI_2AZouwGs6dOd75N8qSXsbyK-dl4kRwH6HJJj8LLN7qvOajTtvPM1sq7ZjjYh06EUb6jVZQqi4Cco',
+      src: plant3Img,
       alt: 'Check your plant',
       fit: 'contain',
     },
     cta: {
       label: 'Diagnose',
-      href: '#',
+      href: '/features',
     },
   },
   {
@@ -57,7 +60,7 @@ export const HERO_TICKER_CARDS = [
     title: 'Plant care reminder',
     description: 'Set your plant care with Geeio',
     image: {
-      src: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB0XFnISSmtHGXDSe90wbfIyF-e1ZeDUujHLRAZ66iqMHVW-qRNDdfC-PWDHVnwEDaxp7JMeec5U6st2Ow_-KRy6E3H6oukgdX8OwwNzjlkP_FiYug6zqKo3gGdo9m25ByfBvt7XL7zWRPGi4vk2q3ZkOnQ9XBXEFWeYXobAn8OF_SgKG5WXFUmlBMpRUfPlwK3D-IvgvbCXJ5L1dLa44oJrhz2Ou4lkqEDAmSND-tte1o-fY5Zyqrfh114HuPC0FuKZO4',
+      src: plant2Img,
       alt: 'Plant care reminder',
       fit: 'cover',
       containerClassName: 'rounded-2xl overflow-hidden bg-surface-container',

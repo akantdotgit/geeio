@@ -4,7 +4,7 @@
  *
  * Source: export/article.html
  */
-export const ARTICLE_FAQS = [
+const ARTICLE_FAQS = [
   {
     question: 'How often should I water my plants?',
     answer:
@@ -27,5 +27,4 @@ export const ARTICLE_FAQS = [
   },
 ];
 
-export const articleFaq = ARTICLE_FAQS;
 export default ARTICLE_FAQS;
