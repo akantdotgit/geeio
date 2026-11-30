@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useScrollReveal } from '../../hooks';
 import { DOWNLOADS_HERO_DATA } from '../../data/downloadsData';
 
 /**
@@ -23,39 +23,7 @@ export default function DownloadsHero({ data = DOWNLOADS_HERO_DATA }) {
     mockupAlt,
   } = data;
 
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
     <section
@@ -81,7 +49,7 @@ export default function DownloadsHero({ data = DOWNLOADS_HERO_DATA }) {
         <div className="flex flex-wrap items-center justify-center gap-3.5 mt-8 mb-12">
           <a
             aria-label="Download on the App Store"
-            className="inline-flex items-center transition duration-200 hover:opacity-90 shadow-sm rounded-xl overflow-hidden focus-ring"
+            className="inline-flex items-center transition duration-200 hover:opacity-90 rounded-xl overflow-hidden focus-ring"
             href={appStoreUrl}
             rel="noopener noreferrer"
             target="_blank"
@@ -94,7 +62,7 @@ export default function DownloadsHero({ data = DOWNLOADS_HERO_DATA }) {
           </a>
           <a
             aria-label="Get it on Google Play"
-            className="inline-flex items-center transition duration-200 hover:opacity-90 shadow-sm rounded-xl overflow-hidden focus-ring"
+            className="inline-flex items-center transition duration-200 hover:opacity-90 rounded-xl overflow-hidden focus-ring"
             href={playStoreUrl}
             rel="noopener noreferrer"
             target="_blank"
@@ -112,7 +80,7 @@ export default function DownloadsHero({ data = DOWNLOADS_HERO_DATA }) {
           className="w-full max-w-[320px] sm:max-w-[380px] md:max-w-[430px] mx-auto -mb-[220px] sm:-mb-[280px] md:-mb-[338px] relative z-0 pointer-events-none"
           data-purpose="mockup-container"
         >
-          <div className="relative mx-auto drop-shadow-2xl">
+          <div className="relative mx-auto">
             <img
               alt={mockupAlt}
               className="w-full h-auto object-contain block"

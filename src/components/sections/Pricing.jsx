@@ -1,4 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useScrollReveal } from '../../hooks';
 import { Button, SwitchToggle } from '../ui';
 import { PRICING_PLANS, PRICING_BENEFITS } from '../../data/pricingData';
 import checkCircleSvg from '../../assets/icons/6a6522c65ea1b6c86733b689_b5fd4b4f310fa3950fae3b8112e1c4fb_check.svg';
@@ -42,39 +44,7 @@ export default function Pricing({
   const isControlled = controlledBillingCycle !== undefined;
   const billingCycle = isControlled ? controlledBillingCycle : internalBillingCycle;
 
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   const handleBillingCycleChange = (cycle) => {
     if (!isControlled) {
@@ -97,7 +67,7 @@ export default function Pricing({
 
   return (
     <section
-      className={`w-full py-15 px-5 md:py-20 md:px-7.5 lg:py-35 ${className}`.trim()}
+      className={`w-full py-15 px-5 md:py-20 md:px-7.5 lg:py-25 ${className}`.trim()}
       id={id}
     >
       <div
@@ -218,8 +188,8 @@ export default function Pricing({
 
                     {/* Bottom CTA Pill Button */}
                     <Button
-                      as="a"
-                      href={plan.ctaHref || '#'}
+                      as={Link}
+                      to={plan.ctaHref?.startsWith('/') ? plan.ctaHref : '/downloads'}
                       variant={isPrimary ? 'primary' : 'outline'}
                       className={[
                         'w-full !py-3.5 md:py-4 !px-6 !text-base !font-bold text-center !rounded-full transition-all active:scale-[0.98]',
