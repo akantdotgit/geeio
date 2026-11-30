@@ -23,7 +23,7 @@ export default function Features() {
   return (
     <div className="min-h-screen bg-surface font-heading selection:bg-accent-1 selection:text-accent overflow-x-hidden">
       {/* ── Hero Container with Soft Sage Botanical Gradient ─────────── */}
-      <div className="bg-linear-to-b from-[#f2f6ed] to-surface-alt mt-3 mx-3 rounded-xl md:rounded-2xl lg:rounded-[20px] overflow-hidden">
+      <div className="hero-gradient-container">
         {/* Navigation Header */}
         <Navbar activePage="Features" />
 

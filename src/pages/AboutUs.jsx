@@ -23,7 +23,7 @@ import {
 export default function AboutUs() {
   return (
     <div className="min-h-screen font-heading selection:bg-accent-1 selection:text-accent flex flex-col justify-between">
-      <div className="bg-linear-to-b from-[#f2f6ed] to-surface-alt mt-3 mx-3 rounded-xl md:rounded-2xl lg:rounded-[20px] overflow-hidden">
+      <div className="hero-gradient-container">
         {/* Navigation Header */}
         <Navbar activePage="About Us" />
 

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useScrollReveal } from '../hooks';
 import { Navbar, Footer } from '../components/layout';
 import { CtaBanner } from '../components/sections';
 import { Button } from '../components/ui';
@@ -15,13 +16,20 @@ import cactusSvg from '../assets/icons/6a68d41e6d973307d3127999_404.svg';
  *  - Full signature CTA banner and directory footer
  */
 export default function NotFound() {
+  const [containerRef, isVisible] = useScrollReveal();
+
   return (
     <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent">
       {/* ── Navigation Header ────────────────────────────────────────── */}
       <Navbar activePage="" />
 
       {/* ── 404 Hero Section ─────────────────────────────────────────── */}
-      <main className="w-full flex-1 flex flex-col items-center justify-center py-15 px-5 md:py-20 md:px-7.5 lg:py-30 text-center">
+      <main
+        ref={containerRef}
+        className={`w-full flex-1 flex flex-col items-center justify-center py-15 px-5 md:py-20 md:px-7.5 lg:py-30 text-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}
+      >
         <div className="w-full max-w-[1200px] mx-auto flex flex-col items-center justify-center">
           {/* 404 Cactus Illustration */}
           <div className="w-full max-w-[500px] mx-auto flex items-center justify-center">

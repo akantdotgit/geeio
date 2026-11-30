@@ -1,6 +1,6 @@
 import { Navbar, Footer } from '../components/layout';
 import { DownloadsHero, HowItWorks, CtaBanner } from '../components/sections';
-import { DOWNLOADS_HOW_IT_WORKS_DATA } from '../data/howItWorksData';
+import { HOW_IT_WORKS_DATA } from '../data/howItWorksData';
 
 /**
  * Downloads — Geeio Downloads Page
@@ -21,7 +21,7 @@ export default function Downloads() {
       {/* ── Main Content Container ───────────────────────────────────── */}
       <main className="w-full flex-grow">
         <DownloadsHero />
-        <HowItWorks variant="downloads" data={DOWNLOADS_HOW_IT_WORKS_DATA} />
+        <HowItWorks variant="downloads" data={HOW_IT_WORKS_DATA} />
       </main>
 
       {/* ── Dark CTA Banner ──────────────────────────────────────────── */}

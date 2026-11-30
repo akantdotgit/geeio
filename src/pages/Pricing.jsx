@@ -16,16 +16,6 @@ import { PRICING_FAQS, PRICING_FAQ_TITLE } from '../data/pricingData';
  * - Directory footer with download QR code and legal links
  */
 export default function Pricing() {
-  const faqTitle = PRICING_FAQ_TITLE.includes('\n') ? (
-    <>
-      {PRICING_FAQ_TITLE.split('\n')[0]}
-      <br />
-      {PRICING_FAQ_TITLE.split('\n')[1]}
-    </>
-  ) : (
-    PRICING_FAQ_TITLE
-  );
-
   return (
     <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent">
       <Navbar activePage="Pricing" />
@@ -37,7 +27,7 @@ export default function Pricing() {
           centerHeading={true}
           as="h1"
         />
-        <Faq title={faqTitle} items={PRICING_FAQS} bg="surface-alt" />
+        <Faq title={PRICING_FAQ_TITLE} items={PRICING_FAQS} bg="surface-alt" />
       </main>
       <CtaBanner />
       <Footer />

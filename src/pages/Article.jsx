@@ -1,5 +1,5 @@
 import { useParams, Navigate } from 'react-router-dom';
-import { ARTICLES } from '../data/articlesData';
+import ARTICLES from '../data/articlesData';
 import { ArticleLayout } from '../components/templates';
 import { Navbar, Footer } from '../components/layout';
 import { CtaBanner } from '../components/sections';
