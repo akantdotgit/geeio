@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AccordionToggleIcon from './AccordionToggleIcon';
 
 /**
  * src/components/ui/Accordion.jsx
@@ -14,7 +15,7 @@ import { useState } from 'react';
  * @param {boolean} [props.allowMultiple=true] - Whether multiple items can be opened simultaneously
  * @param {string|number} [props.defaultOpenId] - Initially opened item ID
  * @param {string} [props.className] - Container wrapper className
- * @param {string} [props.itemClassName] - Custom card styling override
+ * @param {string} [props.itemClassName] - Optional class override for individual accordion items
  */
 export default function Accordion({
   items = [],
@@ -53,10 +54,12 @@ export default function Accordion({
         const answerText = item.answer || item.content || '';
         const isOpen = openIds.has(itemId);
 
+        const itemBg = itemClassName || 'bg-canvas';
+
         return (
           <div
             key={itemId}
-            className={`group bg-surface rounded-xl sm:rounded-2xl md:rounded-[20px] px-5 py-4 sm:py-6 cursor-pointer transition-all select-none w-full ${itemClassName}`.trim()}
+            className={`group ${itemBg} rounded-xl sm:rounded-2xl md:rounded-[20px] px-5 py-4 sm:py-6 cursor-pointer transition-all select-none w-full`}
             onClick={() => toggleItem(itemId)}
           >
             <div
@@ -80,33 +83,7 @@ export default function Accordion({
                 className="flex items-center justify-center w-5 h-5 shrink-0 ml-3 sm:ml-4 text-body group-hover:text-primary transition-colors duration-200"
                 aria-hidden="true"
               >
-                <svg
-                  className="w-4 h-4 sm:w-[18px] sm:h-[18px]"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  {/* Horizontal bar (anchored baseline minus) */}
-                  <path
-                    d="M3 8H13"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                  />
-                  {/* Vertical bar (rotates 90° smoothly into the horizontal bar to form minus) */}
-                  <path
-                    d="M8 3V13"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    className="transition-all duration-250 ease-out"
-                    style={{
-                      transformOrigin: '8px 8px',
-                      transform: isOpen ? 'rotate(90deg)' : 'rotate(0deg)',
-                      opacity: isOpen ? 0 : 1,
-                    }}
-                  />
-                </svg>
+                <AccordionToggleIcon isOpen={isOpen} />
               </span>
             </div>
 

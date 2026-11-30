@@ -148,8 +148,8 @@ export function MegaMenuPanel({
 
         {/* App Store & Google Play Badges */}
         <div className="flex items-center gap-2.5 justify-center w-full">
-          <a
-            href="#"
+          <Link
+            to="/downloads"
             className="inline-block transition-opacity duration-200 hover:opacity-85 focus-ring rounded-xl"
             aria-label="Download on the App Store"
           >
@@ -158,9 +158,9 @@ export function MegaMenuPanel({
               alt="Download on the App Store"
               className="h-[40px] w-auto"
             />
-          </a>
-          <a
-            href="#"
+          </Link>
+          <Link
+            to="/downloads"
             className="inline-block transition-opacity duration-200 hover:opacity-85 focus-ring rounded-xl"
             aria-label="Get it on Google Play"
           >
@@ -169,7 +169,7 @@ export function MegaMenuPanel({
               alt="Get it on Google Play"
               className="h-[40px] w-auto"
             />
-          </a>
+          </Link>
         </div>
       </div>
     </div>
