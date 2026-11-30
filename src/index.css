@@ -99,6 +99,16 @@
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
+
+  /* Display LG Editorial Heading per AGENTS.md */
+  .display-heading {
+    @apply font-heading text-[2rem] sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1.5px] lg:tracking-[-2px];
+  }
+
+  /* Shared Top Hero Botanical Gradient Shell */
+  .hero-gradient-container {
+    @apply bg-linear-to-b from-[#f2f6ed] to-surface-alt mt-3 mx-3 rounded-xl md:rounded-2xl lg:rounded-[20px] overflow-hidden;
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
