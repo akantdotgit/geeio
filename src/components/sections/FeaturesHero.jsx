@@ -26,7 +26,7 @@ export default function FeaturesHero({ data = FEATURES_HERO_DATA }) {
       <div className="w-full max-w-[1200px] flex flex-col lg:flex-row gap-10 lg:gap-x-7 justify-between mx-auto">
         {/* Left Hero Copy */}
         <div
-          className="w-full max-w-none md:max-w-[540px] lg:max-w-[434px] mx-auto lg:mx-0 flex flex-col items-center justify-between gap-6 md:gap-10 text-center lg:text-left"
+          className="w-full max-w-none md:max-w-[540px] lg:max-w-[434px] mx-auto lg:mx-0 flex flex-col items-center lg:items-start justify-between gap-6 md:gap-10 text-center lg:text-left"
           data-purpose="hero-copy"
         >
           <div className='flex flex-col gap-6 lg:gap-9'>

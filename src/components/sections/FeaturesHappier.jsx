@@ -25,7 +25,7 @@ export default function FeaturesHappier({ data = HAPPIER_FEATURES_DATA }) {
     >
       <div className="w-full max-w-[1200px] flex flex-col mx-auto gap-10 md:gap-13">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="font-heading text-[2rem] sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1.5px] lg:tracking-[-2px]">
+          <h2 className="display-heading">
             {heading}
           </h2>
         </div>

@@ -1,5 +1,5 @@
-import Card from './Card';
-import { HERO_TICKER_CARDS } from '../../data/heroTicker';
+import { TickerCard } from '../ui';
+import { HERO_TICKER_CARDS } from '../../data/heroTickerData';
 
 /**
  * MovingTickerTrack — Horizontal infinite moving track behind the Hero mockup
@@ -31,7 +31,7 @@ export default function MovingTickerTrack({
         className={`animate-ticker flex items-center gap-4 ${trackClassName}`.trim()}
       >
         {displayCards.map((card, index) => (
-          <Card key={`${card.id || 'card'}-${index}`} card={card} />
+          <TickerCard key={`${card.id || 'card'}-${index}`} card={card} />
         ))}
       </div>
     </div>

@@ -1,7 +1,8 @@
+import { useScrollReveal } from '../../hooks';
 import Checklist from '../ui/Checklist';
 import ShareWidget from '../ui/ShareWidget';
 import Faq from '../ui/Accordion';
-import articleFaqs from '../../data/articleFaq';
+import ARTICLE_FAQS from '../../data/articleFaqData';
 
 import dateIconSvg from '../../assets/icons/6a6837c16c2a7b435b638ec6_date.svg';
 import defaultHeroImg from '../../assets/images/6a68b0e9cdd095116bd2b37e_blog-3.webp';
@@ -65,10 +66,18 @@ export default function ArticleLayout({ article = {}, className = '' }) {
   const displayHero = heroImage || image || defaultHeroImg;
   const displayAvatar = authorAvatar || avatar || defaultAvatarImg;
 
+  const [heroRef, isHeroVisible] = useScrollReveal();
+  const [contentRef, isContentVisible] = useScrollReveal();
+
   return (
     <section className={`w-full max-w-[1200px] mx-auto pt-15 px-5 pb-13 md:pt-20 md:px-7.5 md:pb-18 lg:py-25 lg:px-7.5 flex flex-col items-center gap-6.5 md:gap-10 lg:gap-15 font-heading bg-canvas text-body ${className}`.trim()}>
       {/* Top Hero Section (Split 2 Columns) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-7.5 items-center mx-auto">
+      <div
+        ref={heroRef}
+        className={`grid grid-cols-1 lg:grid-cols-2 gap-7.5 items-center mx-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isHeroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}
+      >
         {/* Hero Image */}
         <div className="relative w-full max-w-none h-auto lg:max-w-[556px] lg:h-[472px] rounded-xl md:rounded-2xl lg:rounded-[20px] overflow-hidden bg-surface">
           <img
@@ -114,7 +123,12 @@ export default function ArticleLayout({ article = {}, className = '' }) {
       </div>
 
       {/* Main Content Area with Left Share Bar */}
-      <div className="w-full max-w-[996px]">
+      <div
+        ref={contentRef}
+        className={`w-full max-w-[996px] transition-all duration-700 delay-100 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isContentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}
+      >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 relative">
           {/* Responsive Share Bar / Sticky Widget from single component */}
           <ShareWidget title={title} />
@@ -226,7 +240,7 @@ export default function ArticleLayout({ article = {}, className = '' }) {
               <h3 className="font-heading text-[22px] md:text-2xl font-medium text-primary tracking-[-0.5px] mb-3 sm:mb-4">
                 Frequently asked questions
               </h3>
-              <Faq items={articleFaqs} />
+              <Faq items={ARTICLE_FAQS} itemClassName="bg-surface" />
             </div>
 
             {/* Final thoughts */}

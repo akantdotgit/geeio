@@ -26,7 +26,7 @@ export default function FeaturesThrive({ data = THRIVE_FEATURES_DATA }) {
     >
       <div className="w-full max-w-[1200px] mx-auto overflow-x-hidden">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 md:mb-20">
-          <h2 className="font-heading text-[2rem] sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1.5px] lg:tracking-[-2px]">
+          <h2 className="display-heading">
             {heading}
           </h2>
         </div>

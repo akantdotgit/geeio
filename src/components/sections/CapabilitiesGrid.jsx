@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useScrollReveal } from '../../hooks';
 import { COMPLIANCE_BADGES, CORE_CAPABILITIES } from '../../data/featuresData';
 import iconReminders from '../../assets/icons/6a65e82dca97e39b2022781a_icon-17.svg';
 import iconChecker from '../../assets/icons/6a65e82de3f95147b7d9996f_icon-18.svg';
@@ -47,39 +47,7 @@ export default function CapabilitiesGrid({
   badges = COMPLIANCE_BADGES,
   className = '',
 }) {
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   const resolveIcon = (item) => {
     if (
@@ -124,7 +92,7 @@ export default function CapabilitiesGrid({
       >
         <div className="w-full max-w-[490px] lg:max-w-[590px] flex flex-col mx-auto gap-8">
           <div className='w-full max-w-[516px] mx-auto flex flex-col gap-4'>
-            <h2 className="font-heading text-[2rem] sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1.5px] lg:tracking-[-2px]">
+            <h2 className="display-heading">
               Everything your<br />plants need, in one app
             </h2>
             <p className="text-body text-[15px] md:text-base leading-relaxed max-w-2xl mx-auto font-heading">

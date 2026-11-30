@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useScrollReveal } from '../../hooks';
 import { Checklist } from '../ui';
 import { CHANGELOG_HEADER, CHANGELOG_ENTRIES } from '../../data/changelogData';
 
@@ -18,39 +18,7 @@ export default function ChangelogContent({
   entries = CHANGELOG_ENTRIES,
   className = '',
 }) {
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
     <section
@@ -60,7 +28,7 @@ export default function ChangelogContent({
       } ${className}`.trim()}
     >
       {/* Title */}
-      <h1 className="font-heading text-[2rem] sm:text-4xl md:text-[44px] lg:text-[48px] text-center text-primary font-medium leading-[1.16] tracking-[-1.5px] lg:tracking-[-2px] mb-12 sm:mb-16 md:mb-20">
+      <h1 className="display-heading text-center mb-12 sm:mb-16 md:mb-20">
         {header.title}
       </h1>
 

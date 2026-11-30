@@ -79,7 +79,7 @@ export default function ContactSection({ className = '' }) {
           {/* Main Display Heading with negative tracking */}
           <h1
             id="contact-heading"
-            className="font-heading text-4xl lg:text-[63px] font-medium tracking-[-1.5px] sm:tracking-[-2px] lg:tracking-[-2.5px] text-[#111712] leading-[1.15] mb-8 sm:mb-12"
+            className="font-heading text-4xl lg:text-[63px] font-medium tracking-[-1.5px] sm:tracking-[-2px] lg:tracking-[-2.5px] text-primary leading-[1.15] mb-8 sm:mb-12"
           >
             Need help?
             <br />

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useScrollReveal } from '../../hooks';
 import { Checklist } from '../ui';
 import { TERMS_HEADER, TERMS_SECTIONS } from '../../data/termsData';
 
@@ -19,39 +19,7 @@ export default function TermsContent({
   sections = TERMS_SECTIONS,
   className = '',
 }) {
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
     <section className={`bg-canvas pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:pt-25 lg:pb-35 ${className}`.trim()}>

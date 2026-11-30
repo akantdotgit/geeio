@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useScrollReveal } from '../../hooks';
 import MovingTickerTrack from './MovingTickerTrack';
-import { HERO_TICKER_CARDS, HERO_PHONE_MOCKUP } from '../../data/heroTicker';
+import { HERO_TICKER_CARDS, HERO_PHONE_MOCKUP } from '../../data/heroTickerData';
 
 /**
  * HeroCardTicker — Hero Card Ticker Behind Center Smartphone Mockup
@@ -25,38 +25,7 @@ export default function HeroCardTicker({
   className = '',
   mockupClassName = '',
 }) {
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
     <div

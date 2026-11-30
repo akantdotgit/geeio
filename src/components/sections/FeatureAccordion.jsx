@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useScrollReveal } from '../../hooks';
 import { Button } from '../ui';
-import { COMPANION_ACCORDION_DATA } from '../../data/featuresData';
+import { COMPANION_ACCORDION_DATA } from '../../data/featuresData.js';
 import defaultCheckSvg from '../../assets/icons/6a653860558f120d4039f6e8_check.svg';
 import previewImg3 from '../../assets/images/6a653b2b558f120d403a4635_img-3.webp';
 import previewImg4 from '../../assets/images/6a653b2b4751a4538ba1fda6_img-4.webp';
@@ -54,39 +55,7 @@ export default function FeatureAccordion({
     items.find((item) => item.defaultOpen)?.id || items[0]?.id || 'smart-id';
   const [expandedId, setExpandedId] = useState(defaultOpenId);
 
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   const toggleItem = (id) => {
     setExpandedId((prev) => (prev === id ? null : id));
@@ -121,7 +90,7 @@ export default function FeatureAccordion({
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <h2 className="font-heading text-[2rem] sm:text-4xl md:text-[44px] lg:text-[48px] text-primary mb-4 sm:mb-6 font-medium leading-[1.16] tracking-[-1.5px] lg:tracking-[-2px]">
+          <h2 className="display-heading mb-4 sm:mb-6">
             {title}
           </h2>
           <div className="w-full flex flex-col" id="feature-accordion">
@@ -144,7 +113,7 @@ export default function FeatureAccordion({
                     }}
                     onMouseDown={(e) => e.preventDefault()}
                     aria-expanded={isExpanded}
-                    className="w-full flex items-center gap-3.5 text-left cursor-pointer select-none outline-none focus:outline-none focus:ring-0 rounded-xl"
+                    className="w-full flex items-center gap-3.5 text-left cursor-pointer select-none focus-ring rounded-xl"
                   >
                     {renderIcon(item.icon, 'w-5 h-5 shrink-0 object-contain text-primary')}
                     <span

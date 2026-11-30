@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useScrollReveal } from '../../hooks';
 import brandIconSvg from '../../assets/icons/6a64d9bf2d2279d5e3a43461_Icon.svg';
 import { Button } from '../ui';
 
@@ -18,7 +18,7 @@ export default function CtaBanner({
   title = 'Start taking care of your plant',
   subtitle = 'Upload a photo for AI to identify your plant and suggest care.',
   buttonText = 'Book Your Appointment',
-  buttonHref = '#appointment',
+  buttonHref = '/contact',
   className = '',
   bg,
 }) {
@@ -26,39 +26,7 @@ export default function CtaBanner({
   const isFeaturesPage = bg === 'surface' || location.pathname === '/features';
   const bgClass = isFeaturesPage ? 'bg-surface' : 'bg-canvas';
 
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
     <section ref={containerRef} className={`w-full ${bgClass} px-3 ${className}`}>
@@ -87,7 +55,7 @@ export default function CtaBanner({
             </p>
           </div>
 
-          <Button variant="white" as="a" href={buttonHref}>
+          <Button variant="white" as={Link} to={buttonHref}>
             {buttonText}
           </Button>
         </div>

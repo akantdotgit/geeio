@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useScrollReveal } from '../../hooks';
 import { POINT_ONCE_DATA } from '../../data/featuresData';
 import iconPlantId from '../../assets/icons/6a64f207bd9b2222e38f40c7_icon-6.svg';
 import iconDiagnosis from '../../assets/icons/6a64f2066b143ef6b0d0308e_icon-7.svg';
@@ -41,39 +41,7 @@ export default function FeaturePointOnce({
 }) {
   const { title, description, features, previews } = data;
 
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   const resolveIcon = (item) => {
     if (item.icon && typeof item.icon === 'string' && (item.icon.includes('/') || item.icon.startsWith('data:') || item.icon.endsWith('.svg'))) {
@@ -97,7 +65,7 @@ export default function FeaturePointOnce({
         <div className={`w-full max-w-none md:max-w-[486px] flex flex-col items-left text-left transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
-          <h2 className="font-heading text-[2rem] sm:text-4xl md:text-[44px] lg:text-[48px] text-primary mb-4 sm:mb-6 font-medium leading-[1.16] tracking-[-1.5px] lg:tracking-[-2px]">
+          <h2 className="display-heading mb-4 sm:mb-6">
             {title.includes('\n') ? (
               title.split('\n').map((line, idx) => (
                 <span key={idx}>

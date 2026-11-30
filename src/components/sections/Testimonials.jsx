@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { useScrollReveal } from '../../hooks';
 import { HOME_TESTIMONIALS_DATA } from '../../data/testimonialsData';
 import defaultQuoteIcon from '../../assets/icons/6a65e82bbf33efae2ede3ba8_quote-icon.svg';
 import defaultPosterImage from '../../assets/images/6a6981fad8208ad2cb0b0b3b_img-7.webp';
@@ -37,40 +38,7 @@ export default function Testimonials({
 
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef(null);
-
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   const featuredImageSrc =
     featured?.image?.src || featured?.imageSrc || defaultPosterImage;
@@ -112,7 +80,7 @@ export default function Testimonials({
       >
         {/* Section Heading */}
         <div className="text-center">
-          <h2 className="font-heading text-[2rem] sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1.5px] lg:tracking-[-2px]">
+          <h2 className="display-heading">
             {title.includes('\n') ? (
               title.split('\n').map((line, idx) => (
                 <span key={idx}>
@@ -165,7 +133,7 @@ export default function Testimonials({
                   }
                 }}
                 aria-label={isPlaying ? 'Pause testimonial video' : 'Play testimonial video'}
-                className="relative w-full max-w-none md:max-w-[292px] h-[333px] shrink-0 rounded-xl overflow-hidden bg-surface-alt cursor-pointer select-none focus:outline-none focus-visible:outline-2 focus-visible:outline-[#3B79C3]"
+                className="relative w-full max-w-none md:max-w-[292px] h-[333px] shrink-0 rounded-xl overflow-hidden bg-surface-alt cursor-pointer select-none focus-ring"
               >
                 {videoSrc && (
                   <video

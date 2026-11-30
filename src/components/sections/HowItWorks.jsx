@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useScrollReveal, useScrollTimeline } from '../../hooks';
 import { HOW_IT_WORKS_DATA } from '../../data/howItWorksData';
 import icon21 from '../../assets/icons/6a65e82b151830893c5cce90_icon-21.svg';
 import icon22 from '../../assets/icons/6a65e82b7d95a8a4846a1e22_icon-22.svg';
@@ -32,87 +32,19 @@ export default function HowItWorks({
   className = '',
 }) {
   const { title, mockup, steps } = data;
-  const sectionRef = useRef(null);
-  const containerRef = useRef(null);
-  const [progress, setProgress] = useState(0);
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
-    function updateStepTimeline() {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const windowHeight =
-        window.innerHeight || document.documentElement.clientHeight;
-
-      const startPoint = windowHeight * 0.75;
-      const endPoint = windowHeight * 0.25;
-
-      const scrollDistance = startPoint - rect.top;
-      const totalDistance = rect.height + (startPoint - endPoint);
-
-      let p = scrollDistance / totalDistance;
-      p = Math.max(0, Math.min(1, p));
-      setProgress(p);
-    }
-
-    window.addEventListener('scroll', updateStepTimeline, { passive: true });
-    window.addEventListener('resize', updateStepTimeline, { passive: true });
-    updateStepTimeline();
-
-    return () => {
-      window.removeEventListener('scroll', updateStepTimeline);
-      window.removeEventListener('resize', updateStepTimeline);
-    };
-  }, []);
-
-  const isStepActive = (stepNumber) => {
-    if (stepNumber === 1) return true;
-    if (stepNumber === 2) return progress >= 0.45;
-    if (stepNumber === 3) return progress >= 0.75;
-    return true;
-  };
+  const [sectionRef, , { isStepActive, lineProgressPercent, getSegmentFill }] = useScrollTimeline();
+  const [containerRef, isVisible] = useScrollReveal();
 
   const getStepIconClasses = (
     stepNumber,
     size = 'w-15 h-15 md:w-18 lg:w-23 md:h-18 lg:h-23'
   ) => {
     const base =
-      `${size} rounded-full flex items-center justify-center shrink-0 transition-all duration-500 ease-out shadow-sm`;
+      `${size} rounded-full flex items-center justify-center shrink-0 transition-all duration-500 ease-out`;
 
     return isStepActive(stepNumber)
-      ? `${base} bg-primary text-white`
-      : `${base} bg-neutral-2 text-white`;
+      ? `${base} bg-primary text-canvas`
+      : `${base} bg-neutral-2 text-canvas`;
   };
 
   const resolveIconSrc = (item) => {
@@ -124,22 +56,6 @@ export default function HowItWorks({
       return item.icon;
     }
     return DEFAULT_STEP_ICONS[item?.step] || icon21;
-  };
-
-  // Map progress (0 to 1) into line fill percentage (0% to 100%)
-  const lineProgressPercent = Math.max(
-    0,
-    Math.min(100, ((progress - 0.15) / 0.7) * 100)
-  );
-
-  const getSegmentFill = (index) => {
-    if (index === 0) {
-      return Math.min(100, Math.max(0, (lineProgressPercent / 50) * 100));
-    }
-    if (index === 1) {
-      return Math.min(100, Math.max(0, ((lineProgressPercent - 50) / 50) * 100));
-    }
-    return 0;
   };
 
   if (variant === 'downloads' || variant === '_2') {
@@ -172,7 +88,7 @@ export default function HowItWorks({
           </div>
 
           {/* Centered White Card with Dynamic Scroll Timeline */}
-          <div className={`bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 max-w-[592px] w-full mx-auto shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-black/[0.04] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          <div className={`bg-canvas rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 max-w-[592px] w-full mx-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}>
             <div className="relative">
               {/* Steps Items */}
@@ -245,7 +161,7 @@ export default function HowItWorks({
       >
         {/* Centered Headline */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 md:mb-14 px-4">
-          <h2 className="font-heading text-[2rem] sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1.5px] lg:tracking-[-2px]">
+          <h2 className="display-heading">
             {title}
           </h2>
         </div>
@@ -253,17 +169,19 @@ export default function HowItWorks({
         {/* Flexible Column Card Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch w-full">
           {/* Left Column: Dark Card Container with Smartphone Mockup */}
-          <div className="w-full bg-primary rounded-2xl px-5 pt-5 pb-0 md:pt-20 md:px-7.5 flex items-end justify-center relative overflow-hidden min-h-[420px] sm:min-h-[480px] lg:min-h-[520px]">
-            <img
-              alt={mockup.alt}
-              className="relative z-10 object-cover"
-              src={mockup.src}
-              loading="lazy"
-            />
+          <div className=' bg-primary rounded-2xl lg:rounded-4xl px-5 pt-5 pb-0 md:pt-20 md:px-7.5 flex items-end justify-center relative overflow-hidden'>
+            <div className="w-full max-w-[348px] mx-auto">
+              <img
+                alt={mockup.alt}
+                className="relative z-10 object-cover"
+                src={mockup.src}
+                loading="lazy"
+              />
+            </div>
           </div>
 
           {/* Right Column: Elevated White Card with Dynamic Scroll Timeline Track */}
-          <div className="w-full bg-white rounded-2xl p-5 md:p-8 flex flex-col justify-between relative min-h-[420px] sm:min-h-[480px] lg:min-h-[520px]">
+          <div className="w-full bg-canvas rounded-2xl lg:rounded-4xl p-5 md:p-8 flex flex-col justify-between relative">
             <div className="relative flex flex-col justify-between h-full space-y-8 sm:space-y-10 lg:space-y-0">
               {/* Vertical Line Track (Centered on the circle icons on mobile and desktop) */}
               <div

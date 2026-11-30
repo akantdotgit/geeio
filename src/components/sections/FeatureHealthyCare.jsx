@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useScrollReveal } from '../../hooks';
 import { Button } from '../ui';
 import { HEALTHY_CARE_DATA } from '../../data/featuresData';
 import checkIconSvg from '../../assets/icons/6a653860558f120d4039f6e8_check.svg';
@@ -30,39 +30,7 @@ export default function FeatureHealthyCare({
   const scannerImgSrc = scannerImg?.src || defaultScannerImg;
   const plantImgSrc = badgePlantSvg;
 
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
     <section ref={containerRef} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-35 ${className}`.trim()}>

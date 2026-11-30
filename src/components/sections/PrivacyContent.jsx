@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useScrollReveal } from '../../hooks';
 import { Checklist } from '../ui';
 import { PRIVACY_HEADER, PRIVACY_SECTIONS } from '../../data/privacyData';
 
@@ -18,39 +18,7 @@ export default function PrivacyContent({
   sections = PRIVACY_SECTIONS,
   className = '',
 }) {
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
-  const containerRef = useRef(null);
-
-  // Trigger smooth fade reveal when scrolled into view
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    const el = containerRef.current;
-    if (el) {
-      observer.observe(el);
-    }
-
-    return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
-      observer.disconnect();
-    };
-  }, []);
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
     <div className="w-full flex flex-col items-center">
