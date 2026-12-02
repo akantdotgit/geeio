@@ -14,7 +14,7 @@ import { HOW_IT_WORKS_DATA } from '../data/howItWorksData';
  */
 export default function Downloads() {
   return (
-    <div className="min-h-screen bg-canvas font-heading selection:bg-accent-1 selection:text-accent overflow-x-hidden flex flex-col justify-between">
+    <div className="min-h-screen bg-canvas font-heading selection:bg-accent-1 selection:text-accent overflow-x-hidden flex flex-col justify-between mt-3 mx-3">
       {/* ── Navigation Header ─────────────────────────────────────────── */}
       <Navbar activePage="Downloads" />
 

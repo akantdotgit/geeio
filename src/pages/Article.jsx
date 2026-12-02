@@ -20,7 +20,7 @@ export default function Article() {
   }
 
   return (
-    <div className="min-h-screen bg-canvas font-heading">
+    <div className="min-h-screen bg-canvas font-heading mt-3 mx-3">
       <Navbar activePage="Blog" />
       <main>
         <ArticleLayout article={article} />

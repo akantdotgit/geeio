@@ -8,7 +8,7 @@ import { BlogSection, CtaBanner } from '../components/sections';
  */
 export default function Blog() {
   return (
-    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between">
+    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between mt-3 mx-3">
       <Navbar activePage="Blog" />
       <main className="flex-1">
         <BlogSection />

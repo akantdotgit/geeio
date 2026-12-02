@@ -19,7 +19,7 @@ export default function NotFound() {
   const [containerRef, isVisible] = useScrollReveal();
 
   return (
-    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent">
+    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent mt-3 mx-3">
       {/* ── Navigation Header ────────────────────────────────────────── */}
       <Navbar activePage="" />
 

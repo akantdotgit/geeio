@@ -17,7 +17,7 @@ import { PRICING_FAQS, PRICING_FAQ_TITLE } from '../data/pricingData';
  */
 export default function Pricing() {
   return (
-    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent">
+    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent mt-3 mx-3">
       <Navbar activePage="Pricing" />
       <main className="w-full flex-grow">
         <PricingSection

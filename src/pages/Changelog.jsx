@@ -16,7 +16,7 @@ import { CHANGELOG_HEADER, CHANGELOG_ENTRIES } from '../data/changelogData';
  */
 export default function Changelog() {
   return (
-    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent overflow-x-hidden">
+    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent overflow-x-hidden mt-3 mx-3">
       {/* Navigation Header */}
       <Navbar activePage="Changelog" />
 
