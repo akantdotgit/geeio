@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useScrollReveal } from '../../hooks';
 import brandIconSvg from '../../assets/icons/6a64d9bf2d2279d5e3a43461_Icon.svg';
 import emailIconSvg from '../../assets/icons/6a68c71154feca8b3ac8e091_icon-28.svg';
 import chatIconSvg from '../../assets/icons/6a68c711a0215cf8485c3f57_icon-29.svg';
@@ -36,6 +37,7 @@ export default function ContactSection({ className = '' }) {
     message: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [containerRef, isVisible] = useScrollReveal();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -59,7 +61,10 @@ export default function ContactSection({ className = '' }) {
 
   return (
     <div
-      className={`w-full max-w-[1200px] flex flex-col md:flex-row justify-between gap-8 lg:gap-16 ${className}`.trim()}
+      ref={containerRef}
+      className={`w-full max-w-[1200px] flex flex-col md:flex-row justify-between gap-8 lg:gap-16 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+      } ${className}`.trim()}
     >
       {/* ── BEGIN: LeftInfoColumn ──────────────────────────────────── */}
       <section

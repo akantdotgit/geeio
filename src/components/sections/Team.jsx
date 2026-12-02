@@ -1,3 +1,4 @@
+import { useScrollReveal } from '../../hooks';
 import { TEAM_MEMBERS } from '../../data/teamData';
 
 /**
@@ -65,11 +66,18 @@ export default function Team({
   members = TEAM_MEMBERS,
   className = '',
 }) {
+  const [containerRef, isVisible] = useScrollReveal();
+
   return (
     <section
       className={`w-full flex flex-col gap-10 sm:gap-13 py-15 md:py-20 lg:py-30 overflow-hidden bg-canvas ${className}`.trim()}
     >
-      <div className="text-center mx-auto px-7.5 max-w-[450px]">
+      <div
+        ref={containerRef}
+        className={`text-center mx-auto px-7.5 max-w-[450px] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}
+      >
         <h2 className="text-[2rem] sm:text-4xl md:text-[38px] lg:text-5xl font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-9.5 lg:leading-13.5 font-heading">
           {title}
         </h2>

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useScrollReveal } from '../../hooks';
 import { Button } from '../ui';
 import { FEATURES_HERO_DATA } from '../../data/featuresData';
 import ratingStarSvg from '../../assets/icons/6a64f2356c56029a5984a5f6_rating.svg';
@@ -20,9 +21,15 @@ import iconSunlight from '../../assets/icons/6a64f2078ade88f1ef969690_icon-5.svg
  */
 export default function FeaturesHero({ data = FEATURES_HERO_DATA }) {
   const { title, description, ctaPrimary, ctaSecondary, socialProof, mockup } = data;
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
-    <section className="pt-15 pb-0 px-5 md:pt-20 md:px-7.5 lg:pt-25 w-full overflow-hidden">
+    <section
+      ref={containerRef}
+      className={`pt-15 pb-0 px-5 md:pt-20 md:px-7.5 lg:pt-25 w-full overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+      }`}
+    >
       <div className="w-full max-w-[1200px] flex flex-col lg:flex-row gap-10 lg:gap-x-7 justify-between mx-auto">
         {/* Left Hero Copy */}
         <div

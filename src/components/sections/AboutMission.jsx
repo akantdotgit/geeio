@@ -1,3 +1,4 @@
+import { useScrollReveal } from '../../hooks';
 import { ABOUT_MISSION_DATA, ABOUT_METRICS_DATA } from '../../data/aboutData';
 
 /**
@@ -14,9 +15,15 @@ export default function AboutMission({
   metricsData = ABOUT_METRICS_DATA,
 }) {
   const { tag, headline, narrative, editorialImages } = missionData;
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
-    <section className="w-full mx-auto py-15 px-5 md:py-20 md:px-7.5 lg:py-30">
+    <section
+      ref={containerRef}
+      className={`w-full mx-auto py-15 px-5 md:py-20 md:px-7.5 lg:py-30 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+      }`}
+    >
       {/* Split Header: Tag vs Narrative */}
       <div className='w-full max-w-[1200px] flex flex-col gap-4 mx-auto'>
         <div className='flex flex-col gap-10 md:gap-15'>

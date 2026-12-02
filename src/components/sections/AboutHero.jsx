@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useScrollReveal } from '../../hooks';
 import { ABOUT_HERO_DATA } from '../../data/aboutData';
 import playButtonSvg from '../../assets/icons/6a619d997ef351a3e043c01c_play-button-2.svg';
 
@@ -16,6 +17,7 @@ import playButtonSvg from '../../assets/icons/6a619d997ef351a3e043c01c_play-butt
 export default function AboutHero({ data = ABOUT_HERO_DATA }) {
   const { title, description, banner } = data;
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [containerRef, isVisible] = useScrollReveal();
 
   // Close modal on Escape key
   useEffect(() => {
@@ -35,7 +37,12 @@ export default function AboutHero({ data = ABOUT_HERO_DATA }) {
   }, [isVideoOpen]);
 
   return (
-    <section className="w-full px-5 pb-5 pt-15 md:pt-20 md:pb-7.5 md:px-7.5 lg:pt-25 lg:pb-13">
+    <section
+      ref={containerRef}
+      className={`w-full px-5 pb-5 pt-15 md:pt-20 md:pb-7.5 md:px-7.5 lg:pt-25 lg:pb-13 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+      }`}
+    >
       {/* Header Narrative */}
       <div className='w-full max-w-[1480px] flex flex-col gap-10 md:gap-15 lg:gap-27.5'>
         <div className="w-full max-w-[790px] mx-auto text-center flex flex-col items-center gap-3 md:gap-6">

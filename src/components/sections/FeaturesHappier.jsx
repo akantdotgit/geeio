@@ -1,3 +1,4 @@
+import { useScrollReveal } from '../../hooks';
 import { HAPPIER_FEATURES_DATA } from '../../data/featuresData';
 import quoteIconSvg from '../../assets/icons/6a6732707fa09ead28b38ae8_quote-icon-2.svg';
 
@@ -14,6 +15,7 @@ import quoteIconSvg from '../../assets/icons/6a6732707fa09ead28b38ae8_quote-icon
  */
 export default function FeaturesHappier({ data = HAPPIER_FEATURES_DATA }) {
   const { heading, cards, testimonialCard } = data;
+  const [containerRef, isVisible] = useScrollReveal();
 
   const topCards = cards.slice(0, 2);
   const bottomCards = cards.slice(2, 4);
@@ -23,7 +25,12 @@ export default function FeaturesHappier({ data = HAPPIER_FEATURES_DATA }) {
       className="bg-surface-alt py-15 px-5 md:py-20 md:px-7.5 lg:py-30 mx-3 overflow-hidden rounded-xl md:rounded-2xl lg:rounded-[20px]"
       data-purpose="happier-plant-life-features"
     >
-      <div className="w-full max-w-[1200px] flex flex-col mx-auto gap-10 md:gap-13">
+      <div
+        ref={containerRef}
+        className={`w-full max-w-[1200px] flex flex-col mx-auto gap-10 md:gap-13 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}
+      >
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="display-heading">
             {heading}

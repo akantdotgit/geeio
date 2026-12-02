@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useScrollReveal } from '../../hooks';
 import { Button } from '../ui';
 import { THRIVE_FEATURES_DATA } from '../../data/featuresData';
 import iconWater from '../../assets/icons/6a64f205eec212cbe876069c_icon-1.svg';
@@ -18,13 +19,19 @@ import iconCheck from '../../assets/icons/6a653860558f120d4039f6e8_check.svg';
  */
 export default function FeaturesThrive({ data = THRIVE_FEATURES_DATA }) {
   const { heading, mainCard, subCards } = data;
+  const [containerRef, isVisible] = useScrollReveal();
 
   return (
     <section
       className="w-full bg-surface py-15 px-5 md:py-20 md:px-7.5 lg:py-30"
       data-purpose="plant-thrive-features"
     >
-      <div className="w-full max-w-[1200px] mx-auto overflow-x-hidden">
+      <div
+        ref={containerRef}
+        className={`w-full max-w-[1200px] mx-auto overflow-x-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}
+      >
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 md:mb-20">
           <h2 className="display-heading">
             {heading}
