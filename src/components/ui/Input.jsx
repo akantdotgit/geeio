@@ -113,6 +113,7 @@ export default function Input({
       {(hint || error) && (
         <p
           id={`${id}-hint`}
+          role={error ? 'alert' : undefined}
           className={[
             'font-ui text-xs mt-0.5',
             error ? 'text-red-500 font-medium' : 'text-muted',
