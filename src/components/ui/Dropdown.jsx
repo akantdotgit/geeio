@@ -73,9 +73,9 @@ export function MegaMenuPanel({
     <div className="p-5 sm:px-8 sm:pt-6 sm:pb-5 grid grid-cols-1 md:grid-cols-[170px_200px_1fr] gap-8 lg:gap-10 items-start">
       {/* Column 1: Main pages */}
       <div>
-        <h3 className="font-heading font-bold text-base text-primary mb-6">
+        <p className="font-heading font-bold text-base text-primary mb-6">
           Main pages
-        </h3>
+        </p>
         <ul className="flex flex-col gap-3.5">
           {mainPages.map((page) => {
             const isActive = activePage === page.label;
@@ -83,7 +83,6 @@ export function MegaMenuPanel({
               <li key={page.label}>
                 <Link
                   to={page.to}
-                  role="menuitem"
                   onClick={() => onSelect?.(page.label)}
                   className={[
                     'font-heading text-[15px] block transition-colors duration-150',
@@ -103,9 +102,9 @@ export function MegaMenuPanel({
 
       {/* Column 2: More pages */}
       <div>
-        <h3 className="font-heading font-bold text-base text-primary mb-6">
+        <p className="font-heading font-bold text-base text-primary mb-6">
           More pages
-        </h3>
+        </p>
         <ul className="flex flex-col gap-3.5">
           {morePages.map((page, idx) => {
             const isActive = activePage === page.label && activePage !== 'Pricing';
@@ -113,7 +112,6 @@ export function MegaMenuPanel({
               <li key={`${page.label}-${idx}`}>
                 <Link
                   to={page.to}
-                  role="menuitem"
                   onClick={() => onSelect?.(page.label)}
                   className={[
                     'font-heading text-[15px] block transition-colors duration-150',
@@ -158,7 +156,8 @@ export function MegaMenuPanel({
           >
             <img
               src={appStoreBadge}
-              alt="Download on the App Store"
+              alt=""
+              aria-hidden="true"
               className="h-[40px] w-auto"
             />
           </a>
@@ -171,7 +170,8 @@ export function MegaMenuPanel({
           >
             <img
               src={googlePlayBadge}
-              alt="Get it on Google Play"
+              alt=""
+              aria-hidden="true"
               className="h-[40px] w-auto"
             />
           </a>
@@ -266,7 +266,7 @@ export default function Dropdown({
       <button
         type="button"
         aria-expanded={open}
-        aria-haspopup="true"
+        aria-haspopup={panel ? undefined : 'menu'}
         aria-controls={panelId}
         onClick={toggle}
         className={[
@@ -307,7 +307,7 @@ export default function Dropdown({
       {open && (
         <div
           id={panelId}
-          role="menu"
+          role={panel ? undefined : 'menu'}
           aria-label={label}
           onClick={(e) => {
             /* Auto-close when a menu item is clicked */

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import AccordionToggleIcon from './AccordionToggleIcon';
 
 /**
@@ -24,6 +24,7 @@ export default function Accordion({
   className = '',
   itemClassName = '',
 }) {
+  const accordionId = useId();
   const [openIds, setOpenIds] = useState(() => {
     const initial = new Set();
     if (defaultOpenId !== undefined && defaultOpenId !== null) {
@@ -47,9 +48,11 @@ export default function Accordion({
   if (!items || items.length === 0) return null;
 
   return (
-    <div className={`space-y-3 ${className}`.trim()} id="faq-accordion">
+    <div className={`space-y-4 ${className}`.trim()}>
       {items.map((item, index) => {
         const itemId = item.id !== undefined ? item.id : `faq-${index}`;
+        const questionId = `${accordionId}-question-${itemId}`;
+        const answerId = `${accordionId}-answer-${itemId}`;
         const questionText = item.question || item.title || '';
         const answerText = item.answer || item.content || '';
         const isOpen = openIds.has(itemId);
@@ -59,22 +62,15 @@ export default function Accordion({
         return (
           <div
             key={itemId}
-            className={`group ${itemBg} rounded-xl sm:rounded-2xl md:rounded-[20px] px-5 py-4 sm:py-6 cursor-pointer transition-all select-none w-full`}
-            onClick={() => toggleItem(itemId)}
+            className={`group ${itemBg} rounded-xl sm:rounded-2xl md:rounded-[20px] px-5 py-4 sm:py-6 transition-all select-none w-full`}
           >
-            <div
-              role="button"
-              tabIndex={0}
+            <button
+              type="button"
               aria-expanded={isOpen}
-              aria-controls={`faq-answer-${itemId}`}
-              id={`faq-question-${itemId}`}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  toggleItem(itemId);
-                }
-              }}
-              className="flex items-center justify-between font-heading font-medium text-[16px] md:text-[18px] text-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 rounded-lg"
+              aria-controls={answerId}
+              id={questionId}
+              onClick={() => toggleItem(itemId)}
+              className="w-full flex items-center justify-between text-left cursor-pointer font-heading font-medium text-[16px] md:text-[18px] text-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 rounded-lg"
             >
               <span>{questionText}</span>
 
@@ -85,14 +81,14 @@ export default function Accordion({
               >
                 <AccordionToggleIcon isOpen={isOpen} />
               </span>
-            </div>
+            </button>
 
             {/* Collapsible content with smooth grid-template-rows animation */}
             <div
-              id={`faq-answer-${itemId}`}
+              id={answerId}
               role="region"
-              aria-labelledby={`faq-question-${itemId}`}
-              onClick={(e) => e.stopPropagation()}
+              aria-labelledby={questionId}
+              aria-hidden={!isOpen}
               className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
                 isOpen
                   ? '[grid-template-rows:1fr] opacity-100'

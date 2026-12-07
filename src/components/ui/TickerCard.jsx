@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import Button from './Button';
 
 /**
@@ -75,7 +74,6 @@ export default function TickerCard({
               alt={imgAlt}
               className="w-full h-full object-cover"
               src={imgSrc}
-              loading="lazy"
             />
           </div>
         ) : (
@@ -84,7 +82,6 @@ export default function TickerCard({
               alt={imgAlt}
               className="max-h-[90px] sm:max-h-[110px] w-auto object-contain"
               src={imgSrc}
-              loading="lazy"
             />
           </div>
         ))}
@@ -92,9 +89,9 @@ export default function TickerCard({
       {/* Card Body */}
       <div className="flex-1 min-w-0">
         {cardTitle && (
-          <h4 className="font-headline-sm text-[15px] sm:text-[17px] text-on-surface font-bold leading-tight mb-1">
+          <p className="font-headline-sm text-[15px] sm:text-[17px] text-on-surface font-bold leading-tight mb-1">
             {cardTitle}
-          </h4>
+          </p>
         )}
 
         {cardDesc && (
@@ -123,11 +120,10 @@ export default function TickerCard({
           </div>
         )}
 
-        {/* 2. CTA Variant: Action button */}
+        {/* 2. CTA Variant: Visual Action Pill (decorative inside ticker) */}
         {cardType === 'cta' && cardData.cta && (
           <Button
-            as={Link}
-            to={cardData.cta.href || '/downloads'}
+            as="span"
             variant="primary-sm"
             className="!text-[11px] sm:!text-[12px] !font-semibold !px-4 sm:!px-5 !py-1.5 sm:!py-2 !rounded-full !w-fit !leading-tight !h-auto inline-flex"
           >

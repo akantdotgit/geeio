@@ -29,12 +29,12 @@ export default function RatingBadge({
 
   return (
     <div className={className}>
-      <div className="flex items-center gap-0.5 text-accent shrink-0">
+      <div className="flex items-center gap-0.5 text-accent shrink-0" aria-hidden="true">
         {[...Array(stars)].map((_, i) => (
           <img
             key={i}
             src={starIcon}
-            alt="Star"
+            alt=""
             className={starClassName}
           />
         ))}

@@ -184,6 +184,7 @@ function ContactForm({
         id={FIELD_IDS.name}
         name="name"
         type="text"
+        autoComplete="name"
         placeholder="Enter your full name"
         required
         disabled={isSubmitting}
@@ -199,6 +200,7 @@ function ContactForm({
         id={FIELD_IDS.email}
         name="email"
         type="email"
+        autoComplete="email"
         placeholder="you@example.com"
         required
         disabled={isSubmitting}
@@ -296,6 +298,15 @@ export default function ContactSection({ className = '' }) {
         className="w-full max-w-[486px] flex justify-center lg:justify-end"
       >
         <div className="w-full bg-surface rounded-2xl p-5 md:p-6">
+          <div className="sr-only" aria-live="polite" aria-atomic="true">
+            {status === 'submitting'
+              ? 'Sending your message...'
+              : status === 'success'
+              ? 'Message sent! Thank you for getting in touch.'
+              : status === 'error'
+              ? submitError || 'Failed to send message.'
+              : ''}
+          </div>
           {status === 'success' ? (
             <ContactSuccessView onReset={handleReset} />
           ) : status === 'error' ? (

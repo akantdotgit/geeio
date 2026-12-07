@@ -165,11 +165,13 @@ export function SwitchToggle({
   options = ['Monthly', 'Yearly'],
   value = 'Monthly',
   onChange,
+  ariaLabel = 'Billing cycle',
   className = '',
 }) {
   return (
     <div
       role="radiogroup"
+      aria-label={ariaLabel}
       className={[
         'inline-flex items-center gap-2 select-none',
         className,
