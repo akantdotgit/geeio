@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks';
 import { Button } from '../ui';
@@ -22,10 +23,12 @@ import iconSunlight from '../../assets/icons/6a64f2078ade88f1ef969690_icon-5.svg
 export default function FeaturesHero({ data = FEATURES_HERO_DATA }) {
   const { title, description, ctaPrimary, ctaSecondary, socialProof, mockup } = data;
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
     <section
       ref={containerRef}
+      aria-labelledby={headingId}
       className={`pt-15 pb-0 px-5 md:pt-20 md:px-7.5 lg:pt-25 w-full overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
@@ -38,7 +41,7 @@ export default function FeaturesHero({ data = FEATURES_HERO_DATA }) {
         >
           <div className='flex flex-col gap-6 lg:gap-9'>
             <div className='flex flex-col gap-5'>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-medium text-primary tracking-[-2px] lg:tracking-[-2.5px] leading-[1.12] whitespace-pre-line font-heading">
+              <h1 id={headingId} className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-medium text-primary tracking-[-2px] lg:tracking-[-2.5px] leading-[1.12] whitespace-pre-line font-heading">
                 {title}
               </h1>
               <p className="text-body text-base sm:text-lg sm:text-[19px] leading-relaxed max-w-md mx-auto lg:mx-0 font-heading">
@@ -59,10 +62,10 @@ export default function FeaturesHero({ data = FEATURES_HERO_DATA }) {
                 variant="demo"
                 className="w-auto"
                 icon={
-                  <span className="w-5 h-5 flex items-center justify-center pl-0.5 select-none">
+                  <span className="w-5 h-5 flex items-center justify-center pl-0.5 select-none" aria-hidden="true">
                     <img
                       src={playIconSvg}
-                      alt="Play"
+                      alt=""
                       className="w-auto h-auto object-cover"
                     />
                   </span>
@@ -88,12 +91,12 @@ export default function FeaturesHero({ data = FEATURES_HERO_DATA }) {
               ))}
             </div>
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-0.5 shrink-0 select-none">
+              <div className="flex items-center gap-0.5 shrink-0 select-none" aria-hidden="true">
                 {[...Array(5)].map((_, i) => (
                   <img
                     key={i}
                     src={ratingStarSvg}
-                    alt="Star"
+                    alt=""
                     className="w-3.5 h-3.5 object-contain"
                   />
                 ))}
@@ -130,18 +133,17 @@ export default function FeaturesHero({ data = FEATURES_HERO_DATA }) {
             </div>
             <div className="w-full max-w-[110px] flex flex-col justify-center gap-3">
               <div className='flex flex-col gap-1'>
-                <h4 className="text-xs sm:text-[14px] font-semibold text-primary leading-snug font-heading">
+                <p className="text-xs sm:text-[14px] font-semibold text-primary leading-snug font-heading">
                   {mockup.diagnosisCard.plantName}
-                </h4>
+                </p>
                 <p className="text-[9px] sm:text-[10px] text-body leading-tight line-clamp-3 font-heading">
                   {mockup.diagnosisCard.description}
                 </p>
               </div>
               <div className="flex items-center gap-1 sm:gap-1.5">
                 <span
-                  className="w-6.25 min-h-6.25 h-6.25 rounded-[3px] bg-surface flex items-center justify-center focus-ring cursor-pointer"
+                  className="w-6.25 min-h-6.25 h-6.25 rounded-[3px] bg-surface flex items-center justify-center"
                   title="Watering Schedule"
-                  aria-label="Watering Schedule"
                 >
                   <img
                     src={iconWaterSchedule}
@@ -150,9 +152,8 @@ export default function FeaturesHero({ data = FEATURES_HERO_DATA }) {
                   />
                 </span>
                 <span
-                  className="w-6.25 min-h-6.25 h-6.25 rounded-[3px] bg-surface flex items-center justify-center focus-ring cursor-pointer"
+                  className="w-6.25 min-h-6.25 h-6.25 rounded-[3px] bg-surface flex items-center justify-center"
                   title="Pruning"
-                  aria-label="Pruning"
                 >
                   <img
                     src={iconPruning}
@@ -161,9 +162,8 @@ export default function FeaturesHero({ data = FEATURES_HERO_DATA }) {
                   />
                 </span>
                 <span
-                  className="w-6.25 min-h-6.25 h-6.25 rounded-[3px] bg-surface flex items-center justify-center focus-ring cursor-pointer"
+                  className="w-6.25 min-h-6.25 h-6.25 rounded-[3px] bg-surface flex items-center justify-center"
                   title="Sunlight Requirement"
-                  aria-label="Sunlight Requirement"
                 >
                   <img
                     src={iconSunlight}

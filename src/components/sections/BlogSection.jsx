@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks';
 import { BLOG_POSTS } from '../../data/blogData';
@@ -32,7 +33,6 @@ function BlogCard({ post }) {
         <img
           alt={post.title}
           className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 ease-out cursor-pointer"
-          loading="lazy"
           src={imageSrc}
           onError={(e) => {
             if (post.remoteImage && e.currentTarget.src !== post.remoteImage) {
@@ -105,10 +105,12 @@ export default function BlogSection({
 }) {
   const [headerRef, isHeaderVisible] = useScrollReveal();
   const [gridRef, isGridVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
     <section
       id={id}
+      aria-labelledby={headingId}
       data-purpose="blog-section"
       className={`w-full bg-canvas pt-10 sm:pt-14 ${className}`.trim()}
     >
@@ -120,14 +122,14 @@ export default function BlogSection({
         }`}
         data-purpose="hero-title"
       >
-        <h2 className="font-heading text-[40px] sm:text-[45px] md:text-[56px] lg:text-[64px] font-medium tracking-[-2px] lg:tracking-[-2.5px] text-primary leading-[1.12] max-w-3xl mx-auto">
+        <h1 id={headingId} className="font-heading text-[40px] sm:text-[45px] md:text-[56px] lg:text-[64px] font-medium tracking-[-2px] lg:tracking-[-2.5px] text-primary leading-[1.12] max-w-3xl mx-auto">
           {title || (
             <>
               Plant care tips &amp;
               <br className="hidden sm:inline" /> expert insights
             </>
           )}
-        </h2>
+        </h1>
       </div>
 
       {/* Blog Posts Grid Section */}

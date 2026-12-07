@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import Checklist from '../ui/Checklist';
 import ShareWidget from '../ui/ShareWidget';
@@ -68,9 +69,13 @@ export default function ArticleLayout({ article = {}, className = '' }) {
 
   const [heroRef, isHeroVisible] = useScrollReveal();
   const [contentRef, isContentVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
-    <section className={`w-full max-w-[1200px] mx-auto pt-15 px-5 pb-13 md:pt-20 md:px-7.5 md:pb-18 lg:py-25 lg:px-7.5 flex flex-col items-center gap-6.5 md:gap-10 lg:gap-15 font-heading bg-canvas text-body ${className}`.trim()}>
+    <article
+      aria-labelledby={headingId}
+      className={`w-full max-w-[1200px] mx-auto pt-15 px-5 pb-13 md:pt-20 md:px-7.5 md:pb-18 lg:py-25 lg:px-7.5 flex flex-col items-center gap-6.5 md:gap-10 lg:gap-15 font-heading bg-canvas text-body ${className}`.trim()}
+    >
       {/* Top Hero Section (Split 2 Columns) */}
       <div
         ref={heroRef}
@@ -101,7 +106,7 @@ export default function ArticleLayout({ article = {}, className = '' }) {
               <span>{readTime}</span>
             </span>
             {/* Main Title (Display LG per AGENTS.md: Jakarta Sans 48px, line-height 1.16, tracking -2px) */}
-            <h1 className="font-heading text-[40px] md:text-[56px] lg:text-[64px] font-medium text-primary leading-[1.12] tracking-[-1px] sm:tracking-[-2px]">
+            <h1 id={headingId} className="font-heading text-[40px] md:text-[56px] lg:text-[64px] font-medium text-primary leading-[1.12] tracking-[-1px] sm:tracking-[-2px]">
               {title}
             </h1>
           </div>
@@ -259,6 +264,6 @@ export default function ArticleLayout({ article = {}, className = '' }) {
           </div>
         </div>
       </div>
-    </section>
+    </article>
   );
 }

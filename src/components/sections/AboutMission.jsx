@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import { ABOUT_MISSION_DATA, ABOUT_METRICS_DATA } from '../../data/aboutData';
 
@@ -16,10 +17,12 @@ export default function AboutMission({
 }) {
   const { tag, headline, narrative, editorialImages } = missionData;
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
     <section
       ref={containerRef}
+      aria-labelledby={headingId}
       className={`w-full mx-auto py-15 px-5 md:py-20 md:px-7.5 lg:py-30 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
@@ -34,7 +37,7 @@ export default function AboutMission({
               </span>
             </div>
             <div className="w-full max-w-none md:max-w-[588px] flex flex-col gap-3.5 md:gap-7">
-              <h2 className="text-[32px] md:text-[38px] lg:text-[48px] font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-tight font-heading">
+              <h2 id={headingId} className="text-[32px] md:text-[38px] lg:text-[48px] font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-tight font-heading">
                 {headline}
               </h2>
               <p className="text-[15px] sm:text-base text-body font-ui">
@@ -54,7 +57,6 @@ export default function AboutMission({
                   alt={img.alt}
                   className="w-full h-full object-cover object-center"
                   src={img.src}
-                  loading="lazy"
                 />
               </div>
             ))}

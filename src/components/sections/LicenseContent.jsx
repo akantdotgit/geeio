@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import externalLinkIcon from '../../assets/icons/68a00c3bb90e180494494da3_corner-up-right.svg';
 import { LICENSE_HEADER, LICENSE_CATEGORIES } from '../../data/licenseData';
@@ -21,10 +22,12 @@ export default function LicenseContent({
   className = '',
 }) {
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
     <section
       ref={containerRef}
+      aria-labelledby={headingId}
       className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       } ${className}`.trim()}
@@ -32,7 +35,7 @@ export default function LicenseContent({
       {/* License Section */}
       <div className="w-full max-w-[1200px] flex flex-col gap-10 md:gap-13 lg:gap-18 pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:pt-25 lg:pb-35 mx-auto overflow-x-hidden">
         <div className="w-full max-w-[570px] mx-auto flex flex-col items-center text-center">
-          <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.12] tracking-[-1.5px] sm:tracking-[-2px] md:tracking-[-2.5px] text-primary mb-3 sm:mb-4">
+          <h1 id={headingId} className="font-heading text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.12] tracking-[-1.5px] sm:tracking-[-2px] md:tracking-[-2.5px] text-primary mb-3 sm:mb-4">
             {header.title}
           </h1>
           <p className="font-ui text-[15px] sm:text-base lg:text-[18px] text-body font-normal">

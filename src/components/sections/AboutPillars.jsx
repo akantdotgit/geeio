@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import { ABOUT_PILLARS_DATA } from '../../data/aboutData';
 
@@ -14,16 +15,17 @@ import { ABOUT_PILLARS_DATA } from '../../data/aboutData';
 export default function AboutPillars({ data = ABOUT_PILLARS_DATA }) {
   const { title, pillars } = data;
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
-    <section className="py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 bg-surface-alt rounded-xl md:rounded-2xl lg:rounded-[20px]">
+    <section aria-labelledby={headingId} className="py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 bg-surface-alt rounded-xl md:rounded-2xl lg:rounded-[20px]">
       <div
         ref={containerRef}
         className={`w-full max-w-[1500px] mx-auto flex flex-col gap-10 md:gap-13 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}
       >
-        <h2 className="text-[32px] md:text-[38px] lg:text-[48px] font-medium text-center text-primary tracking-[-1px] sm:tracking-[-2px] leading-tight font-heading">
+        <h2 id={headingId} className="text-[32px] md:text-[38px] lg:text-[48px] font-medium text-center text-primary tracking-[-1px] sm:tracking-[-2px] leading-tight font-heading">
           {title}
         </h2>
 
@@ -40,7 +42,8 @@ export default function AboutPillars({ data = ABOUT_PILLARS_DATA }) {
               <div className="w-12 h-12 sm:w-14 sm:h-14">
                 <img
                   src={pillar.icon}
-                  alt={pillar.iconAlt || pillar.title}
+                  alt=""
+                  aria-hidden="true"
                   className="w-auto h-auto object-cover"
                 />
               </div>

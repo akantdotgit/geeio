@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import { Checklist } from '../ui';
 import { TERMS_HEADER, TERMS_SECTIONS } from '../../data/termsData';
@@ -20,9 +21,10 @@ export default function TermsContent({
   className = '',
 }) {
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
-    <section className={`bg-canvas pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:pt-25 lg:pb-35 ${className}`.trim()}>
+    <section aria-labelledby={headingId} className={`bg-canvas pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:pt-25 lg:pb-35 ${className}`.trim()}>
       {/* The div next to the opening section tag — Smooth fade reveal */}
       <div
         ref={containerRef}
@@ -32,7 +34,7 @@ export default function TermsContent({
       >
         {/* Page Title & Header Section */}
         <div className="w-full max-w-[790px] mx-auto text-center mb-10 md:mb-13 lg:mb-18">
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.12] tracking-[-1.5px] sm:tracking-[-2px] md:tracking-[-2.5px] text-primary mb-3 sm:mb-4">
+          <h1 id={headingId} className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.12] tracking-[-1.5px] sm:tracking-[-2px] md:tracking-[-2.5px] text-primary mb-3 sm:mb-4">
             {header.title}
           </h1>
           <p className="font-ui text-sm sm:text-base text-body font-normal">

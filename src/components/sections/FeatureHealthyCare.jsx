@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks';
 import { Button } from '../ui';
@@ -31,9 +32,10 @@ export default function FeatureHealthyCare({
   const plantImgSrc = badgePlantSvg;
 
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
-    <section ref={containerRef} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-35 ${className}`.trim()}>
+    <section ref={containerRef} aria-labelledby={headingId} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-35 ${className}`.trim()}>
       <div className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-y-10 lg:gap-x-10">
         {/* Left Column: Phone Mockup & Floating Badge */}
         <div className={`bg-linear-to-b from-surface to-surface-alt px-5 pt-20.5 rounded-2xl lg:rounded-4xl w-full max-w-none md:max-w-[532px] relative flex items-end justify-center overflow-hidden order-2 transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -45,7 +47,6 @@ export default function FeatureHealthyCare({
               alt={scannerImg?.alt || 'Phone plant scanner'}
               className="w-auto h-auto object-cover relative z-10"
               src={scannerImgSrc}
-              loading="lazy"
             />
 
             {/* Floating Metric Badge */}
@@ -77,7 +78,6 @@ export default function FeatureHealthyCare({
                   alt={badge?.plantImg?.alt || 'Peace lily'}
                   className="w-auto object-contain"
                   src={plantImgSrc}
-                  loading="lazy"
                 />
               </div>
             </div>
@@ -88,7 +88,7 @@ export default function FeatureHealthyCare({
         <div className={`w-full max-w-none md:max-w-[486px] flex flex-col items-start text-left lg:pl-4 order-1 lg:order-2 transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-[46px] lg:text-[48px] text-primary font-medium leading-[1.14] tracking-[-1.5px] lg:tracking-[-2px] mb-4 sm:mb-6">
+          <h2 id={headingId} className="font-heading text-3xl sm:text-4xl md:text-[46px] lg:text-[48px] text-primary font-medium leading-[1.14] tracking-[-1.5px] lg:tracking-[-2px] mb-4 sm:mb-6">
             {title && title.includes('\n') ? (
               title.split('\n').map((line, idx) => (
                 <span key={idx}>

@@ -25,6 +25,7 @@ export default function MovingTickerTrack({
 
   return (
     <div
+      aria-hidden="true"
       className={`absolute inset-x-0 flex items-center z-0 pointer-events-auto ${className}`.trim()}
     >
       <div

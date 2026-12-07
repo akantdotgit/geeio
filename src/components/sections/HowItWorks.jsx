@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal, useScrollTimeline } from '../../hooks';
 import { HOW_IT_WORKS_DATA } from '../../data/howItWorksData';
 import icon21 from '../../assets/icons/6a65e82b151830893c5cce90_icon-21.svg';
@@ -34,6 +35,7 @@ export default function HowItWorks({
   const { title, mockup, steps } = data;
   const [sectionRef, , { isStepActive, lineProgressPercent, getSegmentFill }] = useScrollTimeline();
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   const getStepIconClasses = (
     stepNumber,
@@ -73,6 +75,7 @@ export default function HowItWorks({
       <section
         ref={sectionRef}
         id="steps-section"
+        aria-labelledby={headingId}
         className={`w-full bg-canvas px-3 relative z-10 ${className}`.trim()}
       >
         <div
@@ -82,7 +85,7 @@ export default function HowItWorks({
           {/* Centered Headline */}
           <div className={`text-center max-w-lg mx-auto mb-8 sm:mb-12 px-4 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}>
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1px] sm:tracking-[-1.5px] lg:tracking-[-2px]">
+            <h2 id={headingId} className="font-heading text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] text-primary font-medium leading-[1.16] tracking-[-1px] sm:tracking-[-1.5px] lg:tracking-[-2px]">
               {renderedTitle}
             </h2>
           </div>
@@ -122,7 +125,7 @@ export default function HowItWorks({
                     >
                       <img
                         src={resolveIconSrc(item)}
-                        alt={item.title || ''}
+                        alt=""
                         className="w-6 h-6 sm:w-7 sm:h-7 object-cover brightness-0 invert pointer-events-none select-none transition-transform duration-200"
                         aria-hidden="true"
                       />
@@ -152,6 +155,7 @@ export default function HowItWorks({
     <section
       ref={sectionRef}
       id="steps-section"
+      aria-labelledby={headingId}
       className={`py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 bg-surface-alt rounded-xl md:rounded-2xl lg:rounded-[20px] ${className}`.trim()}
     >
       <div
@@ -161,7 +165,7 @@ export default function HowItWorks({
       >
         {/* Centered Headline */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 md:mb-14 px-4">
-          <h2 className="display-heading">
+          <h2 id={headingId} className="display-heading">
             {title}
           </h2>
         </div>
@@ -175,7 +179,6 @@ export default function HowItWorks({
                 alt={mockup.alt}
                 className="relative z-10 object-cover"
                 src={mockup.src}
-                loading="lazy"
               />
             </div>
           </div>
@@ -209,7 +212,7 @@ export default function HowItWorks({
                   >
                     <img
                       src={resolveIconSrc(item)}
-                      alt={item.title || ''}
+                      alt=""
                       className="w-7 h-7 md:w-auto md:h-auto object-cover brightness-0 invert pointer-events-none select-none transition-transform duration-200"
                       aria-hidden="true"
                     />

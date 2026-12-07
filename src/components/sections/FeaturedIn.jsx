@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { FEATURED_BRANDS } from '../../data/featuredData';
 
 /**
@@ -26,13 +27,15 @@ export default function FeaturedIn({
   className = '',
   trackClassName = '',
 }) {
-  const displayBrands = Array.from({ length: repeat }).flatMap(() => brands);
+  const headingId = useId();
+  const repeatIndices = Array.from({ length: repeat }, (_, rIdx) => rIdx);
 
   return (
     <section
+      aria-labelledby={headingId}
       className={`py-18 px-5 pb-15 md:px-7.5 md:pb-20 lg:pb-35 flex flex-col items-center overflow-hidden w-full ${className}`.trim()}
     >
-      <p className="text-[15px] sm:text-lg text-primary tracking-normal font-ui mb-6 sm:mb-8 text-center font-medium">
+      <p id={headingId} className="text-[15px] sm:text-lg text-primary tracking-normal font-ui mb-6 sm:mb-8 text-center font-medium">
         {title}
       </p>
 
@@ -53,36 +56,47 @@ export default function FeaturedIn({
         <div
           className={`animate-marquee flex items-center gap-10 sm:gap-16 md:gap-24 px-4 sm:px-8 ${trackClassName}`.trim()}
         >
-          {displayBrands.map((brand, index) => {
-            const key = `${brand.id || 'brand'}-${index}`;
-            const imgElement = (
-              <img
-                alt={brand.alt || brand.name || 'Partner logo'}
-                className="h-6 sm:h-7 md:h-8 w-auto object-contain opacity-75 hover:opacity-100 transition-opacity shrink-0"
-                src={brand.src || brand.fallbackSrc}
-                onError={(e) => {
-                  if (brand.fallbackSrc && e.currentTarget.src !== brand.fallbackSrc) {
-                    e.currentTarget.src = brand.fallbackSrc;
+          {repeatIndices.map((rIdx) => {
+            const isDuplicate = rIdx > 0;
+            return (
+              <div
+                key={`set-${rIdx}`}
+                aria-hidden={isDuplicate ? 'true' : undefined}
+                className="flex items-center gap-10 sm:gap-16 md:gap-24 shrink-0"
+              >
+                {brands.map((brand, index) => {
+                  const key = `${brand.id || 'brand'}-${rIdx}-${index}`;
+                  const imgElement = (
+                    <img
+                      alt={isDuplicate ? '' : brand.alt || brand.name || 'Partner logo'}
+                      className="h-6 sm:h-7 md:h-8 w-auto object-contain opacity-75 hover:opacity-100 transition-opacity shrink-0"
+                      src={brand.src || brand.fallbackSrc}
+                      onError={(e) => {
+                        if (brand.fallbackSrc && e.currentTarget.src !== brand.fallbackSrc) {
+                          e.currentTarget.src = brand.fallbackSrc;
+                        }
+                      }}
+                    />
+                  );
+
+                  if (brand.href) {
+                    return (
+                      <a
+                        key={key}
+                        href={brand.href}
+                        tabIndex={isDuplicate ? -1 : undefined}
+                        className="focus-ring rounded-md transition-opacity inline-flex items-center shrink-0"
+                        aria-label={isDuplicate ? undefined : brand.name || brand.alt}
+                      >
+                        {imgElement}
+                      </a>
+                    );
                   }
-                }}
-                loading="lazy"
-              />
+
+                  return <span key={key} className="inline-flex shrink-0">{imgElement}</span>;
+                })}
+              </div>
             );
-
-            if (brand.href) {
-              return (
-                <a
-                  key={key}
-                  href={brand.href}
-                  className="focus-ring rounded-md transition-opacity inline-flex items-center shrink-0"
-                  aria-label={brand.name || brand.alt}
-                >
-                  {imgElement}
-                </a>
-              );
-            }
-
-            return <span key={key} className="inline-flex shrink-0">{imgElement}</span>;
           })}
         </div>
       </div>

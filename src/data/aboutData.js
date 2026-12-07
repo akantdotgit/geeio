@@ -67,7 +67,6 @@ export const ABOUT_PILLARS_DATA = {
       description:
         'Identify thousands of plant species instantly with a single photo and AI-powered recognition.',
       icon: scannerIcon,
-      iconAlt: 'Scanner icon',
     },
     {
       id: 'diagnosis',
@@ -75,7 +74,6 @@ export const ABOUT_PILLARS_DATA = {
       description:
         'Detect diseases, pests, and nutrient deficiencies with fast, accurate AI-powered plant analysis.',
       icon: stethoscopeIcon,
-      iconAlt: 'Stethoscope icon',
     },
     {
       id: 'care-plans',
@@ -83,7 +81,6 @@ export const ABOUT_PILLARS_DATA = {
       description:
         'Receive customized watering, lighting, fertilizing, and care schedules tailored to every plant.',
       icon: scheduleIcon,
-      iconAlt: 'Schedule calendar icon',
     },
   ],
 };

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks';
 import { FAQ_ITEMS } from '../../data/faqData';
@@ -36,9 +37,10 @@ export default function Faq({
   const bgClass = isFeaturesPage ? 'bg-surface-alt' : 'bg-surface';
 
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
-    <section className={`${bgClass} py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 rounded-t-xl md:rounded-t-2xl lg:rounded-t-[20px] ${className}`.trim()}>
+    <section aria-labelledby={headingId} className={`${bgClass} py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 rounded-t-xl md:rounded-t-2xl lg:rounded-t-[20px] ${className}`.trim()}>
       {/* The div just next to the section element tag */}
       <div
         ref={containerRef}
@@ -51,7 +53,7 @@ export default function Faq({
               : 'opacity-0 translate-y-8'
             }`}
         >
-          <h2 className="font-heading text-[32px] sm:text-[40px] lg:text-[48px] font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-[1.16] whitespace-pre-line">
+          <h2 id={headingId} className="font-heading text-[32px] sm:text-[40px] lg:text-[48px] font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-[1.16] whitespace-pre-line">
             {title || (
               <>
                 Questions? We’ve got answers
@@ -71,7 +73,7 @@ export default function Faq({
             items={items}
             allowMultiple={allowMultiple}
             defaultOpenId={defaultOpenId}
-            className="flex flex-col gap-3 sm:gap-3.5 space-y-0"
+            className="flex flex-col space-y-0"
           />
         </div>
       </div>

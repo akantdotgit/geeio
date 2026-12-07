@@ -133,7 +133,7 @@ export const HEALTHY_CARE_DATA = {
     src: phoneScannerImg,
   },
   badge: {
-    title: 'Snake plant',
+    title: 'Peace lily',
     subtitle: 'living room',
     stats: [
       { label: 'Water', value: '45%' },
@@ -313,7 +313,6 @@ export const HAPPIER_FEATURES_DATA = {
       description:
         'Snap a picture of any leaf spot, wilting stem, or unusual growth. Our AI identifies the issue in seconds and gives you a clear action plan to nurse your plant back to health.',
       icon: iconCamera,
-      alt: 'Instant photo diagnosis',
     },
     {
       id: 'symptom-analysis',
@@ -321,7 +320,6 @@ export const HAPPIER_FEATURES_DATA = {
       description:
         "Describe what you're seeing and let AI cross-reference thousands of plant conditions. Get a detailed breakdown of possible causes, severity levels, and step-by-step treatment options.",
       icon: iconSearchAnalytics,
-      alt: 'Advanced symptom analysis',
     },
     {
       id: 'smart-scheduling',
@@ -329,7 +327,6 @@ export const HAPPIER_FEATURES_DATA = {
       description:
         "Receive timely reminders for watering, feeding, pruning, and repotting based on each plant's species, age, and environment for plant.",
       icon: iconClock,
-      alt: 'Smart care scheduling',
     },
     {
       id: 'live-qa',
@@ -337,7 +334,6 @@ export const HAPPIER_FEATURES_DATA = {
       description:
         'Have a question that needs a deeper answer? Chat with our AI plant specialist anytime to troubleshoot pests, soil issues, lighting needs.',
       icon: iconChat,
-      alt: 'Live expert Q&A',
     },
   ],
   testimonialCard: {

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import { Checklist } from '../ui';
 import { CHANGELOG_HEADER, CHANGELOG_ENTRIES } from '../../data/changelogData';
@@ -19,16 +20,18 @@ export default function ChangelogContent({
   className = '',
 }) {
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
     <section
       ref={containerRef}
+      aria-labelledby={headingId}
       className={`w-full max-w-[1200px] mx-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       } ${className}`.trim()}
     >
       {/* Title */}
-      <h1 className="display-heading text-center mb-12 sm:mb-16 md:mb-20">
+      <h1 id={headingId} className="display-heading text-center mb-12 sm:mb-16 md:mb-20">
         {header.title}
       </h1>
 

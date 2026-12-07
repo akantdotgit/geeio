@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import { HAPPIER_FEATURES_DATA } from '../../data/featuresData';
 import quoteIconSvg from '../../assets/icons/6a6732707fa09ead28b38ae8_quote-icon-2.svg';
@@ -16,12 +17,14 @@ import quoteIconSvg from '../../assets/icons/6a6732707fa09ead28b38ae8_quote-icon
 export default function FeaturesHappier({ data = HAPPIER_FEATURES_DATA }) {
   const { heading, cards, testimonialCard } = data;
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   const topCards = cards.slice(0, 2);
   const bottomCards = cards.slice(2, 4);
 
   return (
     <section
+      aria-labelledby={headingId}
       className="bg-surface-alt py-15 px-5 md:py-20 md:px-7.5 lg:py-30 mx-3 overflow-hidden rounded-xl md:rounded-2xl lg:rounded-[20px]"
       data-purpose="happier-plant-life-features"
     >
@@ -32,7 +35,7 @@ export default function FeaturesHappier({ data = HAPPIER_FEATURES_DATA }) {
         }`}
       >
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="display-heading">
+          <h2 id={headingId} className="display-heading">
             {heading}
           </h2>
         </div>
@@ -56,7 +59,8 @@ export default function FeaturesHappier({ data = HAPPIER_FEATURES_DATA }) {
                 <div>
                   <img
                     src={card.icon}
-                    alt={card.alt}
+                    alt=""
+                    aria-hidden="true"
                     className="w-7 h-7 md:w-10 md:h-10 object-cover"
                   />
                 </div>
@@ -82,7 +86,8 @@ export default function FeaturesHappier({ data = HAPPIER_FEATURES_DATA }) {
                 <div>
                   <img
                     src={card.icon}
-                    alt={card.alt}
+                    alt=""
+                    aria-hidden="true"
                     className="w-7 h-7 md:w-10 md:h-10 object-cover"
                   />
                 </div>
@@ -101,7 +106,7 @@ export default function FeaturesHappier({ data = HAPPIER_FEATURES_DATA }) {
               </div>
               <div className='flex flex-col gap-4'>
                 <div>
-                  <img src={quoteIconSvg} alt="Quote" className="w-7 h-7 object-cover" />
+                  <img src={quoteIconSvg} alt="" aria-hidden="true" className="w-7 h-7 object-cover" />
                   <p className="mt-2 font-ui text-[15px] md:text-base text-neutral-2 leading-5.5 md:leading-relaxed font-normal">
                     {testimonialCard.quote}
                   </p>

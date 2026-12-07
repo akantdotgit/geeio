@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import { COMPLIANCE_BADGES, CORE_CAPABILITIES } from '../../data/featuresData';
 import iconReminders from '../../assets/icons/6a65e82dca97e39b2022781a_icon-17.svg';
@@ -48,6 +49,7 @@ export default function CapabilitiesGrid({
   className = '',
 }) {
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   const resolveIcon = (item) => {
     if (
@@ -81,6 +83,7 @@ export default function CapabilitiesGrid({
 
   return (
     <section
+      aria-labelledby={headingId}
       className={`py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 bg-surface rounded-xl md:rounded-2xl lg:rounded-[20px] ${className}`.trim()}
     >
       {/* Centered Headline & Compliance Badges */}
@@ -92,7 +95,7 @@ export default function CapabilitiesGrid({
       >
         <div className="w-full max-w-[490px] lg:max-w-[590px] flex flex-col mx-auto gap-8">
           <div className='w-full max-w-[516px] mx-auto flex flex-col gap-4'>
-            <h2 className="display-heading">
+            <h2 id={headingId} className="display-heading">
               Everything your<br />plants need, in one app
             </h2>
             <p className="text-body text-[15px] md:text-base leading-relaxed max-w-2xl mx-auto font-heading">
@@ -107,10 +110,10 @@ export default function CapabilitiesGrid({
                 className="w-full max-w-43 justify-center px-3 py-2 rounded-full bg-canvas flex items-center md:justify-around gap-3 select-none"
               >
                 <img
-                  alt={badge.label}
+                  alt=""
+                  aria-hidden="true"
                   className="max-w-full inline-block object-cover shrink-0"
                   src={resolveBadgeSrc(badge)}
-                  loading="lazy"
                 />
                 <span className="font-heading text-lg font-medium text-primary tracking-[-0.2px] whitespace-nowrap">
                   {badge.label}
@@ -131,7 +134,8 @@ export default function CapabilitiesGrid({
                 <div className="w-12 sm:w-14 h-12 sm:h-14 flex items-center justify-start">
                   <img
                     src={resolveIcon(item)}
-                    alt={item.title}
+                    alt=""
+                    aria-hidden="true"
                     className="w-12 sm:w-13 h-12 sm:h-13 object-cover"
                   />
                 </div>

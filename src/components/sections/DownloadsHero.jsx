@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import { DOWNLOADS_HERO_DATA } from '../../data/downloadsData';
 
@@ -24,9 +25,11 @@ export default function DownloadsHero({ data = DOWNLOADS_HERO_DATA }) {
   } = data;
 
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
     <section
+      aria-labelledby={headingId}
       className="pt-12 sm:pt-16 lg:pt-20 pb-0 flex flex-col items-center text-center px-4"
       data-purpose="hero-section"
     >
@@ -37,7 +40,7 @@ export default function DownloadsHero({ data = DOWNLOADS_HERO_DATA }) {
         }`}
       >
         <div className="max-w-2xl mx-auto space-y-4">
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-medium tracking-tight sm:tracking-[-2px] lg:tracking-[-2.5px] text-primary leading-[1.15] font-heading">
+          <h1 id={headingId} className="text-4xl sm:text-5xl lg:text-[3.25rem] font-medium tracking-tight sm:tracking-[-2px] lg:tracking-[-2.5px] text-primary leading-[1.15] font-heading">
             {title}
           </h1>
           <p className="font-heading text-neutral-500 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
@@ -55,7 +58,8 @@ export default function DownloadsHero({ data = DOWNLOADS_HERO_DATA }) {
             target="_blank"
           >
             <img
-              alt="Download on the App Store"
+              alt=""
+              aria-hidden="true"
               className="h-12 w-auto object-contain"
               src={appStoreBadge}
             />
@@ -68,7 +72,8 @@ export default function DownloadsHero({ data = DOWNLOADS_HERO_DATA }) {
             target="_blank"
           >
             <img
-              alt="Get it on Google Play"
+              alt=""
+              aria-hidden="true"
               className="h-12 w-auto object-contain"
               src={playStoreBadge}
             />

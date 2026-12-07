@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import { HOME_TESTIMONIALS_DATA } from '../../data/testimonialsData';
 import defaultQuoteIcon from '../../assets/icons/6a65e82bbf33efae2ede3ba8_quote-icon.svg';
@@ -39,6 +39,7 @@ export default function Testimonials({
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef(null);
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   const featuredImageSrc =
     featured?.image?.src || featured?.imageSrc || defaultPosterImage;
@@ -70,6 +71,7 @@ export default function Testimonials({
 
   return (
     <section
+      aria-labelledby={headingId}
       className={`py-15 px-5 md:py-20 md:px-7.5 lg:py-35 ${className}`.trim()}
     >
       <div
@@ -80,7 +82,7 @@ export default function Testimonials({
       >
         {/* Section Heading */}
         <div className="text-center">
-          <h2 className="display-heading">
+          <h2 id={headingId} className="display-heading">
             {title.includes('\n') ? (
               title.split('\n').map((line, idx) => (
                 <span key={idx}>
@@ -123,17 +125,7 @@ export default function Testimonials({
 
               {/* Daniel K. Clickable Photo & Video Container */}
               <div
-                role="button"
-                tabIndex={0}
-                onClick={handleMediaClick}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleMediaClick();
-                  }
-                }}
-                aria-label={isPlaying ? 'Pause testimonial video' : 'Play testimonial video'}
-                className="relative w-full max-w-none md:max-w-[292px] h-[333px] shrink-0 rounded-xl overflow-hidden bg-surface-alt cursor-pointer select-none focus-ring"
+                className="relative w-full max-w-none md:max-w-[292px] h-[333px] shrink-0 rounded-xl overflow-hidden bg-surface-alt select-none"
               >
                 {videoSrc && (
                   <video
@@ -155,7 +147,13 @@ export default function Testimonials({
                     isPlaying && videoSrc ? 'opacity-0' : 'opacity-100'
                   }`}
                   src={featuredImageSrc}
-                  loading="lazy"
+                />
+
+                <button
+                  type="button"
+                  onClick={handleMediaClick}
+                  aria-label={isPlaying ? 'Pause testimonial video' : 'Play testimonial video'}
+                  className="absolute inset-0 z-20 w-full h-full bg-transparent cursor-pointer focus-ring"
                 />
               </div>
             </div>
@@ -168,9 +166,9 @@ export default function Testimonials({
                 stat1.bgClass || 'bg-accent-1'
               } rounded-2xl md:rounded-3xl p-6 flex flex-col justify-between min-h-[200px] sm:min-h-[240px] md:min-h-full`}
             >
-              <h3 className="font-heading text-[38px] sm:text-[42px] md:text-[44px] font-normal sm:font-medium tracking-tight text-primary leading-none">
+              <p className="font-heading text-[38px] sm:text-[42px] md:text-[44px] font-normal sm:font-medium tracking-tight text-primary leading-none">
                 {stat1.stat}
-              </h3>
+              </p>
               <p className="font-ui text-base text-body leading-snug">
                 {stat1.label}
               </p>
@@ -184,9 +182,9 @@ export default function Testimonials({
                 stat2.bgClass || 'bg-primary text-canvas'
               } rounded-2xl md:rounded-3xl p-6 flex flex-col justify-between min-h-[250px] sm:min-h-[280px] md:min-h-[300px]`}
             >
-              <h3 className="font-heading text-[38px] sm:text-[42px] md:text-[44px] font-normal sm:font-medium tracking-tight text-white leading-none">
+              <p className="font-heading text-[38px] sm:text-[42px] md:text-[44px] font-normal sm:font-medium tracking-tight text-white leading-none">
                 {stat2.stat}
-              </h3>
+              </p>
               <p className="font-ui text-base text-canvas leading-snug">
                 {stat2.label}
               </p>

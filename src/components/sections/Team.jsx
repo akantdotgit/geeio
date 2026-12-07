@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import { TEAM_MEMBERS } from '../../data/teamData';
 
@@ -14,25 +15,23 @@ import { TEAM_MEMBERS } from '../../data/teamData';
 function TeamMemberCard({ member }) {
   return (
     <div
-      tabIndex={0}
-      className="relative w-[280px] sm:w-[320px] h-[332px] sm:h-[380px] rounded-2xl overflow-hidden group shrink-0 bg-surface-alt focus:outline-none focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+      className="relative w-[280px] sm:w-[320px] h-[332px] sm:h-[380px] rounded-2xl overflow-hidden group shrink-0 bg-surface-alt"
     >
       <img
         alt={member.name}
         className="w-full h-full object-cover object-center transition-transform duration-500 ease-out"
         src={member.image}
-        loading="lazy"
       />
       {/* Floating Hover Card Overlay */}
       <div
-        className="absolute inset-x-3 bottom-3 sm:bottom-4 transition-all duration-300 ease-out transform translate-y-4 opacity-0 group-hover:translate-y-1 group-hover:opacity-100 group-focus-within:translate-y-1 group-focus-within:opacity-100 z-10"
+        className="absolute inset-x-3 bottom-3 sm:bottom-4 transition-all duration-300 ease-out transform translate-y-4 opacity-0 group-hover:translate-y-1 group-hover:opacity-100 z-10"
       >
         <div
           className="bg-canvas rounded-lg py-3 px-3.5 shadow-md text-center"
         >
-          <h4 className="font-medium text-primary text-sm sm:text-lg leading-tight font-ui">
+          <h3 className="font-medium text-primary text-sm sm:text-lg leading-tight font-ui">
             {member.name}
-          </h4>
+          </h3>
           <p className="text-[13px] text-body mt-1 font-normal font-ui">
             {member.role}
           </p>
@@ -67,9 +66,11 @@ export default function Team({
   className = '',
 }) {
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
     <section
+      aria-labelledby={headingId}
       className={`w-full flex flex-col gap-10 sm:gap-13 py-15 md:py-20 lg:py-30 overflow-hidden bg-canvas ${className}`.trim()}
     >
       <div
@@ -78,7 +79,7 @@ export default function Team({
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}
       >
-        <h2 className="text-[2rem] sm:text-4xl md:text-[38px] lg:text-5xl font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-9.5 lg:leading-13.5 font-heading">
+        <h2 id={headingId} className="text-[2rem] sm:text-4xl md:text-[38px] lg:text-5xl font-medium text-primary tracking-[-1px] sm:tracking-[-2px] leading-9.5 lg:leading-13.5 font-heading">
           {title}
         </h2>
       </div>

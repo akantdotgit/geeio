@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks';
 import { Button, SwitchToggle } from '../ui';
@@ -45,6 +45,8 @@ export default function Pricing({
   const billingCycle = isControlled ? controlledBillingCycle : internalBillingCycle;
 
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
+  const PlanHeading = Tag === 'h1' ? 'h2' : 'h3';
 
   const handleBillingCycleChange = (cycle) => {
     if (!isControlled) {
@@ -67,6 +69,8 @@ export default function Pricing({
 
   return (
     <section
+      aria-labelledby={titleContent ? headingId : undefined}
+      aria-label={titleContent ? undefined : 'Pricing plans'}
       className={`w-full py-15 px-5 md:py-20 md:px-7.5 lg:py-25 ${className}`.trim()}
       id={id}
     >
@@ -86,6 +90,7 @@ export default function Pricing({
         >
           {titleContent && (
             <Tag
+              id={headingId}
               className={`font-heading text-[32px] sm:text-4xl md:text-[38px] lg:text-5xl font-medium tracking-[-1.5px] text-primary leading-[1.14]`.trim()}
             >
               {titleContent}
@@ -147,13 +152,14 @@ export default function Pricing({
                       >
                         <img
                           src={isPrimary ? doubleLeafSvg : singleLeafSvg}
-                          alt={isPrimary ? 'Premium plan' : 'Free plan'}
+                          alt=""
+                          aria-hidden="true"
                           className={isPrimary ? 'w-9 h-auto object-cover' : 'w-7 h-auto object-cover'}
                         />
                       </div>
-                      <span className="text-base sm:text-lg font-ui font-medium text-primary tracking-tight">
+                      <PlanHeading className="text-base sm:text-lg font-ui font-medium text-primary tracking-tight">
                         {plan.name}
-                      </span>
+                      </PlanHeading>
                     </div>
                     <div className="text-right">
                       <span className="text-base font-ui font-medium text-primary">

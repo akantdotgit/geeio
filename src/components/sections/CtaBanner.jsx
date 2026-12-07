@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks';
 import brandIconSvg from '../../assets/icons/6a64d9bf2d2279d5e3a43461_Icon.svg';
@@ -27,9 +28,10 @@ export default function CtaBanner({
   const bgClass = isFeaturesPage ? 'bg-surface' : 'bg-canvas';
 
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
-    <section ref={containerRef} className={`w-full ${bgClass} px-3 ${className}`}>
+    <section ref={containerRef} aria-labelledby={headingId} className={`w-full ${bgClass} px-3 ${className}`}>
       {/* The div next to the section element — Staggered fade reveal */}
       <div
         className="bg-primary px-5 py-15 sm:px-7.5 sm:py-20 lg:pt-36 lg:pb-40 text-canvas max-w-[1500px] mx-auto overflow-hidden relative"
@@ -46,7 +48,7 @@ export default function CtaBanner({
 
           {/* Heading with negative letter-tracking */}
           <div className='flex flex-col items-center gap-2.5 sm:gap-6'>
-            <h2 className="font-heading text-3xl sm:text-[40px] lg:text-5xl font-medium text-canvas tracking-[-1px] sm:tracking-[-2px] leading-tight">
+            <h2 id={headingId} className="font-heading text-3xl sm:text-[40px] lg:text-5xl font-medium text-canvas tracking-[-1px] sm:tracking-[-2px] leading-tight">
               {title}
             </h2>
 

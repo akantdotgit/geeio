@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks';
 import { Button, RatingBadge } from '../ui';
@@ -16,10 +17,12 @@ import HeroCardTicker from './HeroCardTicker';
  */
 export default function HomeHero() {
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
     <section
       ref={containerRef}
+      aria-labelledby={headingId}
       className={`relative pt-15 md:pt-20 lg:pt-23 pb-0 flex flex-col items-center text-center overflow-hidden w-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
       }`}
@@ -28,7 +31,7 @@ export default function HomeHero() {
       <RatingBadge data={HERO_SOCIAL_PROOF} />
 
       {/* Display Heading with Negative Tracking */}
-      <h1 className="font-heading text-[40px] md:text-[56px] lg:text-[64px] font-medium tracking-[-2px] lg:tracking-[-2.5px] text-primary text-center leading-[1.12] max-w-4xl mx-auto mb-4.5 md:mb-6 px-4">
+      <h1 id={headingId} className="font-heading text-[40px] md:text-[56px] lg:text-[64px] font-medium tracking-[-2px] lg:tracking-[-2.5px] text-primary text-center leading-[1.12] max-w-4xl mx-auto mb-4.5 md:mb-6 px-4">
         AI that helps<br />your plants thrive
       </h1>
 

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useScrollReveal } from '../../hooks';
 import { POINT_ONCE_DATA } from '../../data/featuresData';
 import iconPlantId from '../../assets/icons/6a64f207bd9b2222e38f40c7_icon-6.svg';
@@ -42,6 +43,7 @@ export default function FeaturePointOnce({
   const { title, description, features, previews } = data;
 
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   const resolveIcon = (item) => {
     if (item.icon && typeof item.icon === 'string' && (item.icon.includes('/') || item.icon.startsWith('data:') || item.icon.endsWith('.svg'))) {
@@ -59,13 +61,13 @@ export default function FeaturePointOnce({
   };
 
   return (
-    <section ref={containerRef} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-35 ${className}`.trim()}>
+    <section ref={containerRef} aria-labelledby={headingId} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-35 ${className}`.trim()}>
       <div className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-y-10 lg:gap-x-10">
         {/* Left Column: Copy & Feature Highlights */}
         <div className={`w-full max-w-none md:max-w-[486px] flex flex-col items-left text-left transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
-          <h2 className="display-heading mb-4 sm:mb-6">
+          <h2 id={headingId} className="display-heading mb-4 sm:mb-6">
             {title.includes('\n') ? (
               title.split('\n').map((line, idx) => (
                 <span key={idx}>
@@ -124,7 +126,6 @@ export default function FeaturePointOnce({
                   alt={preview.alt}
                   className="w-full h-auto object-cover"
                   src={previewSrc}
-                  loading="lazy"
                 />
               </div>
             );

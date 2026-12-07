@@ -36,7 +36,6 @@ export const HERO_TICKER_CARDS = [
     },
     cta: {
       label: 'Start now',
-      href: '/downloads',
     },
   },
   {
@@ -51,7 +50,6 @@ export const HERO_TICKER_CARDS = [
     },
     cta: {
       label: 'Diagnose',
-      href: '/features',
     },
   },
   {

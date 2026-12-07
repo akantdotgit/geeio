@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks';
 import { Button } from '../ui';
@@ -20,9 +21,11 @@ import iconCheck from '../../assets/icons/6a653860558f120d4039f6e8_check.svg';
 export default function FeaturesThrive({ data = THRIVE_FEATURES_DATA }) {
   const { heading, mainCard, subCards } = data;
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
 
   return (
     <section
+      aria-labelledby={headingId}
       className="w-full bg-surface py-15 px-5 md:py-20 md:px-7.5 lg:py-30"
       data-purpose="plant-thrive-features"
     >
@@ -33,7 +36,7 @@ export default function FeaturesThrive({ data = THRIVE_FEATURES_DATA }) {
         }`}
       >
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 md:mb-20">
-          <h2 className="display-heading">
+          <h2 id={headingId} className="display-heading">
             {heading}
           </h2>
         </div>
@@ -92,9 +95,9 @@ export default function FeaturesThrive({ data = THRIVE_FEATURES_DATA }) {
                   />
                 </div>
                 <div className="w-full flex flex-col justify-center">
-                  <h4 className="text-base sm:text-lg font-bold text-primary font-heading">
+                  <p className="text-base sm:text-lg font-bold text-primary font-heading">
                     {subCards[0].reminderData.title}
-                  </h4>
+                  </p>
                   <p className="text-xs text-body mb-3 sm:mb-4 font-heading">
                     {subCards[0].reminderData.subtitle}
                   </p>
@@ -107,7 +110,8 @@ export default function FeaturesThrive({ data = THRIVE_FEATURES_DATA }) {
                         <div className="w-8 h-8 rounded-lg bg-surface-alt flex items-center justify-center shrink-0">
                           <img
                             src={reminder.type === 'water' ? iconWater : iconFertilise}
-                            alt={reminder.label}
+                            alt=""
+                            aria-hidden="true"
                             className="w-4 h-4 object-cover"
                           />
                         </div>

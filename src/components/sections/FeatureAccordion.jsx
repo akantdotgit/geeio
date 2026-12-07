@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../../hooks';
 import { Button } from '../ui';
@@ -56,6 +56,8 @@ export default function FeatureAccordion({
   const [expandedId, setExpandedId] = useState(defaultOpenId);
 
   const [containerRef, isVisible] = useScrollReveal();
+  const headingId = useId();
+  const accordionId = useId();
 
   const toggleItem = (id) => {
     setExpandedId((prev) => (prev === id ? null : id));
@@ -79,7 +81,7 @@ export default function FeatureAccordion({
   const activeCheckIcon = checkIcon || defaultCheckSvg;
 
   return (
-    <section className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-35 ${className}`.trim()}>
+    <section aria-labelledby={headingId} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-35 ${className}`.trim()}>
       <div
         ref={containerRef}
         className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-y-10 lg:gap-x-10"
@@ -90,12 +92,14 @@ export default function FeatureAccordion({
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <h2 className="display-heading mb-4 sm:mb-6">
+          <h2 id={headingId} className="display-heading mb-4 sm:mb-6">
             {title}
           </h2>
-          <div className="w-full flex flex-col" id="feature-accordion">
+          <div className="w-full flex flex-col">
             {items.map((item) => {
               const isExpanded = expandedId === item.id;
+              const triggerId = `${accordionId}-trigger-${item.id}`;
+              const panelId = `${accordionId}-panel-${item.id}`;
 
               return (
                 <div
@@ -107,6 +111,8 @@ export default function FeatureAccordion({
                 >
                   <button
                     type="button"
+                    id={triggerId}
+                    aria-controls={panelId}
                     onClick={(e) => {
                       e.currentTarget.blur();
                       toggleItem(item.id);
@@ -128,6 +134,10 @@ export default function FeatureAccordion({
 
                   {/* Collapsible content with FAQ dropdown animation (grid-template-rows) */}
                   <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    aria-hidden={!isExpanded}
                     className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isExpanded
                         ? '[grid-template-rows:1fr] opacity-100'
                         : '[grid-template-rows:0fr] opacity-0 pointer-events-none'
@@ -186,7 +196,6 @@ export default function FeatureAccordion({
                 alt={preview.alt}
                 className="w-full h-auto object-cover"
                 src={preview.src}
-                loading="lazy"
               />
             </div>
           ))}
