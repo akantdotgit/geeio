@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import xSvg from '../../assets/icons/6a689026f6892b62bdea4f63_x.svg';
 import pinterestSvg from '../../assets/icons/6a68902641a36e195bff521f_pinterest.svg';
 import shareSvg from '../../assets/icons/6a689026b00cf28d6a638f10_share.svg';
@@ -23,6 +23,15 @@ export default function ShareWidget({
   className = '',
 }) {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const getShareUrl = () => {
     if (url) return url;
@@ -33,9 +42,18 @@ export default function ShareWidget({
   const handleCopy = async () => {
     try {
       const shareUrl = getShareUrl();
+      let copiedSuccessfully = false;
+
       if (navigator?.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareUrl);
-      } else {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          copiedSuccessfully = true;
+        } catch {
+          copiedSuccessfully = false;
+        }
+      }
+
+      if (!copiedSuccessfully) {
         const input = document.createElement('input');
         input.value = shareUrl;
         document.body.appendChild(input);
@@ -43,8 +61,15 @@ export default function ShareWidget({
         document.execCommand('copy');
         document.body.removeChild(input);
       }
+
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
     } catch (err) {
       console.error('Failed to copy link', err);
     }
@@ -67,7 +92,7 @@ export default function ShareWidget({
       ? 'flex items-center justify-between w-full'
       : variant === 'sidebar'
       ? 'sticky top-22 flex flex-col items-start gap-2'
-      : 'sticky md:top-22 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start pb-6 my-6.5 md:pb-0 md:mb-0 border-b border-neutral-2/40 md:border-b-0 gap-2';
+      : 'sticky top-22 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start pb-6 my-6.5 md:pb-0 md:mb-0 border-b border-neutral-2/40 md:border-b-0 gap-2';
 
   const labelNode =
     variant === 'inline' ? (
@@ -102,7 +127,8 @@ export default function ShareWidget({
           >
             <img
               src={xSvg}
-              alt="Share on X"
+              alt=""
+              aria-hidden="true"
               className="w-4 h-4 sm:w-5 sm:h-5 object-contain"
             />
           </a>
@@ -118,7 +144,8 @@ export default function ShareWidget({
           >
             <img
               src={pinterestSvg}
-              alt="Share on Pinterest"
+              alt=""
+              aria-hidden="true"
               className="w-4 h-4 sm:w-5 sm:h-5 object-contain"
             />
           </a>
@@ -134,15 +161,22 @@ export default function ShareWidget({
           >
             <img
               src={shareSvg}
-              alt="Copy link"
+              alt=""
+              aria-hidden="true"
               className="w-4 h-4 sm:w-5 sm:h-5 object-contain"
             />
             {copied && (
-              <span className="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 text-[10px] font-ui font-medium bg-primary text-canvas rounded shadow-sm pointer-events-none whitespace-nowrap">
+              <span
+                aria-hidden="true"
+                className="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 text-[10px] font-ui font-medium bg-primary text-canvas rounded shadow-sm pointer-events-none whitespace-nowrap"
+              >
                 Copied!
               </span>
             )}
           </button>
+          <span className="sr-only" role="status" aria-live="polite">
+            {copied ? 'Link copied to clipboard' : ''}
+          </span>
         </div>
       </div>
     </div>
