@@ -19,7 +19,7 @@ export default function PrivacyPolicy() {
       <Navbar activePage="Privacy Policy" />
 
       {/* Main Content Area */}
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <PrivacyContent />
       </main>
 

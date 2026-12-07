@@ -19,7 +19,7 @@ export default function Downloads() {
       <Navbar activePage="Downloads" />
 
       {/* ── Main Content Container ───────────────────────────────────── */}
-      <main className="w-full flex-grow">
+      <main id="main-content" tabIndex={-1} className="w-full flex-grow focus:outline-none">
         <DownloadsHero />
         <HowItWorks variant="downloads" data={HOW_IT_WORKS_DATA} />
       </main>

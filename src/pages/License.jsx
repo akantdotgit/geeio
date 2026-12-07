@@ -19,7 +19,7 @@ export default function License() {
       <Navbar activePage="License" />
 
       {/* Main Content Area */}
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <LicenseContent />
       </main>
 

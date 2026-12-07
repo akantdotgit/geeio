@@ -84,6 +84,13 @@ export default function Navbar({
         .filter(Boolean)
         .join(' ')}
     >
+      {/* Skip to main content link for keyboard users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:bg-primary focus:text-canvas focus:px-4 focus:py-2 focus:rounded-full focus:font-ui focus:text-sm focus:font-medium focus:outline-2 focus:outline-focus focus:outline-offset-2"
+      >
+        Skip to main content
+      </a>
       {/* ── Main pill container ────────────────────────────────────── */}
       <div className="pointer-events-auto bg-canvas rounded-full px-5 sm:pl-4 sm:pr-2.75 py-2.5 flex items-center justify-between gap-4 md:gap-8 lg:gap-10 border border-neutral-2/40 w-full max-w-[680px]">
         {/* Brand Logo */}
@@ -154,12 +161,14 @@ export default function Navbar({
           className="lg:hidden flex flex-col justify-center items-center w-8 h-8 rounded-full hover:bg-surface text-neutral-1 transition-colors focus-ring cursor-pointer gap-1.5 p-1 select-none"
         >
           <span
+            aria-hidden="true"
             className={[
               'w-5 h-[2px] bg-neutral-1 rounded-full block transition-transform duration-200',
               mobileOpen ? 'translate-y-[4px] rotate-45' : '',
             ].join(' ')}
           />
           <span
+            aria-hidden="true"
             className={[
               'w-5 h-[2px] bg-neutral-1 rounded-full block transition-transform duration-200',
               mobileOpen ? '-translate-y-[4px] -rotate-45' : '',
@@ -177,7 +186,7 @@ export default function Navbar({
           className="absolute top-full pointer-events-auto mt-3 w-[93%] max-w-[680px] bg-canvas rounded-3xl py-6 px-5 shadow-card animate-[fadeSlideDown_0.2s_ease-out] lg:hidden flex flex-col gap-4 text-left"
         >
           {/* Main Links */}
-          <div className="flex flex-col gap-2">
+          <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
             {NAV_LINKS.map(({ label, to }) => (
               <NavLink
                 key={label}
@@ -199,6 +208,8 @@ export default function Navbar({
             <div className="flex flex-col">
               <button
                 type="button"
+                aria-expanded={mobilePagesOpen}
+                aria-controls="mobile-pages-menu"
                 onClick={() => setMobilePagesOpen((prev) => !prev)}
                 className="flex items-center justify-between font-ui text-sm px-3 text-neutral-1 font-medium cursor-pointer text-left active:text-accent rounded-lg transition-colors focus-ring"
               >
@@ -224,7 +235,10 @@ export default function Navbar({
               </button>
 
               {mobilePagesOpen && (
-                <div className="pl-4 pr-2 py-2 flex flex-col gap-1.5 ml-3 mt-4 animate-[fadeSlideDown_0.15s_ease-out]">
+                <div
+                  id="mobile-pages-menu"
+                  className="pl-4 pr-2 py-2 flex flex-col gap-1.5 ml-3 mt-4 animate-[fadeSlideDown_0.15s_ease-out]"
+                >
                   {MOBILE_PAGES.map((page) => (
                     <Link
                       key={page.to}
@@ -238,7 +252,7 @@ export default function Navbar({
                 </div>
               )}
             </div>
-          </div>
+          </nav>
 
           {/* Divider */}
           <div className="h-[1px] bg-neutral-2/40 w-full my-1" />

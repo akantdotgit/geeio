@@ -22,10 +22,10 @@ export default function Article() {
   return (
     <div className="min-h-screen bg-canvas font-heading mt-3 mx-3">
       <Navbar activePage="Blog" />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <ArticleLayout article={article} />
-        <CtaBanner />
       </main>
+      <CtaBanner />
       <Footer />
     </div>
   );

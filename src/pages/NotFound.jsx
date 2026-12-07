@@ -25,8 +25,10 @@ export default function NotFound() {
 
       {/* ── 404 Hero Section ─────────────────────────────────────────── */}
       <main
+        id="main-content"
+        tabIndex={-1}
         ref={containerRef}
-        className={`w-full flex-1 flex flex-col items-center justify-center py-15 px-5 md:py-20 md:px-7.5 lg:py-30 text-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`w-full flex-1 flex flex-col items-center justify-center py-15 px-5 md:py-20 md:px-7.5 lg:py-30 text-center focus:outline-none transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}
       >

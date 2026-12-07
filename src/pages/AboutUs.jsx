@@ -31,7 +31,7 @@ export default function AboutUs() {
         {/* Section 1: Hero & Video Banner */}
         <AboutHero />
       </div>
-      <main className="w-full flex-grow flex flex-col items-center">
+      <main id="main-content" tabIndex={-1} className="w-full flex-grow flex flex-col items-center focus:outline-none">
         {/* Section 2: Mission & Metrics */}
         <AboutMission />
 

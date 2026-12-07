@@ -21,7 +21,7 @@ export default function Changelog() {
       <Navbar activePage="Changelog" />
 
       {/* Main Content Area */}
-      <main className="w-full pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:pt-25 lg:pb-35">
+      <main id="main-content" tabIndex={-1} className="w-full pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:pt-25 lg:pb-35 focus:outline-none">
         <ChangelogContent header={CHANGELOG_HEADER} entries={CHANGELOG_ENTRIES} />
       </main>
 

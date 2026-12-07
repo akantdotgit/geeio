@@ -32,7 +32,7 @@ export default function Features() {
       </div>
 
       {/* ── Main Content Container ───────────────────────────────────── */}
-      <main className="w-full items-center mx-auto bg-surface overflow-x-hidden">
+      <main id="main-content" tabIndex={-1} className="w-full items-center mx-auto bg-surface overflow-x-hidden focus:outline-none">
         {/* Plant Thrive Section */}
         <FeaturesThrive />
 

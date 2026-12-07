@@ -36,28 +36,32 @@ export default function Footer({ className = '', bg }) {
       >
         {/* ── Desktop Links Grid (≥768px / md:grid) ─────────────────── */}
         <div className={`hidden md:grid md:grid-cols-4 lg:grid-cols-4 gap-10 items-start mx-0 mb-12 sm:mb-16 transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          {FOOTER_SECTIONS.map((section) => (
-            <div key={section.id} className="text-left">
-              <h4 className="font-ui text-xs sm:text-base font-medium text-canvas/60 mb-5">
-                {section.title}
-              </h4>
-              <div className="flex flex-col space-y-2.5 font-ui text-sm sm:text-[16px] font-medium">
-                {section.links.map((link) => (
-                  <Link
-                    key={link.label}
-                    to={link.to || link.href}
-                    className="text-surface hover:underline hover:underline-offset-6 hover:decoration-1 hover:decoration-surface duration-300 ease-linear transition-all focus-ring rounded-md select-none w-fit"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
+          {FOOTER_SECTIONS.map((section) => {
+            const headingId = `footer-desktop-${section.id}`;
+            return (
+              <nav key={section.id} aria-labelledby={headingId} className="text-left">
+                <h2 id={headingId} className="font-ui text-xs sm:text-base font-medium text-canvas/60 mb-5">
+                  {section.title}
+                </h2>
+                <ul className="flex flex-col space-y-2.5 font-ui text-sm sm:text-[16px] font-medium">
+                  {section.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        to={link.to || link.href}
+                        className="text-surface hover:underline hover:underline-offset-6 hover:decoration-1 hover:decoration-surface duration-300 ease-linear transition-all focus-ring rounded-md select-none inline-block"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            );
+          })}
 
           {/* Column 4: QR Code App Download */}
           <div className="flex flex-col items-center">
-            <div className="flex flex-col items-center gap-3 focus-ring rounded-lg" aria-label="Download app">
+            <div className="flex flex-col items-center gap-3 rounded-lg">
               <div className="bg-canvas p-1.75 rounded-lg outline-1 outline-canvas/30 outline-offset-6 select-none">
                 <img
                   src={qrCodeScanSvg}
@@ -74,28 +78,32 @@ export default function Footer({ className = '', bg }) {
 
         {/* ── Mobile Links Sections (≤768px / md:hidden) ───────────── */}
         <div className={`md:hidden flex flex-col gap-8 mb-10 transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          {FOOTER_SECTIONS.map((section) => (
-            <div key={section.id} className="text-left">
-              <h4 className="font-ui text-sm font-medium text-canvas/60 mb-3.5 uppercase tracking-wider">
-                {section.title}
-              </h4>
-              <div className="flex flex-col space-y-2.5 font-ui text-sm font-medium">
-                {section.links.map((link) => (
-                  <Link
-                    key={link.label}
-                    to={link.to || link.href}
-                    className="text-surface hover:underline hover:underline-offset-6 hover:decoration-1 hover:decoration-surface duration-300 ease-linear transition-all focus-ring rounded-md select-none w-fit"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
+          {FOOTER_SECTIONS.map((section) => {
+            const headingId = `footer-mobile-${section.id}`;
+            return (
+              <nav key={section.id} aria-labelledby={headingId} className="text-left">
+                <h2 id={headingId} className="font-ui text-sm font-medium text-canvas/60 mb-3.5 uppercase tracking-wider">
+                  {section.title}
+                </h2>
+                <ul className="flex flex-col space-y-2.5 font-ui text-sm font-medium">
+                  {section.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        to={link.to || link.href}
+                        className="text-surface hover:underline hover:underline-offset-6 hover:decoration-1 hover:decoration-surface duration-300 ease-linear transition-all focus-ring rounded-md select-none inline-block"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            );
+          })}
 
           {/* Mobile QR Code App Download */}
           <div className="pt-2 flex flex-col items-center">
-            <div className="flex flex-col items-center gap-3 focus-ring rounded-lg" aria-label="Download app">
+            <div className="flex flex-col items-center gap-3 rounded-lg">
               <div className="bg-canvas p-1.75 rounded-lg outline-1 outline-canvas/30 outline-offset-6 select-none">
                 <img
                   src={qrCodeScanSvg}

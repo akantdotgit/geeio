@@ -20,7 +20,7 @@ export default function TermsAndConditions() {
       <Navbar activePage="Terms & Condition" />
 
       {/* ── Main Content Container ───────────────────────────────────── */}
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <TermsContent header={TERMS_HEADER} sections={TERMS_SECTIONS} />
       </main>
 

@@ -10,7 +10,7 @@ export default function Blog() {
   return (
     <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between mt-3 mx-3">
       <Navbar activePage="Blog" />
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <BlogSection />
       </main>
       <CtaBanner />

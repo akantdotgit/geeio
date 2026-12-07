@@ -26,7 +26,7 @@ export default function Home() {
       </div>
 
       {/* ── Main Content Container ───────────────────────────────────── */}
-      <main className="w-full items-center mx-auto bg-white overflow-x-hidden">
+      <main id="main-content" tabIndex={-1} className="w-full items-center mx-auto bg-white overflow-x-hidden focus:outline-none">
         {/* BRAND LOGO TICKER (Left-to-Right) */}
         <FeaturedIn trackClassName="animate-marquee-ltr" />
 
