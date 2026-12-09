@@ -346,7 +346,16 @@ export const HAPPIER_FEATURES_DATA = {
   },
 };
 
+export const FEATURES_SEO = {
+  title: 'Features — AI Plant Identification, Diagnosis & Care Plans | Geeio',
+  description:
+    'Explore Geeio’s AI plant scanner, instant photo diagnosis, symptom analysis, smart watering and fertilizing schedules, and live plant care Q&A.',
+  path: '/features',
+  image: phone4Img,
+};
+
 export default {
+  FEATURES_SEO,
   COMPLIANCE_BADGES,
   CORE_CAPABILITIES,
   POINT_ONCE_DATA,

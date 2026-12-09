@@ -1,8 +1,18 @@
+import changelogHeroImg from '../assets/images/6a64f2062b5d37745f8122d5_phone-2.webp';
+
 /**
  * src/data/changelogData.js
  *
  * Structured changelog entries and release notes per AGENTS.md data-driven requirements.
  */
+
+export const CHANGELOG_SEO = {
+  title: 'Changelog — Product Updates & Release Notes | Geeio',
+  description:
+    'See what’s new in Geeio across releases v2.9.0 through v3.2.0, including smarter AI plant identification, leaf symptom detection, and Geeio Premium.',
+  path: '/changelog',
+  image: changelogHeroImg,
+};
 
 export const CHANGELOG_HEADER = {
   title: 'Changelog',
@@ -72,6 +82,7 @@ export const CHANGELOG_ENTRIES = [
 ];
 
 export default {
+  seo: CHANGELOG_SEO,
   header: CHANGELOG_HEADER,
   entries: CHANGELOG_ENTRIES,
 };

@@ -1,9 +1,19 @@
+import privacyHeroImg from '../assets/images/6a64f206429bff76b574a103_phone-1-p-800.webp';
+
 /**
  * src/data/privacyData.js
  *
  * Privacy Policy and Data Protection structured content.
  * Converted from export/privacy.html per AGENTS.md tokens.
  */
+
+export const PRIVACY_SEO = {
+  title: 'Privacy Policy & Data Protection | Geeio',
+  description:
+    'Read Geeio’s Privacy Policy to learn what personal information we collect, how we safeguard your data, cookie usage, data retention, and your rights.',
+  path: '/privacy',
+  image: privacyHeroImg,
+};
 
 export const PRIVACY_HEADER = {
   title: 'Privacy & data protection',

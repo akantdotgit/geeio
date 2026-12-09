@@ -5,6 +5,14 @@ import playStoreBadgeSvg from '../assets/icons/6a68d04197b3a915c804b38e_google-p
 /**
  * Downloads Page Hero Data
  */
+export const DOWNLOADS_SEO = {
+  title: 'Download Geeio — Free iOS & Android Plant Care App | Geeio',
+  description:
+    'Download the Geeio mobile app for free on the App Store and Google Play to scan plants, detect problems early, and follow tailored care plans.',
+  path: '/downloads',
+  image: phoneMockupImg,
+};
+
 export const DOWNLOADS_HERO_DATA = {
   title: 'Download Plantap for Free',
   subtitle: 'Pick up right where you left off whether you’re on your phone, tablet, or computer.',

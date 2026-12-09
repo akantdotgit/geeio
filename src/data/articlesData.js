@@ -19,6 +19,8 @@ const ARTICLES = [
     slug: 'the-right-watering-schedule-for-every-plant',
     readTime: '6 min read',
     title: 'The right watering schedule for every plant',
+    description:
+      'Learn how to build the right watering schedule for every indoor plant, check soil moisture accurately, and avoid overwatering or underwatering.',
     heroImage: blog1Img,
     authorName: 'Devid Okham',
     authorAvatar: profileImg,
@@ -28,6 +30,8 @@ const ARTICLES = [
     slug: 'common-plant-diseases-and-easy-fixes',
     readTime: '5 min read',
     title: 'Common plant diseases and easy fixes',
+    description:
+      'Spot common houseplant diseases, leaf spots, and pest symptoms early with practical fixes and moisture-balance advice for stronger plants.',
     heroImage: blog2Img,
     authorName: 'Devid Okham',
     authorAvatar: avatar1Img,
@@ -37,6 +41,8 @@ const ARTICLES = [
     slug: 'simple-tips-to-help-plants-thrive-year-round',
     readTime: '6 min read',
     title: 'Simple tips to help plants thrive year-round',
+    description:
+      'Keep your indoor plants thriving through every season with consistent habits for light, watering, temperature, and AI-guided care.',
     heroImage: blog3Img,
     authorName: 'Devid Okham',
     authorAvatar: avatar2Img,
@@ -46,6 +52,8 @@ const ARTICLES = [
     slug: 'essential-light-tips-for-healthy-plants',
     readTime: '4 min read',
     title: 'Essential light tips for healthy plants',
+    description:
+      'Match window light, pot rotation, and indirect sunlight to each plant species so foliage stays vibrant and resilient all year.',
     heroImage: blog4Img,
     authorName: 'Devid Okham',
     authorAvatar: avatar3Img,

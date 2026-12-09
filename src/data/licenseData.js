@@ -1,9 +1,19 @@
+import licenseHeroImg from '../assets/images/6a66eece9b55b67017f48f2e_about 2.webp';
+
 /**
  * src/data/licenseData.js
  *
  * Licensing and asset attribution structured content.
  * Converted from export/license.html per AGENTS.md tokens.
  */
+
+export const LICENSE_SEO = {
+  title: 'License & Asset Attributions | Geeio',
+  description:
+    'Check licensing details and attributions for the images, botanical assets, and Plus Jakarta Sans and Inter typography used across Geeio.',
+  path: '/license',
+  image: licenseHeroImg,
+};
 
 export const LICENSE_HEADER = {
   title: 'Our License',
@@ -43,6 +53,7 @@ export const LICENSE_CATEGORIES = [
 ];
 
 export default {
+  seo: LICENSE_SEO,
   header: LICENSE_HEADER,
   categories: LICENSE_CATEGORIES,
 };

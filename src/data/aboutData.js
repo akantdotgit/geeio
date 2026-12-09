@@ -10,6 +10,14 @@ import scheduleIcon from '../assets/icons/6a670cd197ac4cd2df0a097c_schedule 1.sv
  * Structured mock data for the Geeio About Us page
  */
 
+export const ABOUT_SEO = {
+  title: 'About Us — Our Botanical AI Story & Team | Geeio',
+  description:
+    'Discover how Geeio helps plant owners grow healthier plants with 98% AI detection accuracy across 15,000+ species and 2M+ plants identified and diagnosed.',
+  path: '/about',
+  image: aboutBannerImg,
+};
+
 export const ABOUT_HERO_DATA = {
   title: 'Our Story',
   description:

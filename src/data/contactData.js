@@ -1,7 +1,17 @@
+import contactHeroImg from '../assets/images/6a66eece2b116c94cb25a728_about-1.webp';
+
 /**
  * src/data/contactData.js
  * Contact page methods, info, and meta details
  */
+
+export const CONTACT_SEO = {
+  title: 'Contact & Support — Get Help From Geeio | Geeio',
+  description:
+    'Contact Geeio human support via email at support@geeio.app, Monday–Friday live chat, or our support form. Most inquiries receive a reply within 24 hours.',
+  path: '/contact',
+  image: contactHeroImg,
+};
 
 export const CONTACT_PAGE_DATA = {
   badge: 'Support',
@@ -32,6 +42,7 @@ export const CONTACT_METHODS = [
 ];
 
 export default {
+  CONTACT_SEO,
   CONTACT_PAGE_DATA,
   CONTACT_METHODS,
 };

@@ -1,9 +1,19 @@
+import pricingHeroImg from '../assets/images/6a65e82c6a5afe2ac4069efa_phone-3.webp';
+
 /**
  * src/data/pricingData.js
  * Pricing tiers, guarantee benefits, and pricing FAQs for Geeio
  *
  * Source: export/home.html and export/pricing.html
  */
+
+export const PRICING_SEO = {
+  title: 'Pricing — Free & Premium AI Plant Care Plans | Geeio',
+  description:
+    'Start free with unlimited plant identification and 3 monthly health scans, or upgrade to Geeio Premium for unlimited AI diagnostics and personalized care plans.',
+  path: '/pricing',
+  image: pricingHeroImg,
+};
 
 export const PRICING_BENEFITS = [
   'Start free — No card needed',

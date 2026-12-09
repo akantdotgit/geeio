@@ -1,9 +1,19 @@
+import termsHeroImg from '../assets/images/6a64f206429bff76b574a103_phone-1-p-800.webp';
+
 /**
  * Terms & Conditions Page Data
  *
  * Structured content for the Geeio Terms & Conditions page per AGENTS.md conventions:
  * "Repeated markup (cards, features, testimonials) must render from arrays in src/data/."
  */
+
+export const TERMS_SEO = {
+  title: 'Terms & Conditions | Geeio',
+  description:
+    'Review the Geeio Terms & Conditions covering service scope, client responsibilities, intellectual property, confidentiality, AI usage, and liability.',
+  path: '/terms',
+  image: termsHeroImg,
+};
 
 export const TERMS_HEADER = {
   title: 'Terms & Conditions',
@@ -93,6 +103,7 @@ export const TERMS_SECTIONS = [
 ];
 
 export default {
+  seo: TERMS_SEO,
   header: TERMS_HEADER,
   sections: TERMS_SECTIONS,
 };

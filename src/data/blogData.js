@@ -10,6 +10,14 @@ import blog4Img from '../assets/images/6a68b1837b4e3ac024a65f94_blog-4.webp';
  * Source: export/blog.html
  */
 
+export const BLOG_SEO = {
+  title: 'Blog — Plant Care Tips & Expert Botanical Insights | Geeio',
+  description:
+    'Explore practical plant care articles covering watering schedules, common houseplant diseases, indoor lighting tips, and seasonal care routines.',
+  path: '/blog',
+  image: blog1Img,
+};
+
 export const BLOG_POSTS = [
   {
     id: 'watering-schedule',
