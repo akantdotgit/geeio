@@ -1,6 +1,8 @@
+import { Helmet } from 'react-helmet-async';
 import { Navbar, Footer } from '../components/layout';
 import { TermsContent, CtaBanner } from '../components/sections';
-import { TERMS_HEADER, TERMS_SECTIONS } from '../data/termsData';
+import { TERMS_SEO, TERMS_HEADER, TERMS_SECTIONS } from '../data/termsData';
+import { getCanonicalUrl, getOgImageUrl } from '../data/seoData';
 
 /**
  * TermsAndConditions — Geeio Terms & Conditions Page
@@ -14,8 +16,21 @@ import { TERMS_HEADER, TERMS_SECTIONS } from '../data/termsData';
  *   - Fully responsive across mobile, tablet, and desktop breakpoints
  */
 export default function TermsAndConditions() {
+  const canonicalUrl = getCanonicalUrl(TERMS_SEO.path);
+  const ogImage = getOgImageUrl(TERMS_SEO.image);
+
   return (
-    <div className="min-h-screen bg-canvas font-heading selection:bg-accent-1 selection:text-accent overflow-x-hidden flex flex-col justify-between mt-3 mx-3">
+    <div className="min-h-screen bg-canvas font-heading selection:bg-accent-1 selection:text-accent overflow-x-hidden flex flex-col justify-between mt-3">
+      <Helmet>
+        <title>{TERMS_SEO.title}</title>
+        <meta name="description" content={TERMS_SEO.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={TERMS_SEO.title} />
+        <meta property="og:description" content={TERMS_SEO.description} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:url" content={canonicalUrl} />
+        <link rel="canonical" href={canonicalUrl} />
+      </Helmet>
       {/* ── Navigation Header ─────────────────────────────────────────── */}
       <Navbar activePage="Terms & Condition" />
 

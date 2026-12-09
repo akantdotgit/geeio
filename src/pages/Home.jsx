@@ -1,4 +1,6 @@
+import { Helmet } from 'react-helmet-async';
 import { Navbar, Footer } from '../components/layout';
+import { HOME_SEO, getCanonicalUrl, getOgImageUrl } from '../data/seoData';
 import {
   HomeHero,
   FeaturedIn,
@@ -14,8 +16,21 @@ import {
 } from '../components/sections';
 
 export default function Home() {
+  const canonicalUrl = getCanonicalUrl(HOME_SEO.path);
+  const ogImage = getOgImageUrl(HOME_SEO.image);
+
   return (
     <div className="min-h-screen bg-canvas font-heading selection:bg-accent-1 selection:text-accent overflow-x-hidden">
+      <Helmet>
+        <title>{HOME_SEO.title}</title>
+        <meta name="description" content={HOME_SEO.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={HOME_SEO.title} />
+        <meta property="og:description" content={HOME_SEO.description} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:url" content={canonicalUrl} />
+        <link rel="canonical" href={canonicalUrl} />
+      </Helmet>
       {/* ── Hero Container with Soft Sage Botanical Gradient ─────────── */}
       <div className="hero-gradient-container">
         {/* Navigation Header */}

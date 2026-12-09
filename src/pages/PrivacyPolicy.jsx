@@ -1,5 +1,8 @@
+import { Helmet } from 'react-helmet-async';
 import { Navbar, Footer } from '../components/layout';
 import { PrivacyContent, CtaBanner } from '../components/sections';
+import { PRIVACY_SEO } from '../data/privacyData';
+import { getCanonicalUrl, getOgImageUrl } from '../data/seoData';
 
 /**
  * PrivacyPolicy — Geeio Privacy Policy & Data Protection Page
@@ -13,8 +16,21 @@ import { PrivacyContent, CtaBanner } from '../components/sections';
  *   - Comprehensive Geeio footer
  */
 export default function PrivacyPolicy() {
+  const canonicalUrl = getCanonicalUrl(PRIVACY_SEO.path);
+  const ogImage = getOgImageUrl(PRIVACY_SEO.image);
+
   return (
-    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent overflow-x-hidden mt-3 mx-3">
+    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent overflow-x-hidden mt-3">
+      <Helmet>
+        <title>{PRIVACY_SEO.title}</title>
+        <meta name="description" content={PRIVACY_SEO.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={PRIVACY_SEO.title} />
+        <meta property="og:description" content={PRIVACY_SEO.description} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:url" content={canonicalUrl} />
+        <link rel="canonical" href={canonicalUrl} />
+      </Helmet>
       {/* Navigation Header */}
       <Navbar activePage="Privacy Policy" />
 

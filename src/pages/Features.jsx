@@ -1,4 +1,7 @@
+import { Helmet } from 'react-helmet-async';
 import { Navbar, Footer } from '../components/layout';
+import { FEATURES_SEO } from '../data/featuresData';
+import { getCanonicalUrl, getOgImageUrl } from '../data/seoData';
 import {
   FeaturesHero,
   FeaturesThrive,
@@ -20,8 +23,21 @@ import {
  *   - Geeio Footer
  */
 export default function Features() {
+  const canonicalUrl = getCanonicalUrl(FEATURES_SEO.path);
+  const ogImage = getOgImageUrl(FEATURES_SEO.image);
+
   return (
     <div className="min-h-screen bg-surface font-heading selection:bg-accent-1 selection:text-accent overflow-x-hidden">
+      <Helmet>
+        <title>{FEATURES_SEO.title}</title>
+        <meta name="description" content={FEATURES_SEO.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={FEATURES_SEO.title} />
+        <meta property="og:description" content={FEATURES_SEO.description} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:url" content={canonicalUrl} />
+        <link rel="canonical" href={canonicalUrl} />
+      </Helmet>
       {/* ── Hero Container with Soft Sage Botanical Gradient ─────────── */}
       <div className="hero-gradient-container">
         {/* Navigation Header */}

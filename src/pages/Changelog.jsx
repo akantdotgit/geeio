@@ -1,6 +1,8 @@
+import { Helmet } from 'react-helmet-async';
 import { Navbar, Footer } from '../components/layout';
 import { ChangelogContent, CtaBanner } from '../components/sections';
-import { CHANGELOG_HEADER, CHANGELOG_ENTRIES } from '../data/changelogData';
+import { CHANGELOG_SEO, CHANGELOG_HEADER, CHANGELOG_ENTRIES } from '../data/changelogData';
+import { getCanonicalUrl, getOgImageUrl } from '../data/seoData';
 
 /**
  * Changelog — Geeio Product Updates and Release Notes Page
@@ -15,8 +17,21 @@ import { CHANGELOG_HEADER, CHANGELOG_ENTRIES } from '../data/changelogData';
  *   - Geeio site footer
  */
 export default function Changelog() {
+  const canonicalUrl = getCanonicalUrl(CHANGELOG_SEO.path);
+  const ogImage = getOgImageUrl(CHANGELOG_SEO.image);
+
   return (
-    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent overflow-x-hidden mt-3 mx-3">
+    <div className="min-h-screen bg-canvas font-heading flex flex-col justify-between selection:bg-accent-1 selection:text-accent overflow-x-hidden mt-3">
+      <Helmet>
+        <title>{CHANGELOG_SEO.title}</title>
+        <meta name="description" content={CHANGELOG_SEO.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={CHANGELOG_SEO.title} />
+        <meta property="og:description" content={CHANGELOG_SEO.description} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:url" content={canonicalUrl} />
+        <link rel="canonical" href={canonicalUrl} />
+      </Helmet>
       {/* Navigation Header */}
       <Navbar activePage="Changelog" />
 
