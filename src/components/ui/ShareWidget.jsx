@@ -1,4 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { getCanonicalUrl } from '../../data/seoData';
 import xSvg from '../../assets/icons/6a689026f6892b62bdea4f63_x.svg';
 import pinterestSvg from '../../assets/icons/6a68902641a36e195bff521f_pinterest.svg';
 import shareSvg from '../../assets/icons/6a689026b00cf28d6a638f10_share.svg';
@@ -24,6 +26,7 @@ export default function ShareWidget({
 }) {
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     return () => {
@@ -35,8 +38,7 @@ export default function ShareWidget({
 
   const getShareUrl = () => {
     if (url) return url;
-    if (typeof window !== 'undefined') return window.location.href;
-    return 'https://geeio.webflow.io/';
+    return getCanonicalUrl(pathname);
   };
 
   const handleCopy = async () => {

@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 
 /**
- * useScrollReveal — Triggers smooth fade reveal when element is scrolled into view.
- * Encapsulates the IntersectionObserver setup with safe fallback and automatic disconnect.
+ * useScrollReveal — Triggers smooth fade reveal when below-the-fold elements scroll into view.
+ * Starts visible (true) during SSR and initial client hydration to avoid mismatches and
+ * above-the-fold flashes, then enables scroll-reveal after mount for below-the-fold elements.
  *
  * @param {Object} [options]
  * @param {number} [options.threshold=0.15] - Percentage of the target's visibility needed to trigger
@@ -12,35 +13,44 @@ import { useState, useEffect, useRef } from 'react';
 export default function useScrollReveal(options = {}) {
   const { threshold = 0.15, rootMargin = '0px 0px -40px 0px' } = options;
 
-  const [isVisible, setIsVisible] = useState(
-    () => typeof IntersectionObserver === 'undefined'
-  );
+  const [isVisible, setIsVisible] = useState(true);
   const containerRef = useRef(null);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold, rootMargin }
-    );
+    let observer = null;
+    const rafId = window.requestAnimationFrame(() => {
+      const viewportHeight =
+        window.innerHeight || document.documentElement.clientHeight;
+      const rect = el.getBoundingClientRect();
 
-    const el = containerRef.current;
-    if (el) {
+      // Keep above-the-fold / already-scrolled elements visible; animate only below-the-fold
+      if (rect.top < viewportHeight) {
+        return;
+      }
+
+      setIsVisible(false);
+
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            observer?.disconnect();
+          }
+        },
+        { threshold, rootMargin }
+      );
+
       observer.observe(el);
-    }
+    });
 
     return () => {
-      if (el) {
-        observer.unobserve(el);
-      }
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
     };
   }, [threshold, rootMargin]);
 

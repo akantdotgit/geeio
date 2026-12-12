@@ -1,8 +1,11 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/((?!api/|src/|@|node_modules/|.*\\..*).*)",
-      "destination": "/index.html"
+      "source": "/download",
+      "destination": "/downloads",
+      "permanent": true
     }
   ]
 }
