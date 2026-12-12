@@ -44,18 +44,22 @@ async function prerender() {
   }
 
   try {
-    const { render, ARTICLES } = await import(pathToFileURL(serverEntryPath).href);
+    const { render, ARTICLES, WEBSITE_JSON_LD } = await import(pathToFileURL(serverEntryPath).href);
     const articleRoutes = ARTICLES.map((article) => `/blog/${article.slug}`);
     const routes = [...STATIC_ROUTES, ...articleRoutes, '/404'];
 
     for (const route of routes) {
       const { html, headHtml } = render(route);
+      const routeHeadHtml =
+        route === '/' && WEBSITE_JSON_LD
+          ? `${headHtml}\n    <script type="application/ld+json">${JSON.stringify(WEBSITE_JSON_LD)}</script>`
+          : headHtml;
 
       // Replace the dev fallback <title> + <!--app-head--> when the route provides its own <title>
-      const hasRouteTitle = /<title\b/i.test(headHtml);
+      const hasRouteTitle = /<title\b/i.test(routeHeadHtml);
       const pageWithHead = hasRouteTitle
-        ? template.replace(FALLBACK_TITLE_RE, () => headHtml)
-        : template.replace('<!--app-head-->', () => headHtml);
+        ? template.replace(FALLBACK_TITLE_RE, () => routeHeadHtml)
+        : template.replace('<!--app-head-->', () => routeHeadHtml);
 
       // Use replacer functions so '$' characters in content are never treated as backreferences
       const pageHtml = pageWithHead.replace('<!--app-html-->', () => html);

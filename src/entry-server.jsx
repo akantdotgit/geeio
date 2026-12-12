@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import App from './App.jsx';
 
 export { default as ARTICLES } from './data/articlesData.js';
+export { WEBSITE_JSON_LD } from './data/seoData.js';
 
 // React 19's renderToString prepends hoisted head elements (<link>, <title>, <meta>, <base>)
 // before the root application element when rendering a subtree instead of <html>.
