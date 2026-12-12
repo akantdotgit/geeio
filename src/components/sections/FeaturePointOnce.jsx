@@ -61,7 +61,7 @@ export default function FeaturePointOnce({
   };
 
   return (
-    <section ref={containerRef} aria-labelledby={headingId} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-35 ${className}`.trim()}>
+    <section ref={containerRef} aria-labelledby={headingId} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-25 ${className}`.trim()}>
       <div className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-y-10 lg:gap-x-10">
         {/* Left Column: Copy & Feature Highlights */}
         <div className={`w-full max-w-none md:max-w-[486px] flex flex-col items-left text-left transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${

@@ -33,7 +33,7 @@ export default function LicenseContent({
       } ${className}`.trim()}
     >
       {/* License Section */}
-      <div className="w-full max-w-[1200px] flex flex-col gap-10 md:gap-13 lg:gap-18 pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:pt-25 lg:pb-35 mx-auto overflow-x-hidden">
+      <div className="w-full max-w-[1200px] flex flex-col gap-10 md:gap-13 lg:gap-18 pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:py-25 mx-auto overflow-x-hidden">
         <div className="w-full max-w-[570px] mx-auto flex flex-col items-center text-center">
           <h1 id={headingId} className="font-heading text-4xl md:text-5xl lg:text-6xl font-medium leading-[1.12] tracking-[-1.5px] sm:tracking-[-2px] md:tracking-[-2.5px] text-primary mb-3 sm:mb-4">
             {header.title}

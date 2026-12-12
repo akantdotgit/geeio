@@ -69,7 +69,7 @@ export default function AboutHero({ data = ABOUT_HERO_DATA }) {
       }`}
     >
       {/* Header Narrative */}
-      <div className='w-full max-w-[1480px] flex flex-col gap-10 md:gap-15 lg:gap-27.5'>
+      <div className='w-full max-w-[1480px] mx-auto flex flex-col gap-10 md:gap-15 lg:gap-27.5'>
         <div className="w-full max-w-[790px] mx-auto text-center flex flex-col items-center gap-3 md:gap-6">
           <h1 id={headingId} className="text-[40px] md:text-[56px] lg:text-[64px] font-medium text-primary tracking-[-2px] sm:tracking-[-2.5px] font-heading leading-[1.12]">
             {title}

@@ -35,7 +35,7 @@ export default function FeatureHealthyCare({
   const headingId = useId();
 
   return (
-    <section ref={containerRef} aria-labelledby={headingId} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-35 ${className}`.trim()}>
+    <section ref={containerRef} aria-labelledby={headingId} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-25 ${className}`.trim()}>
       <div className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-y-10 lg:gap-x-10">
         {/* Left Column: Phone Mockup & Floating Badge */}
         <div className={`bg-linear-to-b from-surface to-surface-alt px-5 pt-20.5 rounded-2xl lg:rounded-4xl w-full max-w-none md:max-w-[532px] relative flex items-end justify-center overflow-hidden order-2 transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${

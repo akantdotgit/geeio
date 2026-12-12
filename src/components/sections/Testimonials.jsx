@@ -72,7 +72,7 @@ export default function Testimonials({
   return (
     <section
       aria-labelledby={headingId}
-      className={`py-15 px-5 md:py-20 md:px-7.5 lg:py-35 ${className}`.trim()}
+      className={`py-15 px-5 md:py-20 md:px-7.5 lg:py-25 ${className}`.trim()}
     >
       <div
         ref={containerRef}

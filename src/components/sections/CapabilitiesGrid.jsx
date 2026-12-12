@@ -84,7 +84,7 @@ export default function CapabilitiesGrid({
   return (
     <section
       aria-labelledby={headingId}
-      className={`py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 bg-surface rounded-xl md:rounded-2xl lg:rounded-[20px] ${className}`.trim()}
+      className={`py-15 px-5 md:py-20 md:px-7.5 lg:py-25 mx-3 bg-surface rounded-xl md:rounded-2xl lg:rounded-[20px] ${className}`.trim()}
     >
       {/* Centered Headline & Compliance Badges */}
       <div

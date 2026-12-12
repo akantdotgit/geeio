@@ -18,7 +18,7 @@ export default function AboutPillars({ data = ABOUT_PILLARS_DATA }) {
   const headingId = useId();
 
   return (
-    <section aria-labelledby={headingId} className="py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 bg-surface-alt rounded-xl md:rounded-2xl lg:rounded-[20px]">
+    <section aria-labelledby={headingId} className="py-15 px-5 md:py-20 md:px-7.5 lg:py-25 mx-3 bg-surface-alt rounded-xl md:rounded-2xl lg:rounded-[20px]">
       <div
         ref={containerRef}
         className={`w-full max-w-[1500px] mx-auto flex flex-col gap-10 md:gap-13 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${

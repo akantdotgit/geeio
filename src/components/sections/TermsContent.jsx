@@ -24,7 +24,7 @@ export default function TermsContent({
   const headingId = useId();
 
   return (
-    <section aria-labelledby={headingId} className={`bg-canvas pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:pt-25 lg:pb-35 ${className}`.trim()}>
+    <section aria-labelledby={headingId} className={`bg-canvas pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:py-25 ${className}`.trim()}>
       {/* The div next to the opening section tag — Smooth fade reveal */}
       <div
         ref={containerRef}

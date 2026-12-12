@@ -28,7 +28,7 @@ export default function PrivacyContent({
       <section
         ref={containerRef}
         aria-labelledby={headingId}
-        className={`w-full flex flex-col gap-10 md:gap-13 lg:gap-18 pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:pt-25 lg:pb-35 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`w-full flex flex-col gap-10 md:gap-13 lg:gap-18 pt-15 px-5 pb-10 md:py-20 md:px-7.5 lg:py-25 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         } ${className}`.trim()}
       >

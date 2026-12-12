@@ -80,7 +80,7 @@ export default function HowItWorks({
       >
         <div
           ref={containerRef}
-          className={`w-full max-w-[1500px] bg-surface-alt rounded-t-2xl md:rounded-t-3xl lg:rounded-t-[24px] pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20 lg:pb-24 px-4 sm:px-8 overflow-hidden`}
+          className={`w-full max-w-[1500px] mx-auto bg-surface-alt rounded-t-2xl md:rounded-t-3xl lg:rounded-t-[24px] pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20 lg:pb-24 px-4 sm:px-8 overflow-hidden`}
         >
           {/* Centered Headline */}
           <div className={`text-center max-w-lg mx-auto mb-8 sm:mb-12 px-4 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -156,7 +156,7 @@ export default function HowItWorks({
       ref={sectionRef}
       id="steps-section"
       aria-labelledby={headingId}
-      className={`py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 bg-surface-alt rounded-xl md:rounded-2xl lg:rounded-[20px] ${className}`.trim()}
+      className={`py-15 px-5 md:py-20 md:px-7.5 lg:py-25 mx-3 bg-surface-alt rounded-xl md:rounded-2xl lg:rounded-[20px] ${className}`.trim()}
     >
       <div
         ref={containerRef}
