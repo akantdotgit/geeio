@@ -66,7 +66,6 @@ export function MegaMenuPanel({
     { label: 'Terms & Condition', to: '/terms' },
     { label: 'Changelog', to: '/changelog' },
     { label: 'License', to: '/license' },
-    { label: '404 Error', to: '/404' },
   ];
 
   return (

@@ -39,7 +39,6 @@ const MOBILE_PAGES = [
   { label: 'Terms & Condition', to: '/terms' },
   { label: 'Changelog', to: '/changelog' },
   { label: 'License', to: '/license' },
-  { label: '404 Error', to: '/404' },
 ];
 
 export default function Navbar({
