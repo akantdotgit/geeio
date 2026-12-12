@@ -12,7 +12,7 @@ import { Accordion } from '../ui';
  * - Smooth scroll-triggered fade reveal animation:
  *     1. Heading wrapper div fades in & gently floats into position
  *     2. FAQ wrapper div follows with a staggered fade reveal
- * - Collapsible expand/collapse animation via Accordion primitive (<Accordion />)
+ * - Hover-triggered expand/collapse animation via Accordion primitive (<Accordion trigger="hover" />)
  * - Accessible keyboard navigation & ARIA attributes (:focus-visible ring per AGENTS.md)
  * - Data-driven mapping over src/data/faqData.js
  *
@@ -40,7 +40,7 @@ export default function Faq({
   const headingId = useId();
 
   return (
-    <section aria-labelledby={headingId} className={`${bgClass} py-15 px-5 md:py-20 md:px-7.5 lg:py-35 mx-3 rounded-t-xl md:rounded-t-2xl lg:rounded-t-[20px] ${className}`.trim()}>
+    <section aria-labelledby={headingId} className={`${bgClass} py-15 px-5 md:py-20 md:px-7.5 lg:py-25 mx-3 rounded-t-xl md:rounded-t-2xl lg:rounded-t-[20px] ${className}`.trim()}>
       {/* The div just next to the section element tag */}
       <div
         ref={containerRef}
@@ -71,6 +71,7 @@ export default function Faq({
         >
           <Accordion
             items={items}
+            trigger="hover"
             allowMultiple={allowMultiple}
             defaultOpenId={defaultOpenId}
             className="flex flex-col space-y-0"

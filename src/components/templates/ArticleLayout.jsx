@@ -245,7 +245,7 @@ export default function ArticleLayout({ article = {}, className = '' }) {
               <h3 className="font-heading text-[22px] md:text-2xl font-medium text-primary tracking-[-0.5px] mb-3 sm:mb-4">
                 Frequently asked questions
               </h3>
-              <Faq items={ARTICLE_FAQS} itemClassName="bg-surface" />
+              <Faq items={ARTICLE_FAQS} trigger="hover" itemClassName="bg-surface" />
             </div>
 
             {/* Final thoughts */}

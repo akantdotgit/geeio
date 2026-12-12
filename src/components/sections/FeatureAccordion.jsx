@@ -1,6 +1,6 @@
 import { useState, useId } from 'react';
 import { Link } from 'react-router-dom';
-import { useScrollReveal } from '../../hooks';
+import { useScrollReveal, useMediaQuery } from '../../hooks';
 import { Button } from '../ui';
 import { COMPANION_ACCORDION_DATA } from '../../data/featuresData.js';
 import defaultCheckSvg from '../../assets/icons/6a653860558f120d4039f6e8_check.svg';
@@ -20,7 +20,9 @@ const DEFAULT_PREVIEW_IMAGES = [previewImg3, previewImg4];
  * Implements:
  * - Two-column responsive layout (Interactive drawers on left, Report card previews on right)
  * - Scroll-triggered smooth fade reveal animation via IntersectionObserver
- * - Single-expanded accordion drawer behavior (First item expanded by default on page load)
+ * - Single-expanded accordion drawer behavior:
+ *     - Desktop (>=1024px with hover): first item expanded on load; last hovered item stays open
+ *     - Mobile/Tablet (<1024px or touch): single-open click-to-toggle (clicking another item collapses the previous)
  * - Clean card style when expanded, minimal flat row when collapsed (matching design screenshot)
  * - Uses brand SVG icon assets from src/assets/icons/
  * - Checkmark bullet lists with custom check icon
@@ -56,6 +58,8 @@ export default function FeatureAccordion({
   const [expandedId, setExpandedId] = useState(defaultOpenId);
 
   const [containerRef, isVisible] = useScrollReveal();
+  const isTapDevice = useMediaQuery('(max-width: 1023px), (hover: none)');
+  const isHover = !isTapDevice;
   const headingId = useId();
   const accordionId = useId();
 
@@ -79,14 +83,16 @@ export default function FeatureAccordion({
   };
 
   const activeCheckIcon = checkIcon || defaultCheckSvg;
+  const baseTriggerClass =
+    'w-full flex items-center gap-3.5 text-left cursor-pointer select-none focus-ring rounded-xl';
 
   return (
-    <section aria-labelledby={headingId} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-35 ${className}`.trim()}>
+    <section aria-labelledby={headingId} className={`pb-15 pt-0 px-5 md:pb-20 md:px-7.5 lg:pb-25 ${className}`.trim()}>
       <div
         ref={containerRef}
         className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-y-10 lg:gap-x-10"
       >
-        {/* Left Column: Headline & Interactive Accordion Drawers */}
+        {/* Left Column: Headline & FeatureAccordion */}
         <div
           className={`w-full max-w-none md:max-w-[486px] flex flex-col items-left text-left transition-all duration-700 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -101,36 +107,50 @@ export default function FeatureAccordion({
               const triggerId = `${accordionId}-trigger-${item.id}`;
               const panelId = `${accordionId}-panel-${item.id}`;
 
+              const headerContent = (
+                <>
+                  {renderIcon(item.icon, 'w-5 h-5 shrink-0 object-contain text-primary')}
+                  <span className="font-heading text-primary font-medium leading-snug transition-all duration-200 text-[18px]">
+                    {item.title}
+                  </span>
+                </>
+              );
+
               return (
                 <div
                   key={item.id}
-                  className={`transition-all duration-300 ease-out ${isExpanded
+                  onMouseEnter={isHover ? () => setExpandedId(item.id) : undefined}
+                  className={`${isHover ? 'cursor-pointer ' : ''}transition-all duration-300 ease-out ${isExpanded
                       ? 'bg-surface rounded-xl p-4'
                       : 'bg-transparent py-3.5 px-4'
                     }`}
                 >
-                  <button
-                    type="button"
-                    id={triggerId}
-                    aria-controls={panelId}
-                    onClick={(e) => {
-                      e.currentTarget.blur();
-                      toggleItem(item.id);
-                    }}
-                    onMouseDown={(e) => e.preventDefault()}
-                    aria-expanded={isExpanded}
-                    className="w-full flex items-center gap-3.5 text-left cursor-pointer select-none focus-ring rounded-xl"
-                  >
-                    {renderIcon(item.icon, 'w-5 h-5 shrink-0 object-contain text-primary')}
-                    <span
-                      className={`font-heading text-primary font-medium leading-snug transition-all duration-200 ${isExpanded
-                          ? 'text-[18px]'
-                          : 'text-[18px]'
-                        }`}
+                  {isHover ? (
+                    <div
+                      id={triggerId}
+                      tabIndex={0}
+                      aria-controls={panelId}
+                      onFocus={(e) => {
+                        if (e.currentTarget.matches?.(':focus-visible')) {
+                          setExpandedId(item.id);
+                        }
+                      }}
+                      className={baseTriggerClass}
                     >
-                      {item.title}
-                    </span>
-                  </button>
+                      {headerContent}
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      id={triggerId}
+                      aria-controls={panelId}
+                      aria-expanded={isExpanded}
+                      onClick={() => toggleItem(item.id)}
+                      className={baseTriggerClass}
+                    >
+                      {headerContent}
+                    </button>
+                  )}
 
                   {/* Collapsible content with FAQ dropdown animation (grid-template-rows) */}
                   <div
