@@ -72,6 +72,7 @@ export {
   SITE_URL,
   getCanonicalUrl,
   getOgImageUrl,
+  WEBSITE_JSON_LD,
   HOME_SEO,
   NOT_FOUND_SEO,
 } from './seoData';

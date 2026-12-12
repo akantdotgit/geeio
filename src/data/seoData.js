@@ -35,6 +35,14 @@ export function getOgImageUrl(imageSrc) {
   return `${SITE_URL}${normalized}`;
 }
 
+export const WEBSITE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Geeio',
+  alternateName: 'Geeio Plant Care',
+  url: getCanonicalUrl('/'),
+};
+
 export const HOME_SEO = {
   title: 'Geeio — AI Plant Care, Identification & Health Diagnosis',
   description:

@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { Navbar, Footer } from '../components/layout';
-import { HOME_SEO, getCanonicalUrl, getOgImageUrl } from '../data/seoData';
+import { HOME_SEO, WEBSITE_JSON_LD, getCanonicalUrl, getOgImageUrl } from '../data/seoData';
 import {
   HomeHero,
   FeaturedIn,
@@ -30,6 +30,7 @@ export default function Home() {
         <meta property="og:image" content={ogImage} />
         <meta property="og:url" content={canonicalUrl} />
         <link rel="canonical" href={canonicalUrl} />
+        <script type="application/ld+json">{JSON.stringify(WEBSITE_JSON_LD)}</script>
       </Helmet>
       {/* ── Hero Container with Soft Sage Botanical Gradient ─────────── */}
       <div className="hero-gradient-container">
